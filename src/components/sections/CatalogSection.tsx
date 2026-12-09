@@ -3,13 +3,15 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Search } from "lucide-react";
+import { MessageCircle, Search } from "lucide-react";
 import {
   catalogProducts,
+  formatInr,
+  getSavingsAmount,
   productCategories,
   type ProductCategory,
 } from "@/config/catalog";
-import { getWhatsappHref, siteConfig } from "@/config/seo";
+import { getWhatsappHref } from "@/config/seo";
 
 export function CatalogSection() {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | "All">("All");
@@ -39,8 +41,6 @@ export function CatalogSection() {
     });
   }, [selectedCategory, searchQuery]);
 
-  const isExternalWhatsapp = Boolean(siteConfig.whatsappNumber);
-
   return (
     <section
       id="products"
@@ -48,7 +48,7 @@ export function CatalogSection() {
       className="border-b border-zinc-900 bg-[#060608] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header + Search Input (Matches Screenshot 3) */}
+        {/* Header + Search Input */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
             <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
@@ -61,7 +61,7 @@ export function CatalogSection() {
               Trending Devices &amp; Flavors
             </h2>
             <p className="mt-1.5 text-sm text-zinc-400">
-              Showing {filteredProducts.length} verified products with same-day Jaipur dispatch
+              Showing {filteredProducts.length} premium products with same-day Jaipur dispatch
             </p>
           </div>
 
@@ -84,7 +84,7 @@ export function CatalogSection() {
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Tabs (Matches Screenshot Style in Black & Orange) */}
         <div
           role="tablist"
           aria-label="Filter Jaipur vape catalog by category"
@@ -119,14 +119,14 @@ export function CatalogSection() {
           })}
         </div>
 
-        {/* Product Grid */}
+        {/* Product Grid (Items 1-25 at top, followed by 26-52) */}
         {filteredProducts.length === 0 ? (
           <div className="mt-10 rounded-2xl border border-zinc-800 bg-[#0B0B10] p-10 text-center">
             <p className="text-base font-bold text-white">
               No matching devices found for &ldquo;{searchQuery}&rdquo;
             </p>
             <p className="mt-2 text-sm text-zinc-400">
-              Try clearing your search or select &ldquo;All&rdquo; to browse our full Jaipur inventory.
+              Try clearing your search or select &ldquo;All&rdquo; to browse all {catalogProducts.length} Jaipur products.
             </p>
             <button
               type="button"
@@ -142,18 +142,21 @@ export function CatalogSection() {
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {filteredProducts.map((product) => {
-              const inquiryHref = getWhatsappHref(
-                `Hello Vape Shop Jaipur, I'd like to inquire about ${product.name} (${product.capacityLabel}) for Jaipur delivery.`
+              const savings = getSavingsAmount(product);
+              const whatsappHref = getWhatsappHref(
+                `Hello Vape Shop Jaipur, I want to order ${product.name} (${formatInr(
+                  product.price
+                )}) for Jaipur delivery.`
               );
               return (
                 <article
                   key={product.slug}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0B0B10] transition duration-200 hover:border-orange-500/50"
+                  className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-3.5 transition duration-200 hover:border-orange-500/55"
                 >
-                  {/* Image Box */}
+                  {/* Product Image Container */}
                   <Link
                     href={`/products/${product.slug}`}
-                    className="relative block aspect-square w-full overflow-hidden bg-[#060608]"
+                    className="relative block aspect-square w-full overflow-hidden rounded-xl bg-[#060608]"
                   >
                     <Image
                       src={product.image}
@@ -162,53 +165,45 @@ export function CatalogSection() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute top-3 left-3 rounded-full bg-orange-500 px-3 py-1 text-[11px] font-extrabold text-black shadow">
-                      {product.badge ?? product.capacityLabel}
-                    </div>
-                    <div className="absolute top-3 right-3 rounded-full border border-zinc-700/80 bg-black/80 px-3 py-1 text-[10px] font-bold tracking-wider text-zinc-100 uppercase backdrop-blur-sm">
+                    {savings > 0 && (
+                      <span className="absolute top-3 left-3 rounded-full bg-orange-500 px-3 py-1 text-[11px] font-extrabold text-black shadow">
+                        Save {formatInr(savings)}
+                      </span>
+                    )}
+                    <span className="absolute top-3 right-3 rounded-full border border-zinc-700/80 bg-black/80 px-3 py-1 text-[10px] font-bold tracking-wider text-zinc-100 uppercase backdrop-blur-sm">
                       {product.brand}
-                    </div>
+                    </span>
                   </Link>
 
-                  {/* Body */}
-                  <div className="flex flex-1 flex-col justify-between p-4">
+                  {/* Product Name, Price Row & Chat on WhatsApp Pill Button */}
+                  <div className="mt-3.5 flex flex-1 flex-col justify-between">
                     <div>
-                      <p className="text-[11px] font-semibold tracking-wider text-orange-400 uppercase">
-                        {product.category} • {product.capacityLabel}
-                      </p>
-                      <h3 className="mt-1.5 line-clamp-2 text-base font-bold text-white transition group-hover:text-orange-400">
+                      <h3
+                        title={product.name}
+                        className="truncate text-[15px] font-bold text-white transition group-hover:text-orange-400"
+                      >
                         <Link href={`/products/${product.slug}`}>{product.name}</Link>
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-400">
-                        {product.shortDescription}
-                      </p>
-                    </div>
 
-                    <div className="mt-4 border-t border-zinc-800/80 pt-3.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-zinc-200">
-                          <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
-                          In Stock • Jaipur
+                      <div className="mt-1.5 flex items-baseline gap-2.5">
+                        <span className="text-xl font-extrabold text-orange-500">
+                          {formatInr(product.price)}
                         </span>
-                        <Link
-                          href={`/products/${product.slug}`}
-                          className="inline-flex items-center gap-1 font-bold text-orange-400 hover:text-orange-300"
-                        >
-                          <span>Specs</span>
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
+                        <span className="text-xs font-medium text-zinc-500 line-through">
+                          {formatInr(product.comparePrice)}
+                        </span>
                       </div>
-
-                      <a
-                        href={inquiryHref}
-                        target={isExternalWhatsapp ? "_blank" : undefined}
-                        rel={isExternalWhatsapp ? "noopener noreferrer" : undefined}
-                        className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-extrabold text-black transition hover:bg-orange-400"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{isExternalWhatsapp ? "Order on WhatsApp" : "Check Jaipur Price"}</span>
-                      </a>
                     </div>
+
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-4 py-2.5 text-xs font-extrabold text-black transition hover:bg-orange-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 fill-black" aria-hidden="true" />
+                      <span>Chat on WhatsApp</span>
+                    </a>
                   </div>
                 </article>
               );

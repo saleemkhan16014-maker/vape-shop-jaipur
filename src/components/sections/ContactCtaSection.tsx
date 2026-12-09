@@ -102,11 +102,11 @@ export function ContactCtaSection() {
             <div>
               <h3 className="text-lg font-bold text-white">Jaipur Stock &amp; Dispatch Inquiry</h3>
               <p className="text-xs text-zinc-400">
-                Service Hours: {siteConfig.serviceHours} • Strictly 18+ Verification Required
+                WhatsApp: <strong className="text-orange-400">{siteConfig.whatsappDisplay}</strong> • Service Hours: {siteConfig.serviceHours}
               </p>
             </div>
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-[11px] font-bold text-orange-400">
-              Jaipur Only
+              Jaipur Only • 18+
             </span>
           </div>
 

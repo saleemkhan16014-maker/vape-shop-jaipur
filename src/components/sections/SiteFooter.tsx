@@ -6,14 +6,14 @@ import { catalogProducts } from "@/config/catalog";
 
 const topBrandsLinks = [
   { label: "Elf Bar Disposable Vapes (BC5000)", href: "/products/elfbar-bc5000-disposable-vape-grape-energy" },
-  { label: "Lost Mary Turbo Vapes (MT35000, BM6000)", href: "/products/lost-mary-mt35000-turbo-pineapple-lime" },
-  { label: "Uwell Caliburn Pod Kits (G3 Pro, GK3)", href: "/products/uwell-caliburn-g3-pro-pod-system" },
-  { label: "Vaporesso Pod Systems (XROS 4, Armour G)", href: "/products/vaporesso-xros-4-mini-pod-kit" },
-  { label: "Geekvape Aegis Series (B60 Boost 2 60W)", href: "/products/geekvape-b60-aegis-boost-2-kit" },
-  { label: "Nasty Bolt 50K Hyper Puff Series", href: "/products/nasty-bolt-50k-hyper-puff-disposable" },
-  { label: "VOOPOO Argus G2 Refillable Kit", href: "/products/voopoo-argus-g2-pod-kit" },
-  { label: "iGET 10000 Puffs Disposable Pods", href: "/products/iget-bar-plus-10000-puffs-pod-kit" },
-  { label: "Pod Salt UK Nicotine Salts (30ml)", href: "/products/pod-salt-uk-nicotine-salts-30ml" },
+  { label: "Lost Mary Turbo Vapes (MT35000, BM6000)", href: "/products/lost-mary-mt35000-turbo-disposable-vape-pineapple-lime" },
+  { label: "Uwell Caliburn Pod Kits (G3 Pro, G5 KOKO)", href: "/products/uwell-caliburn-g3-pro-35w-pod-system-full-screen-dynamic-ui" },
+  { label: "Vaporesso Pod Systems (XROS 5, Armour G)", href: "/products/vaporesso-xros-5-pod-system-kit" },
+  { label: "Geekvape Aegis Series (B60 Boost 2 60W)", href: "/products/geekvape-b60-aegis-boost-2-60w-pod-mod-kit" },
+  { label: "Nasty Bolt 50K Hyper Puff Series", href: "/products/nasty-bolt-50k-hyper-puff-disposable-vape" },
+  { label: "VOOPOO Argus G2 Mini & Drag Series", href: "/products/voopoo-argus-g2-mini-pod-kit-special-value-double-pack" },
+  { label: "iGET 10000 & Move B50000 Pods", href: "/products/iget-10000-puffs-disposable-pod-device" },
+  { label: "Pod Salt Classic Tobacco (30ml)", href: "/products/pod-salt-hit-the-spot-classic-tobacco-nic-salt-30ml" },
 ];
 
 const categoryLinks = [
@@ -31,14 +31,14 @@ const trendingSearches = [
   { label: "Disposable Vapes Jaipur", href: "/#products" },
   { label: "Same-Day Vape Delivery Jaipur", href: "/#locations" },
   { label: "Elfbar BC5000 Jaipur", href: "/products/elfbar-bc5000-disposable-vape-grape-energy" },
-  { label: "Uwell Caliburn Pod Kit Jaipur", href: "/products/uwell-caliburn-g3-pro-pod-system" },
-  { label: "Lost Mary 35000 Puffs Jaipur", href: "/products/lost-mary-mt35000-turbo-pineapple-lime" },
-  { label: "Vaporesso XROS 4 Mini Jaipur", href: "/products/vaporesso-xros-4-mini-pod-kit" },
-  { label: "Geekvape Aegis B60 Jaipur", href: "/products/geekvape-b60-aegis-boost-2-kit" },
+  { label: "Uwell Caliburn Pod Kit Jaipur", href: "/products/uwell-caliburn-g3-pro-35w-pod-system-full-screen-dynamic-ui" },
+  { label: "Lost Mary 35000 Puffs Jaipur", href: "/products/lost-mary-mt35000-turbo-disposable-vape-pineapple-lime" },
+  { label: "Vaporesso XROS 3 Mini Jaipur", href: "/products/vaporesso-xros-3-mini-pod-system-kit-1000mah" },
+  { label: "Geekvape Aegis B60 Jaipur", href: "/products/geekvape-b60-aegis-boost-2-60w-pod-mod-kit" },
   { label: "Vape Store Malviya Nagar", href: "/#locations" },
   { label: "Vape Delivery Vaishali Nagar", href: "/#locations" },
   { label: "Vape Shop C-Scheme Jaipur", href: "/#locations" },
-  { label: "Nicotine Salts Jaipur Store", href: "/products/pod-salt-uk-nicotine-salts-30ml" },
+  { label: "Nicotine Salts Jaipur Store", href: "/products/pod-salt-hit-the-spot-classic-tobacco-nic-salt-30ml" },
   { label: "100% Genuine Scannable Vapes", href: "/#about" },
 ];
 

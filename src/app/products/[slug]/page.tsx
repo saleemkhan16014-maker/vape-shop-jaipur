@@ -10,12 +10,14 @@ import {
   MapPin,
   MessageCircle,
   QrCode,
-  ShieldCheck,
 } from "lucide-react";
 import {
   catalogProducts,
+  formatInr,
+  getDiscountPercent,
   getProductBySlug,
   getRelatedProducts,
+  getSavingsAmount,
 } from "@/config/catalog";
 import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -44,7 +46,9 @@ export async function generateMetadata({
 
   const canonical = buildAbsoluteUrl(`/products/${product.slug}`);
   const title = `${product.name} in Jaipur`;
-  const description = `${product.name} (${product.capacityLabel}) by ${product.brand}. QR-verified authentic stock with same-day Jaipur dispatch. Strictly 18+.`;
+  const description = `${product.name} (${product.capacityLabel}) at ${formatInr(
+    product.price
+  )}. QR-verified authentic stock with same-day Jaipur dispatch. Strictly 18+.`;
 
   return {
     title,
@@ -117,6 +121,13 @@ function buildProductJsonLd(
         ...(siteConfig.siteUrl
           ? { image: `${siteConfig.siteUrl}${product.image}` }
           : {}),
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "INR",
+          price: product.price,
+          availability: "https://schema.org/InStock",
+          ...(productUrl ? { url: productUrl } : {}),
+        },
       },
     ],
   };
@@ -129,17 +140,20 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
+  const savings = getSavingsAmount(product);
+  const discountPercent = getDiscountPercent(product);
   const relatedProducts = getRelatedProducts(product.slug, 4);
-  const isExternalWhatsapp = Boolean(siteConfig.whatsappNumber);
   const whatsappHref = getWhatsappHref(
-    `Hello Vape Shop Jaipur, I want to check stock and Jaipur delivery for ${product.name}.`
+    `Hello Vape Shop Jaipur, I want to order ${product.name} (${formatInr(
+      product.price
+    )}) for Jaipur delivery.`
   );
 
   return (
     <>
       <JsonLd data={buildProductJsonLd(product)} />
       <main id="main-content" className="bg-[#060608] pb-16">
-        {/* Top Breadcrumb Bar (Matches Screenshot 11) */}
+        {/* Top Breadcrumb Bar */}
         <div className="border-b border-zinc-900 bg-[#08080C] py-3.5">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-zinc-400">
@@ -163,7 +177,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </div>
 
-        {/* Product Hero Detail Grid (Matches Screenshots 11 & 12) */}
+        {/* Product Hero Detail Grid */}
         <section
           aria-labelledby="product-title"
           className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 lg:pt-12"
@@ -191,12 +205,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     In Stock Jaipur
                   </span>
                 </div>
-                <span className="absolute top-4 right-4 rounded-full border border-orange-500/40 bg-black/80 px-3 py-1 text-[11px] font-bold text-orange-400 backdrop-blur-sm">
-                  {product.capacityLabel}
-                </span>
+                {discountPercent > 0 && (
+                  <span className="absolute top-4 right-4 rounded-full border border-orange-500/40 bg-black/85 px-3 py-1 text-[11px] font-bold text-orange-400 backdrop-blur-sm">
+                    Save {discountPercent}%
+                  </span>
+                )}
               </div>
 
-              {/* 3 Trust Cards under image (Matches Screenshot 12) */}
+              {/* 3 Trust Cards */}
               <div className="mt-4 grid grid-cols-3 gap-3">
                 <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-4 text-center">
                   <QrCode className="mx-auto h-5 w-5 text-orange-400" aria-hidden="true" />
@@ -216,7 +232,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             </div>
 
-            {/* Right Column: Title, Inquiry Box, Features, Specs, Overview */}
+            {/* Right Column: Title, Price Box, CTA, Specs, Overview */}
             <div className="lg:col-span-7">
               <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
                 {product.brand} • {product.category} • {product.capacityLabel}
@@ -229,21 +245,20 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 {product.name}
               </h1>
 
-              {/* Stock & Authenticity Box (Matches Price Box Visual Slot without Invented Prices) */}
+              {/* Confirmed Price Box */}
               <div className="mt-5 rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <p className="text-xl font-extrabold text-orange-400 sm:text-2xl">
-                      Available in Jaipur
-                    </p>
-                    <p className="mt-1 text-xs text-zinc-400">
-                      Confirm live Jaipur pricing &amp; flavor stock directly with our 18+ concierge.
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-orange-500/35 bg-orange-500/10 px-3 py-1.5 text-xs font-bold text-orange-400">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                    QR Verified Batch
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <span className="text-3xl font-extrabold text-orange-500 sm:text-4xl">
+                    {formatInr(product.price)}
                   </span>
+                  <span className="text-base font-medium text-zinc-500 line-through">
+                    {formatInr(product.comparePrice)}
+                  </span>
+                  {savings > 0 && (
+                    <span className="rounded-lg border border-orange-500/35 bg-orange-500/15 px-3 py-1 text-xs font-extrabold text-orange-400">
+                      Save {formatInr(savings)} ({discountPercent}% OFF)
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -255,14 +270,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={whatsappHref}
-                  target={isExternalWhatsapp ? "_blank" : undefined}
-                  rel={isExternalWhatsapp ? "noopener noreferrer" : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="orange-glow-btn inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-extrabold text-black transition hover:bg-orange-400"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    {isExternalWhatsapp ? "Order Now on WhatsApp" : "Inquire for Jaipur Stock"}
-                  </span>
+                  <span>Order Now on WhatsApp</span>
                 </a>
                 <Link
                   href="/#locations"
@@ -280,7 +293,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </p>
               </div>
 
-              {/* Highlights Checkmark Grid (Matches Screenshot 12) */}
+              {/* Highlights Checkmark Grid */}
               <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {product.highlights.map((highlight) => (
                   <div
@@ -324,7 +337,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         </section>
 
-        {/* Related Devices & Flavors (Matches Screenshot 13) */}
+        {/* Related Devices & Flavors */}
         <section
           aria-labelledby="related-heading"
           className="mx-auto mt-16 max-w-7xl border-t border-zinc-900 px-4 pt-12 sm:px-6 lg:px-8"
@@ -350,46 +363,63 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {relatedProducts.map((rel) => (
-              <article
-                key={rel.slug}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0B0B10] transition hover:border-orange-500/50"
-              >
-                <Link
-                  href={`/products/${rel.slug}`}
-                  className="relative block aspect-square overflow-hidden bg-[#060608]"
+            {relatedProducts.map((rel) => {
+              const relSavings = getSavingsAmount(rel);
+              const relWa = getWhatsappHref(
+                `Hello Vape Shop Jaipur, I want to order ${rel.name} (${formatInr(rel.price)}).`
+              );
+              return (
+                <article
+                  key={rel.slug}
+                  className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-3.5 transition hover:border-orange-500/50"
                 >
-                  <Image
-                    src={rel.image}
-                    alt={rel.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <span className="absolute top-3 left-3 rounded-full bg-orange-500 px-3 py-1 text-[10px] font-extrabold text-black">
-                    {rel.badge ?? rel.capacityLabel}
-                  </span>
-                  <span className="absolute top-3 right-3 rounded-full border border-zinc-700 bg-black/80 px-2.5 py-1 text-[10px] font-bold text-zinc-200 uppercase">
-                    {rel.brand}
-                  </span>
-                </Link>
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <div>
-                    <h3 className="line-clamp-2 text-sm font-bold text-white group-hover:text-orange-400">
-                      <Link href={`/products/${rel.slug}`}>{rel.name}</Link>
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-400">{rel.capacityLabel}</p>
-                  </div>
                   <Link
                     href={`/products/${rel.slug}`}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-extrabold text-black transition hover:bg-orange-400"
+                    className="relative block aspect-square overflow-hidden rounded-xl bg-[#060608]"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>View Product</span>
+                    <Image
+                      src={rel.image}
+                      alt={rel.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    {relSavings > 0 && (
+                      <span className="absolute top-3 left-3 rounded-full bg-orange-500 px-3 py-1 text-[10px] font-extrabold text-black">
+                        Save {formatInr(relSavings)}
+                      </span>
+                    )}
+                    <span className="absolute top-3 right-3 rounded-full border border-zinc-700 bg-black/80 px-2.5 py-1 text-[10px] font-bold text-zinc-200 uppercase">
+                      {rel.brand}
+                    </span>
                   </Link>
-                </div>
-              </article>
-            ))}
+                  <div className="mt-3.5 flex flex-1 flex-col justify-between">
+                    <div>
+                      <h3 className="truncate text-sm font-bold text-white group-hover:text-orange-400">
+                        <Link href={`/products/${rel.slug}`}>{rel.name}</Link>
+                      </h3>
+                      <div className="mt-1.5 flex items-baseline gap-2">
+                        <span className="text-lg font-extrabold text-orange-500">
+                          {formatInr(rel.price)}
+                        </span>
+                        <span className="text-xs text-zinc-500 line-through">
+                          {formatInr(rel.comparePrice)}
+                        </span>
+                      </div>
+                    </div>
+                    <a
+                      href={relWa}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-4 py-2.5 text-xs font-extrabold text-black transition hover:bg-orange-400"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 fill-black" aria-hidden="true" />
+                      <span>Chat on WhatsApp</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       </main>
