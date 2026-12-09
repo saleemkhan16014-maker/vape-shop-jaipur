@@ -66,13 +66,13 @@ export function TrustAndZones() {
               <span className="text-orange-400">Jaipur Express Hub</span>
             </p>
 
-            <h2
+            <h1
               id="jaipur-trust-heading"
               className="mt-5 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl"
             >
-              Jaipur&apos;s most{" "}
-              <span className="text-orange-500">trusted vape destination.</span>
-            </h2>
+              Vape Shop Jaipur —{" "}
+              <span className="text-orange-500">Jaipur&apos;s most trusted vape destination.</span>
+            </h1>
 
             <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
               100% authentic imported disposable vapes, refillable pod systems, starter kits, and premium nicotine salts with discreet same-day doorstep dispatch across Jaipur.

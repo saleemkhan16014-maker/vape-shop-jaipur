@@ -36,7 +36,7 @@ export function SiteHeader() {
 
       {/* Main Navigation Row */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        <BrandLogo />
+        <BrandLogo priority />
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
           {navLinks.map((item) => (

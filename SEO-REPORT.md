@@ -22,14 +22,14 @@
 - `src/app/products/[slug]/page.tsx`: Statically generated (`generateStaticParams`) product detail pages matching the template product view screenshots, with `BreadcrumbList` + `Product` JSON-LD and unique per-product metadata.
 - `src/app/robots.ts`: Native `MetadataRoute.Robots` permitting public crawling and declaring `${siteUrl}/sitemap.xml` when `NEXT_PUBLIC_SITE_URL` is configured.
 - `src/app/sitemap.ts`: Native `MetadataRoute.Sitemap` emitting `/` and `/products/[slug]` when `NEXT_PUBLIC_SITE_URL` is configured (returns `[]` when unset so placeholder/localhost URLs are never emitted).
-- `src/app/opengraph-image.tsx` & `src/app/icon.tsx`: Build-time generated `1200x630` Open Graph image and `32x32` icon in the black-and-orange Jaipur theme.
+- `src/app/opengraph-image.tsx` & `src/app/icon.png`: Build-time `1200x630` Open Graph image and user-supplied `512x512` PNG favicon (`vape-shop-jaipur-favicon.png`).
 - `src/app/not-found.tsx`: Accessible `404` page with `noindex, nofollow` metadata.
 
 ### Semantic UI Components
 - `src/components/ui/BrandLogo.tsx` & `src/components/ui/FloatingConciergeButton.tsx`
 - `src/components/sections/SiteHeader.tsx`: Sticky header, Jaipur announcement bar, semantic `<nav>`, mobile menu drawer.
-- `src/components/sections/HeroCarousel.tsx`: 3-slide carousel with single primary `<h1>` (`VAPE SHOP JAIPUR — PREMIUM VAPE DESTINATION`), `priority` LCP image loading, and 4 trust pillars.
-- `src/components/sections/TrustAndZones.tsx`: Jaipur trust stats (`100% QR Verified`, `Same-Day Jaipur Dispatch`, `12 Hubs`) + interactive Jaipur `302xxx` Pin Code Checker + 12 neighborhood selector pills.
+- `src/components/sections/HeroCarousel.tsx`: Banner-only auto-sliding left-to-right horizontal carousel using responsive desktop (`2120x742` / `2132x738`) and mobile (`1111x1416` / `1111x1415`) banners.
+- `src/components/sections/TrustAndZones.tsx`: Primary `<h1>` (`Vape Shop Jaipur — Jaipur's most trusted vape destination.`), Jaipur trust stats (`100% QR Verified`, `Same-Day Jaipur Dispatch`, `12 Hubs`), interactive Jaipur `302xxx` Pin Code Checker, and 12 neighborhood selector pills.
 - `src/components/sections/CatalogSection.tsx`: Live search + category filter tabs (`All`, `Disposable Vapes`, `Pod Systems`, `Starter Kits`, `Premium E-Liquids`, `Coils & Pods`) + product cards.
 - `src/components/sections/AboutAndBrandsSection.tsx`: Jaipur-focused About copy + 9 verified brand cards.
 - `src/components/sections/JaipurStandardsSection.tsx`: Authentic buyer standards & 3 quality pillars (replaces fabricated testimonials with factual standards).
@@ -38,9 +38,13 @@
 - `src/components/sections/SiteFooter.tsx`: Top brands, categories, Jaipur express hubs, trending Jaipur searches, mandatory 18+ warning notice, and copyright bar.
 - `src/components/seo/JsonLd.tsx`: Safe server-side JSON-LD script renderer escaping `<` as `\u003c`.
 
-### Custom Studio Visual Assets (`public/images/`)
-- `hero-jaipur-1.jpg` (Hawa Mahal night silhouette + black/orange vapes)
-- `hero-jaipur-2.jpg` (Albert Hall Museum night silhouette + pod kits)
+### Brand, Banner & Studio Visual Assets (`public/images/`)
+- `vape-shop-jaipur-logo.png` (`256x60`, renamed from `logo.png`)
+- `vape-shop-jaipur-favicon.png` (`512x512`, renamed from `favicon.png`, also wired at `src/app/icon.png`)
+- `vape-shop-jaipur-hero-banner-1.png` (`2120x742`, renamed from `banner1.png`)
+- `vape-shop-jaipur-disposable-vape-jaipur-banner-2.png` (`2132x738`, renamed from `banner2.png`)
+- `vape-shop-jaipur-mobile-banner-1.png` (`1111x1416`, renamed from `mobilebanner1.png`)
+- `vape-shop-jaipur-disposable-vape-jaipur-mobile-banner-2.png` (`1111x1415`, renamed from `mobilebanner2.png`)
 - `product-disposable-orange.jpg`
 - `product-pod-system.jpg`
 - `product-starter-kit.jpg`
@@ -87,8 +91,8 @@
 | --- | --- | --- | --- |
 | TypeScript check | `npm.cmd run typecheck` | **PASS** | 0 errors |
 | ESLint check | `npm.cmd run lint` | **PASS** | 0 errors, 0 warnings |
-| Production build | `npm.cmd run build` | **PASS** | 20 static/SSG routes built cleanly (`/`, 13 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon`, `/opengraph-image`, `/_not-found`). Next.js emits a build-time warning that `metadataBase` defaults to `http://localhost:3000` until `NEXT_PUBLIC_SITE_URL` is configured. |
-| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000` | **PASS (42 PASS, 4 WARN, 0 FAIL)** | All 4 warnings are expected while `NEXT_PUBLIC_SITE_URL` is unset (production domain check, homepage canonical, product detail canonical, empty sitemap URL list). Verified HTTP 200 on `/`, all 13 product pages, `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, HTTP 404 on unknown route, `lang="en-IN"`, single H1, 1,319 visible SSR words in `<main>`, 0 duplicate IDs, alt attributes on all images, and valid JSON-LD. |
+| Production build | `npm.cmd run build` | **PASS** | 20 static/SSG routes built cleanly (`/`, 13 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon.png`, `/opengraph-image`, `/_not-found`). Next.js emits a build-time warning that `metadataBase` defaults to `http://localhost:3000` until `NEXT_PUBLIC_SITE_URL` is configured. |
+| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000` | **PASS (42 PASS, 4 WARN, 0 FAIL)** | All 4 warnings are expected while `NEXT_PUBLIC_SITE_URL` is unset (production domain check, homepage canonical, product detail canonical, empty sitemap URL list). Verified HTTP 200 on `/`, all 13 product pages, `/opengraph-image`, `/icon.png`, all renamed banner/logo/favicon files, `/robots.txt`, `/sitemap.xml`, HTTP 404 on unknown route, `lang="en-IN"`, single H1, 1,295 visible SSR words in `<main>`, 0 duplicate IDs, alt attributes on all 19 `<img>` tags, and valid JSON-LD. |
 | Headless Chrome DOM dump | `chrome.exe --headless=new --dump-dom http://127.0.0.1:3000/` | **PASS** | Confirmed font preload, hero image preload, rendered FAQ & catalog markup. |
 | Lighthouse CI (`lhci autorun`) | `npm.cmd run seo:lighthouse` | **NOT VERIFIED (Sandbox Timeout)** | `lhci` found Chrome (`Healthcheck passed!`) and started the Next.js server, but `Run #1` timed out after 180s inside the sandboxed Windows environment. Single `lighthouse` CLI run also timed out after 60s in sandbox. Run outside the sandbox in a standard terminal after setting `NEXT_PUBLIC_SITE_URL` to record real mobile and desktop scores. |
 

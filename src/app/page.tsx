@@ -8,13 +8,14 @@ import { JaipurStandardsSection } from "@/components/sections/JaipurStandardsSec
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { jaipurFaqs, jaipurHubs } from "@/config/jaipur";
-import { siteConfig } from "@/config/seo";
+import { buildAbsoluteUrl, siteConfig } from "@/config/seo";
 
 function buildHomeJsonLd(): Graph {
   const baseId = siteConfig.siteUrl ?? "urn:vape-shop-jaipur";
   const orgId = `${baseId}#organization`;
   const siteId = `${baseId}#website`;
   const pageId = `${baseId}#webpage`;
+  const logoUrl = buildAbsoluteUrl("/images/vape-shop-jaipur-logo.png");
 
   return {
     "@context": "https://schema.org",
@@ -25,6 +26,7 @@ function buildHomeJsonLd(): Graph {
         name: siteConfig.brandName,
         description: siteConfig.description,
         ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
+        ...(logoUrl ? { logo: logoUrl, image: logoUrl } : {}),
         ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
         areaServed: [
           {

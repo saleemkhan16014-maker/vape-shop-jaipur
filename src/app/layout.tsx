@@ -31,6 +31,14 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.brandName,
   category: "E-Commerce",
+  icons: {
+    icon: [
+      { url: "/images/vape-shop-jaipur-favicon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      { url: "/images/vape-shop-jaipur-favicon.png", type: "image/png", sizes: "512x512" },
+    ],
+  },
   ...(homeCanonical
     ? {
         alternates: {
