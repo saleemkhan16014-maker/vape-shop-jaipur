@@ -32,9 +32,10 @@
 - `src/components/sections/TrustAndZones.tsx`: Primary `<h1>` (`Vape Shop Jaipur — Jaipur's most trusted vape destination.`), Jaipur trust stats (`100% QR Verified`, `Same-Day Jaipur Dispatch`, `12 Hubs`), interactive Jaipur `302xxx` Pin Code Checker, and 12 neighborhood selector pills.
 - `src/components/sections/CatalogSection.tsx`: Live search + category filter tabs (`All`, `Disposable Vapes`, `Pod Systems`, `Starter Kits`, `Premium E-Liquids`, `Coils & Pods`) + product cards.
 - `src/components/sections/AboutAndBrandsSection.tsx`: Jaipur-focused About copy + 9 verified brand cards.
-- `src/components/sections/JaipurStandardsSection.tsx`: Authentic buyer standards & 3 quality pillars (replaces fabricated testimonials with factual standards).
+- `src/components/sections/ReviewsSection.tsx`: Black & Orange `Loved across Jaipur` customer reviews section (placed right below About Us) with 20 Jaipur neighborhood reviews and expandable view-all toggle + WhatsApp order CTA (excluded from JSON-LD `AggregateRating`/`Review` per `GEMINI.md` Section 8).
+- `src/components/sections/JaipurStandardsSection.tsx`: 3 quality pillars (`100% Genuine Guaranteed`, `2-4 Hrs Express Delivery`, `100% Discreet Packaging`).
 - `src/components/sections/FaqSection.tsx`: Native `<details>`/`<summary>` FAQ accordion with all answers in initial SSR HTML.
-- `src/components/sections/ContactCtaSection.tsx`: Accessible Jaipur stock inquiry form with 18+ confirmation checkbox and concierge strip.
+- `src/components/sections/ContactCtaSection.tsx`: Clean WhatsApp CTA banner (`Connect on WhatsApp`) + Jaipur Concierge strip (`+91 74045 63603`).
 - `src/components/sections/SiteFooter.tsx`: Top brands, categories, Jaipur express hubs, trending Jaipur searches, mandatory 18+ warning notice, and copyright bar.
 - `src/components/seo/JsonLd.tsx`: Safe server-side JSON-LD script renderer escaping `<` as `\u003c`.
 
@@ -42,7 +43,7 @@
 - `vape-shop-jaipur-logo.png` (`256x60`, renamed from `logo.png`)
 - `vape-shop-jaipur-favicon.png` (`512x512`, renamed from `favicon.png`, also wired at `src/app/icon.png`)
 - `vape-shop-jaipur-hero-banner-1.png` (`2120x742`, renamed from `banner1.png`)
-- `vape-shop-jaipur-disposable-vape-jaipur-banner-2.png` (`2132x738`, renamed from `banner2.png`)
+- `vape-shop-jaipur-disposable-vape-jaipur-banner-2.png` (`2120x742`, updated second hero banner)
 - `vape-shop-jaipur-mobile-banner-1.png` (`1111x1416`, renamed from `mobilebanner1.png`)
 - `vape-shop-jaipur-disposable-vape-jaipur-mobile-banner-2.png` (`1111x1415`, renamed from `mobilebanner2.png`)
 - `public/images/products/*.jpg|webp`: All 52 product images moved from `all product/` and renamed with SEO-friendly Jaipur product slugs (`bad=0` on HTTP 200 verification).
@@ -88,7 +89,7 @@
 | TypeScript check | `npm.cmd run typecheck` | **PASS** | 0 errors |
 | ESLint check | `npm.cmd run lint` | **PASS** | 0 errors, 0 warnings |
 | Production build | `npm.cmd run build` | **PASS** | 59 static/SSG routes built cleanly (`/`, 52 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon.png`, `/opengraph-image`, `/_not-found`). Next.js emits a build-time warning that `metadataBase` defaults to `http://localhost:3000` until `NEXT_PUBLIC_SITE_URL` is configured. |
-| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000` | **PASS (81 PASS, 4 WARN, 0 FAIL)** | All 4 warnings are expected while `NEXT_PUBLIC_SITE_URL` is unset (production domain check, homepage canonical, product detail canonical, empty sitemap URL list). Verified HTTP 200 on `/`, all 52 product pages, all 52 renamed product images (`bad=0`), `/opengraph-image`, `/icon.png`, all renamed banner/logo/favicon files, `/robots.txt`, `/sitemap.xml`, HTTP 404 on unknown route, `lang="en-IN"`, single H1, 1,714 visible SSR words in `<main>`, 0 duplicate IDs, alt attributes on all 58 `<img>` tags, and valid JSON-LD. |
+| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000` | **PASS (81 PASS, 4 WARN, 0 FAIL)** | All 4 warnings are expected while `NEXT_PUBLIC_SITE_URL` is unset (production domain check, homepage canonical, product detail canonical, empty sitemap URL list). Verified HTTP 200 on `/`, all 52 product pages, `vape-shop-jaipur-disposable-vape-jaipur-banner-2.png`, `/opengraph-image`, `/icon.png`, `/robots.txt`, `/sitemap.xml`, HTTP 404 on unknown route, `lang="en-IN"`, single H1, 1,448 visible SSR words in `<main>`, 0 duplicate IDs, alt attributes on all 58 `<img>` tags, and valid JSON-LD. |
 | Headless Chrome DOM dump | `chrome.exe --headless=new --dump-dom http://127.0.0.1:3000/` | **PASS** | Confirmed font preload, hero image preload, rendered FAQ & catalog markup. |
 | Lighthouse CI (`lhci autorun`) | `npm.cmd run seo:lighthouse` | **NOT VERIFIED (Sandbox Timeout)** | `lhci` found Chrome (`Healthcheck passed!`) and started the Next.js server, but `Run #1` timed out after 180s inside the sandboxed Windows environment. Single `lighthouse` CLI run also timed out after 60s in sandbox. Run outside the sandbox in a standard terminal after setting `NEXT_PUBLIC_SITE_URL` to record real mobile and desktop scores. |
 

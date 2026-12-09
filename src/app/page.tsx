@@ -4,6 +4,7 @@ import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { TrustAndZones } from "@/components/sections/TrustAndZones";
 import { CatalogSection } from "@/components/sections/CatalogSection";
 import { AboutAndBrandsSection } from "@/components/sections/AboutAndBrandsSection";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { JaipurStandardsSection } from "@/components/sections/JaipurStandardsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
@@ -85,6 +86,7 @@ export default function HomePage() {
         <TrustAndZones />
         <CatalogSection />
         <AboutAndBrandsSection />
+        <ReviewsSection />
         <JaipurStandardsSection />
         <FaqSection />
         <ContactCtaSection />

@@ -33,8 +33,8 @@ const bannerSlides: HeroBannerSlide[] = [
   {
     id: 2,
     desktopSrc: "/images/vape-shop-jaipur-disposable-vape-jaipur-banner-2.png",
-    desktopWidth: 2132,
-    desktopHeight: 738,
+    desktopWidth: 2120,
+    desktopHeight: 742,
     desktopAlt:
       "Vape Shop Jaipur — Elfbar and iGET High-Performance Disposable Vapes in Jaipur",
     mobileSrc: "/images/vape-shop-jaipur-disposable-vape-jaipur-mobile-banner-2.png",
