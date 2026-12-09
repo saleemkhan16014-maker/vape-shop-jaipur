@@ -1,0 +1,92 @@
+import type { Graph } from "schema-dts";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { HeroCarousel } from "@/components/sections/HeroCarousel";
+import { TrustAndZones } from "@/components/sections/TrustAndZones";
+import { CatalogSection } from "@/components/sections/CatalogSection";
+import { AboutAndBrandsSection } from "@/components/sections/AboutAndBrandsSection";
+import { JaipurStandardsSection } from "@/components/sections/JaipurStandardsSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
+import { jaipurFaqs, jaipurHubs } from "@/config/jaipur";
+import { siteConfig } from "@/config/seo";
+
+function buildHomeJsonLd(): Graph {
+  const baseId = siteConfig.siteUrl ?? "urn:vape-shop-jaipur";
+  const orgId = `${baseId}#organization`;
+  const siteId = `${baseId}#website`;
+  const pageId = `${baseId}#webpage`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Store",
+        "@id": orgId,
+        name: siteConfig.brandName,
+        description: siteConfig.description,
+        ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
+        ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
+        areaServed: [
+          {
+            "@type": "City",
+            name: "Jaipur",
+            containedInPlace: {
+              "@type": "State",
+              name: "Rajasthan",
+            },
+          },
+          ...jaipurHubs.map((hub) => ({
+            "@type": "Place" as const,
+            name: `${hub.name}, Jaipur`,
+          })),
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": siteId,
+        name: siteConfig.brandName,
+        ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
+        inLanguage: siteConfig.language,
+        publisher: { "@id": orgId },
+      },
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        name: siteConfig.title,
+        description: siteConfig.description,
+        ...(siteConfig.siteUrl ? { url: `${siteConfig.siteUrl}/` } : {}),
+        inLanguage: siteConfig.language,
+        isPartOf: { "@id": siteId },
+        about: { "@id": orgId },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: jaipurFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd data={buildHomeJsonLd()} />
+      <main id="main-content">
+        <HeroCarousel />
+        <TrustAndZones />
+        <CatalogSection />
+        <AboutAndBrandsSection />
+        <JaipurStandardsSection />
+        <FaqSection />
+        <ContactCtaSection />
+      </main>
+    </>
+  );
+}

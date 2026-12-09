@@ -1,0 +1,35 @@
+{
+  "name": "vape-shop-jaipur-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:lighthouse": "lhci autorun",
+    "seo:lighthouse:desktop": "lhci autorun --config=./lighthouserc.desktop.cjs",
+    "seo:check": "npm.cmd run typecheck && npm.cmd run lint && npm.cmd run build"
+  },
+  "dependencies": {
+    "lucide-react": "^1.0.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.15.1",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "cheerio": "^1.0.0",
+    "eslint": "^9.26.0",
+    "eslint-config-next": "16.5.1",
+    "schema-dts": "^1.1.5",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.3"
+  }
+}

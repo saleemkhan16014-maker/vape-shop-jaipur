@@ -1,0 +1,398 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Graph } from "schema-dts";
+import {
+  CheckCircle2,
+  Clock,
+  EyeOff,
+  MapPin,
+  MessageCircle,
+  QrCode,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  catalogProducts,
+  getProductBySlug,
+  getRelatedProducts,
+} from "@/config/catalog";
+import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+interface ProductPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return catalogProducts.map((product) => ({
+    slug: product.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProductPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+  if (!product) {
+    return {
+      title: "Product Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const canonical = buildAbsoluteUrl(`/products/${product.slug}`);
+  const title = `${product.name} in Jaipur`;
+  const description = `${product.name} (${product.capacityLabel}) by ${product.brand}. QR-verified authentic stock with same-day Jaipur dispatch. Strictly 18+.`;
+
+  return {
+    title,
+    description,
+    ...(canonical
+      ? {
+          alternates: {
+            canonical,
+          },
+        }
+      : {}),
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      locale: siteConfig.locale,
+      ...(canonical ? { url: canonical } : {}),
+      images: [
+        {
+          url: product.image,
+          alt: product.imageAlt,
+        },
+      ],
+    },
+  };
+}
+
+function buildProductJsonLd(
+  product: NonNullable<ReturnType<typeof getProductBySlug>>
+): Graph {
+  const productUrl = buildAbsoluteUrl(`/products/${product.slug}`);
+  const homeUrl = buildAbsoluteUrl("/");
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            ...(homeUrl ? { item: homeUrl } : {}),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: product.category,
+            ...(homeUrl ? { item: `${homeUrl}#products` } : {}),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: product.name,
+            ...(productUrl ? { item: productUrl } : {}),
+          },
+        ],
+      },
+      {
+        "@type": "Product",
+        name: product.name,
+        description: product.overview,
+        category: product.category,
+        brand: {
+          "@type": "Brand",
+          name: product.brand,
+        },
+        ...(productUrl ? { url: productUrl } : {}),
+        ...(siteConfig.siteUrl
+          ? { image: `${siteConfig.siteUrl}${product.image}` }
+          : {}),
+      },
+    ],
+  };
+}
+
+export default async function ProductDetailPage({ params }: ProductPageProps) {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+  if (!product) {
+    notFound();
+  }
+
+  const relatedProducts = getRelatedProducts(product.slug, 4);
+  const isExternalWhatsapp = Boolean(siteConfig.whatsappNumber);
+  const whatsappHref = getWhatsappHref(
+    `Hello Vape Shop Jaipur, I want to check stock and Jaipur delivery for ${product.name}.`
+  );
+
+  return (
+    <>
+      <JsonLd data={buildProductJsonLd(product)} />
+      <main id="main-content" className="bg-[#060608] pb-16">
+        {/* Top Breadcrumb Bar (Matches Screenshot 11) */}
+        <div className="border-b border-zinc-900 bg-[#08080C] py-3.5">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-zinc-400">
+              <Link href="/" className="hover:text-orange-400">
+                Home
+              </Link>
+              <span aria-hidden="true">&rsaquo;</span>
+              <Link href="/#products" className="hover:text-orange-400">
+                {product.category}
+              </Link>
+              <span aria-hidden="true">&rsaquo;</span>
+              <span className="font-semibold text-orange-400">{product.name}</span>
+            </nav>
+
+            <p className="inline-flex items-center gap-2 text-zinc-400">
+              <CheckCircle2 className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+              <span className="font-semibold text-zinc-200">Guaranteed Genuine</span>
+              <span aria-hidden="true">•</span>
+              <span>Same-Day Jaipur Dispatch</span>
+            </p>
+          </div>
+        </div>
+
+        {/* Product Hero Detail Grid (Matches Screenshots 11 & 12) */}
+        <section
+          aria-labelledby="product-title"
+          className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 lg:pt-12"
+        >
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            {/* Left Column: Image + 3 Mini Trust Cards */}
+            <div className="lg:col-span-5">
+              <div className="relative aspect-square overflow-hidden rounded-3xl border border-zinc-800/90 bg-[#0B0B10]">
+                <Image
+                  src={product.image}
+                  alt={product.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+                <div className="absolute top-4 left-4 flex flex-col gap-2">
+                  {product.badge && (
+                    <span className="w-fit rounded-full bg-orange-500 px-3.5 py-1 text-[11px] font-extrabold text-black uppercase">
+                      {product.badge}
+                    </span>
+                  )}
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-zinc-700/80 bg-black/80 px-3 py-1 text-[11px] font-semibold text-zinc-200 backdrop-blur-sm">
+                    <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
+                    In Stock Jaipur
+                  </span>
+                </div>
+                <span className="absolute top-4 right-4 rounded-full border border-orange-500/40 bg-black/80 px-3 py-1 text-[11px] font-bold text-orange-400 backdrop-blur-sm">
+                  {product.capacityLabel}
+                </span>
+              </div>
+
+              {/* 3 Trust Cards under image (Matches Screenshot 12) */}
+              <div className="mt-4 grid grid-cols-3 gap-3">
+                <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-4 text-center">
+                  <QrCode className="mx-auto h-5 w-5 text-orange-400" aria-hidden="true" />
+                  <p className="mt-2 text-xs font-bold text-white">QR Scannable</p>
+                  <p className="mt-0.5 text-[11px] text-zinc-400">100% Genuine</p>
+                </div>
+                <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-4 text-center">
+                  <Clock className="mx-auto h-5 w-5 text-orange-400" aria-hidden="true" />
+                  <p className="mt-2 text-xs font-bold text-white">Same-Day</p>
+                  <p className="mt-0.5 text-[11px] text-zinc-400">Express Jaipur</p>
+                </div>
+                <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-4 text-center">
+                  <EyeOff className="mx-auto h-5 w-5 text-orange-400" aria-hidden="true" />
+                  <p className="mt-2 text-xs font-bold text-white">Discreet Box</p>
+                  <p className="mt-0.5 text-[11px] text-zinc-400">Plain Packing</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Title, Inquiry Box, Features, Specs, Overview */}
+            <div className="lg:col-span-7">
+              <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
+                {product.brand} • {product.category} • {product.capacityLabel}
+              </p>
+
+              <h1
+                id="product-title"
+                className="mt-2.5 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl"
+              >
+                {product.name}
+              </h1>
+
+              {/* Stock & Authenticity Box (Matches Price Box Visual Slot without Invented Prices) */}
+              <div className="mt-5 rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xl font-extrabold text-orange-400 sm:text-2xl">
+                      Available in Jaipur
+                    </p>
+                    <p className="mt-1 text-xs text-zinc-400">
+                      Confirm live Jaipur pricing &amp; flavor stock directly with our 18+ concierge.
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-orange-500/35 bg-orange-500/10 px-3 py-1.5 text-xs font-bold text-orange-400">
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    QR Verified Batch
+                  </span>
+                </div>
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+                {product.shortDescription}
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={whatsappHref}
+                  target={isExternalWhatsapp ? "_blank" : undefined}
+                  rel={isExternalWhatsapp ? "noopener noreferrer" : undefined}
+                  className="orange-glow-btn inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-extrabold text-black transition hover:bg-orange-400"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {isExternalWhatsapp ? "Order Now on WhatsApp" : "Inquire for Jaipur Stock"}
+                  </span>
+                </a>
+                <Link
+                  href="/#locations"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-[#0D0D13] px-5 py-3.5 text-sm font-semibold text-zinc-200 transition hover:border-orange-500/45 hover:text-white"
+                >
+                  <MapPin className="h-4 w-4 text-orange-400" aria-hidden="true" />
+                  <span>Check Delivery Zones</span>
+                </Link>
+              </div>
+
+              {/* Jaipur Express Delivery Box */}
+              <div className="mt-4 rounded-xl border border-zinc-800/90 bg-[#0B0B10] p-4 text-xs leading-relaxed text-zinc-400">
+                <p>
+                  <strong className="text-orange-400">Jaipur Express Dispatch:</strong> Same-day courier options across Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, MI Road &amp; all Jaipur 302xxx zones (18+ ID check at delivery).
+                </p>
+              </div>
+
+              {/* Highlights Checkmark Grid (Matches Screenshot 12) */}
+              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {product.highlights.map((highlight) => (
+                  <div
+                    key={highlight}
+                    className="flex items-center gap-2.5 rounded-xl border border-zinc-800/80 bg-[#0B0B10] px-3.5 py-2.5 text-xs text-zinc-200"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-400" aria-hidden="true" />
+                    <span>{highlight}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Technical Specifications Table */}
+              <div className="mt-8">
+                <h2 className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
+                  Technical Specifications
+                </h2>
+                <dl className="mt-3 divide-y divide-zinc-800/80 rounded-2xl border border-zinc-800/90 bg-[#0B0B10]">
+                  {product.specs.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="flex items-center justify-between gap-4 px-5 py-3.5 text-xs sm:text-sm"
+                    >
+                      <dt className="text-zinc-400">{spec.label}</dt>
+                      <dd className="font-bold text-white">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              {/* Product Overview Box */}
+              <div className="mt-8">
+                <h2 className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
+                  Product Overview
+                </h2>
+                <div className="mt-3 rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5 text-sm leading-relaxed text-zinc-300">
+                  {product.overview}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Related Devices & Flavors (Matches Screenshot 13) */}
+        <section
+          aria-labelledby="related-heading"
+          className="mx-auto mt-16 max-w-7xl border-t border-zinc-900 px-4 pt-12 sm:px-6 lg:px-8"
+        >
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
+                Recommended For You
+              </p>
+              <h2
+                id="related-heading"
+                className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+              >
+                Related Devices &amp; Flavors
+              </h2>
+            </div>
+            <Link
+              href="/#products"
+              className="text-xs font-bold text-orange-400 hover:text-orange-300"
+            >
+              View All &rsaquo;
+            </Link>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedProducts.map((rel) => (
+              <article
+                key={rel.slug}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#0B0B10] transition hover:border-orange-500/50"
+              >
+                <Link
+                  href={`/products/${rel.slug}`}
+                  className="relative block aspect-square overflow-hidden bg-[#060608]"
+                >
+                  <Image
+                    src={rel.image}
+                    alt={rel.imageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute top-3 left-3 rounded-full bg-orange-500 px-3 py-1 text-[10px] font-extrabold text-black">
+                    {rel.badge ?? rel.capacityLabel}
+                  </span>
+                  <span className="absolute top-3 right-3 rounded-full border border-zinc-700 bg-black/80 px-2.5 py-1 text-[10px] font-bold text-zinc-200 uppercase">
+                    {rel.brand}
+                  </span>
+                </Link>
+                <div className="flex flex-1 flex-col justify-between p-4">
+                  <div>
+                    <h3 className="line-clamp-2 text-sm font-bold text-white group-hover:text-orange-400">
+                      <Link href={`/products/${rel.slug}`}>{rel.name}</Link>
+                    </h3>
+                    <p className="mt-1 text-xs text-zinc-400">{rel.capacityLabel}</p>
+                  </div>
+                  <Link
+                    href={`/products/${rel.slug}`}
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-extrabold text-black transition hover:bg-orange-400"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>View Product</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}

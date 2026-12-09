@@ -1,0 +1,118 @@
+# SEO Implementation & Verification Report — Vape Shop Jaipur
+
+**Project Directory:** `frontend/`  
+**Target Brand:** Vape Shop Jaipur  
+**Primary Keyword Target:** `vape shop jaipur` (Jaipur, Rajasthan, India — `en-IN` / `en_IN`)  
+**Visual Theme:** Obsidian Black (`#060608`) & Vibrant Orange (`#FF6B00` / `#FF8C1A`)  
+**Standard Followed:** `GEMINI.md` (Brandmingo Next.js SEO Development Standard)
+
+---
+
+## 1. Implementation Summary & Files Created
+
+### Configuration & Data
+- `src/config/seo.ts`: Centralized site configuration (`siteConfig`), safe URL normalization (`normalizeProductionUrl`), WhatsApp link helper (`getWhatsappHref`), primary/secondary Jaipur keyword map, and metadata defaults. Never emits `example.com` or `localhost` as production canonicals.
+- `src/config/jaipur.ts`: 12 Jaipur delivery hubs (Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, Bani Park, MI Road, Civil Lines, Tonk Road, Jagatpura, Pratap Nagar, Vidyadhar Nagar), 20 real Jaipur `302xxx` pin code mappings, and visible Jaipur FAQs.
+- `src/config/catalog.ts`: 13 structured products across 5 categories (`Disposable Vapes`, `Pod Systems`, `Starter Kits`, `Premium E-Liquids`, `Coils & Pods`) with specs and Jaipur stock inquiry metadata (no fabricated pricing or fake reviews).
+- `.env.example`: Documents `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, and `NEXT_PUBLIC_GA_ID`.
+
+### App Router Routes & Metadata
+- `src/app/layout.tsx`: Root `Metadata` (`en-IN`, `metadataBase` conditional on valid HTTPS `NEXT_PUBLIC_SITE_URL`, Open Graph, Twitter Card, `robots` directives, optional Search Console verification), `Viewport`, `Plus_Jakarta_Sans` via `next/font/google`, skip-to-content link, `<SiteHeader />`, `<SiteFooter />`, `<FloatingConciergeButton />`.
+- `src/app/page.tsx`: Primary Jaipur storefront landing page (`/`) with Server-Rendered JSON-LD (`Store`, `WebSite`, `WebPage`, `FAQPage`) and semantic sections inside `<main id="main-content">`.
+- `src/app/products/[slug]/page.tsx`: Statically generated (`generateStaticParams`) product detail pages matching the template product view screenshots, with `BreadcrumbList` + `Product` JSON-LD and unique per-product metadata.
+- `src/app/robots.ts`: Native `MetadataRoute.Robots` permitting public crawling and declaring `${siteUrl}/sitemap.xml` when `NEXT_PUBLIC_SITE_URL` is configured.
+- `src/app/sitemap.ts`: Native `MetadataRoute.Sitemap` emitting `/` and `/products/[slug]` when `NEXT_PUBLIC_SITE_URL` is configured (returns `[]` when unset so placeholder/localhost URLs are never emitted).
+- `src/app/opengraph-image.tsx` & `src/app/icon.tsx`: Build-time generated `1200x630` Open Graph image and `32x32` icon in the black-and-orange Jaipur theme.
+- `src/app/not-found.tsx`: Accessible `404` page with `noindex, nofollow` metadata.
+
+### Semantic UI Components
+- `src/components/ui/BrandLogo.tsx` & `src/components/ui/FloatingConciergeButton.tsx`
+- `src/components/sections/SiteHeader.tsx`: Sticky header, Jaipur announcement bar, semantic `<nav>`, mobile menu drawer.
+- `src/components/sections/HeroCarousel.tsx`: 3-slide carousel with single primary `<h1>` (`VAPE SHOP JAIPUR — PREMIUM VAPE DESTINATION`), `priority` LCP image loading, and 4 trust pillars.
+- `src/components/sections/TrustAndZones.tsx`: Jaipur trust stats (`100% QR Verified`, `Same-Day Jaipur Dispatch`, `12 Hubs`) + interactive Jaipur `302xxx` Pin Code Checker + 12 neighborhood selector pills.
+- `src/components/sections/CatalogSection.tsx`: Live search + category filter tabs (`All`, `Disposable Vapes`, `Pod Systems`, `Starter Kits`, `Premium E-Liquids`, `Coils & Pods`) + product cards.
+- `src/components/sections/AboutAndBrandsSection.tsx`: Jaipur-focused About copy + 9 verified brand cards.
+- `src/components/sections/JaipurStandardsSection.tsx`: Authentic buyer standards & 3 quality pillars (replaces fabricated testimonials with factual standards).
+- `src/components/sections/FaqSection.tsx`: Native `<details>`/`<summary>` FAQ accordion with all answers in initial SSR HTML.
+- `src/components/sections/ContactCtaSection.tsx`: Accessible Jaipur stock inquiry form with 18+ confirmation checkbox and concierge strip.
+- `src/components/sections/SiteFooter.tsx`: Top brands, categories, Jaipur express hubs, trending Jaipur searches, mandatory 18+ warning notice, and copyright bar.
+- `src/components/seo/JsonLd.tsx`: Safe server-side JSON-LD script renderer escaping `<` as `\u003c`.
+
+### Custom Studio Visual Assets (`public/images/`)
+- `hero-jaipur-1.jpg` (Hawa Mahal night silhouette + black/orange vapes)
+- `hero-jaipur-2.jpg` (Albert Hall Museum night silhouette + pod kits)
+- `product-disposable-orange.jpg`
+- `product-pod-system.jpg`
+- `product-starter-kit.jpg`
+- `product-eliquid.jpg`
+- `product-coils-pods.jpg`
+
+### Audit & Lighthouse Files
+- `scripts/seo-audit.mjs`: Automated Cheerio + Node `fetch` SEO audit script.
+- `lighthouserc.cjs`: Lighthouse CI mobile configuration (3 runs, local filesystem output).
+- `lighthouserc.desktop.cjs`: Lighthouse CI desktop configuration (3 runs, local filesystem output).
+
+---
+
+## 2. Installed Packages & Purpose
+
+| Package | Version | Purpose |
+| --- | --- | --- |
+| `next` | `16.5.1` | App Router framework, SSG, Metadata API, `next/image`, `next/font` |
+| `react` / `react-dom` | `19.3.1` | UI runtime |
+| `lucide-react` | `^1.0.0` | Lightweight tree-shakable vector icons |
+| `typescript` | `^5.8.3` | Static type checking |
+| `tailwindcss` / `@tailwindcss/postcss` | `^4.1.0` | Utility-first styling in black & orange theme |
+| `eslint` / `eslint-config-next` | `^9.26.0` / `16.5.1` | Next.js Core Web Vitals & TypeScript linting |
+| `schema-dts` | `^1.1.5` | Compile-time typed Schema.org JSON-LD validation |
+| `cheerio` | `^1.0.0` | Server HTML parsing in `scripts/seo-audit.mjs` |
+| `@lhci/cli` | `^0.15.1` | Local Lighthouse CI audit runner |
+
+---
+
+## 3. Keyword & Metadata Plan (Jaipur-Only Focus)
+
+- **Primary Keyword:** `vape shop jaipur`
+  - Placed naturally in Homepage `<title>`, `<meta name="description">`, primary `<h1>`, Hero copy, About Us copy, Footer links, and JSON-LD `Store` entity.
+- **Secondary Intent Keywords:** `buy vape in jaipur`, `disposable vape jaipur`, `pod system jaipur`, `e-liquid jaipur`, `vape delivery jaipur`, `vape shop malviya nagar jaipur`, `vape shop vaishali nagar jaipur`, `vape shop c scheme jaipur`.
+- **Homepage `<title>` (52 chars):** `Vape Shop Jaipur | Authentic Vapes, Pods & E-Liquids`
+- **Homepage `<meta name="description">` (142 chars):** `Vape Shop Jaipur: 100% QR-verified disposable vapes, pod systems, starter kits & e-liquids with same-day dispatch across Jaipur. Strictly 18+.`
+- **No `meta keywords` tag** (deprecated and avoided per standard).
+
+---
+
+## 4. Verification Results (Actual Run Outcomes)
+
+| Check | Command | Outcome | Notes |
+| --- | --- | --- | --- |
+| TypeScript check | `npm.cmd run typecheck` | **PASS** | 0 errors |
+| ESLint check | `npm.cmd run lint` | **PASS** | 0 errors, 0 warnings |
+| Production build | `npm.cmd run build` | **PASS** | 20 static/SSG routes built cleanly (`/`, 13 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon`, `/opengraph-image`, `/_not-found`). Next.js emits a build-time warning that `metadataBase` defaults to `http://localhost:3000` until `NEXT_PUBLIC_SITE_URL` is configured. |
+| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000` | **PASS (42 PASS, 4 WARN, 0 FAIL)** | All 4 warnings are expected while `NEXT_PUBLIC_SITE_URL` is unset (production domain check, homepage canonical, product detail canonical, empty sitemap URL list). Verified HTTP 200 on `/`, all 13 product pages, `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, HTTP 404 on unknown route, `lang="en-IN"`, single H1, 1,319 visible SSR words in `<main>`, 0 duplicate IDs, alt attributes on all images, and valid JSON-LD. |
+| Headless Chrome DOM dump | `chrome.exe --headless=new --dump-dom http://127.0.0.1:3000/` | **PASS** | Confirmed font preload, hero image preload, rendered FAQ & catalog markup. |
+| Lighthouse CI (`lhci autorun`) | `npm.cmd run seo:lighthouse` | **NOT VERIFIED (Sandbox Timeout)** | `lhci` found Chrome (`Healthcheck passed!`) and started the Next.js server, but `Run #1` timed out after 180s inside the sandboxed Windows environment. Single `lighthouse` CLI run also timed out after 60s in sandbox. Run outside the sandbox in a standard terminal after setting `NEXT_PUBLIC_SITE_URL` to record real mobile and desktop scores. |
+
+---
+
+## 5. Launch Blockers (Must Complete Before Production Deployment)
+
+1. **Production Domain (`NEXT_PUBLIC_SITE_URL`):** Set to your confirmed HTTPS domain (e.g., `https://yourdomain.in`) in production environment variables and rebuild. This enables:
+   - Production `metadataBase` for Open Graph / Twitter share URLs (removing Next.js's localhost fallback)
+   - Self-referencing `<link rel="canonical">` tags on `/` and `/products/[slug]`
+   - Populated `/sitemap.xml` URLs and `Sitemap:` directive in `/robots.txt`
+   - Passing `node scripts/seo-audit.mjs --url <URL> --require-prod-domain`
+2. **Confirmed Business Contact Details:** Set `NEXT_PUBLIC_WHATSAPP_NUMBER` (international format without `+`) and `NEXT_PUBLIC_CONTACT_EMAIL` in `.env.local` / hosting env vars so WhatsApp order buttons route directly to your live Jaipur concierge.
+3. **Catalog Pricing & Legal Review:** Confirmed INR prices (if displayed publicly) and compliance review for local Indian laws governing electronic nicotine delivery products and 18+ age-gating.
+4. **Lighthouse CI Verification:** Run `npm.cmd run seo:lighthouse` and `npm.cmd run seo:lighthouse:desktop` in a non-sandboxed terminal after `npm.cmd run build` to verify scores (`SEO >= 95`, `Performance >= 90`, `Accessibility >= 90`, `Best Practices >= 95`).
+
+---
+
+## 6. Post-Launch Deployment & Search Console Checklist
+
+- [ ] Deploy with HTTPS enforced and consistent `www` / non-`www` 301 redirect at the hosting/CDN layer.
+- [ ] Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, and optional `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_GA_ID` in production environment settings.
+- [ ] Run `npm run seo:audit -- --url https://your-domain.in --require-prod-domain` against the live deployment.
+- [ ] Verify the domain in [Google Search Console](https://search.google.com/search-console) and submit `https://your-domain.in/sitemap.xml`.
+- [ ] Run URL Inspection on `/` and top `/products/[slug]` routes in Search Console.
+- [ ] Validate live URLs with [PageSpeed Insights](https://pagespeed.web.dev/) and [Schema Markup Validator](https://validator.schema.org/).
+- [ ] Set up eligible local listings (Google Business Profile only if a real, verifiable, policy-compliant physical storefront exists; never fabricate an address).
