@@ -186,12 +186,12 @@ export function SiteFooter() {
             © {new Date().getFullYear()} <strong className="text-zinc-300">Vape Shop Jaipur</strong>. All rights reserved. Jaipur&apos;s Verified Authentic Vape Catalog.
           </p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link href="/#home" className="hover:text-orange-400">Home</Link>
+            <Link href="/" className="hover:text-orange-400">Home</Link>
             <Link href="/#products" className="hover:text-orange-400">Products</Link>
             <Link href="/#brands" className="hover:text-orange-400">Brands</Link>
-            <Link href="/#locations" className="hover:text-orange-400">Locations</Link>
-            <Link href="/#faq" className="hover:text-orange-400">FAQ</Link>
-            <Link href="/#contact" className="hover:text-orange-400">Contact</Link>
+            <Link href="/locations" className="hover:text-orange-400">Locations</Link>
+            <Link href="/blog" className="hover:text-orange-400">Blog</Link>
+            <Link href="/contact" className="hover:text-orange-400">Contact</Link>
             <span className="inline-flex items-center gap-1.5 text-zinc-300">
               <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
               Same-Day Jaipur Dispatch Active

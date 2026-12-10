@@ -6,7 +6,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-b border-zinc-900 bg-[#060608] py-14 sm:py-16"
+      className="scroll-mt-28 border-b border-zinc-900 bg-[#060608] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">

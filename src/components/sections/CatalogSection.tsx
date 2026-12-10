@@ -13,7 +13,17 @@ import {
 } from "@/config/catalog";
 import { getWhatsappHref } from "@/config/seo";
 
-export function CatalogSection() {
+interface CatalogSectionProps {
+  eyebrow?: string;
+  heading?: string;
+  subtitle?: string;
+}
+
+export function CatalogSection({
+  eyebrow = "Verified 100% Authentic Catalog",
+  heading = "Trending Devices & Flavors",
+  subtitle,
+}: CatalogSectionProps = {}) {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | "All">("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -45,23 +55,24 @@ export function CatalogSection() {
     <section
       id="products"
       aria-labelledby="catalog-heading"
-      className="border-b border-zinc-900 bg-[#060608] py-14 sm:py-16"
+      className="scroll-mt-28 border-b border-zinc-900 bg-[#060608] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header + Search Input */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
             <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
-              Verified 100% Authentic Catalog
+              {eyebrow}
             </p>
             <h2
               id="catalog-heading"
               className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
             >
-              Trending Devices &amp; Flavors
+              {heading}
             </h2>
             <p className="mt-1.5 text-sm text-zinc-400">
-              Showing {filteredProducts.length} premium products with same-day Jaipur dispatch
+              {subtitle ??
+                `Showing ${filteredProducts.length} premium products with same-day Jaipur dispatch`}
             </p>
           </div>
 

@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Graph } from "schema-dts";
 import {
-  ArrowRight,
   CheckCircle2,
-  Clock,
-  EyeOff,
   MapPin,
   MessageCircle,
-  QrCode,
-  ShieldCheck,
+  Truck,
 } from "lucide-react";
-import {
-  catalogProducts,
-  formatInr,
-  getSavingsAmount,
-} from "@/config/catalog";
 import { getHubBySlug, jaipurHubs } from "@/config/jaipur";
 import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CatalogSection } from "@/components/sections/CatalogSection";
 
 interface LocationPageProps {
   params: Promise<{ slug: string }>;
@@ -45,25 +36,19 @@ export async function generateMetadata({
   }
 
   const canonical = buildAbsoluteUrl(`/locations/${hub.slug}`);
-  const title = `Vape Shop in ${hub.name}, Jaipur (${hub.pinCodes[0]})`;
+  const title = `Vape Shop ${hub.name}, Jaipur (${hub.pinCodes[0]})`;
   const description = `QR-verified disposable vapes, pod systems & e-liquids in ${hub.name}, Jaipur (${hub.pinCodes[0]}). Same-day discreet delivery across ${hub.zoneDirection}. 18+.`;
 
   return {
     title,
     description,
-    ...(canonical
-      ? {
-          alternates: {
-            canonical,
-          },
-        }
-      : {}),
+    alternates: { canonical },
     openGraph: {
       title: `${title} | Vape Shop Jaipur`,
       description,
       type: "website",
       locale: siteConfig.locale,
-      ...(canonical ? { url: canonical } : {}),
+      url: canonical,
       images: [
         {
           url: siteConfig.ogImagePath,
@@ -73,13 +58,20 @@ export async function generateMetadata({
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Vape Shop Jaipur`,
+      description,
+      images: [siteConfig.ogImagePath],
+    },
   };
 }
 
 function buildLocationJsonLd(hub: NonNullable<ReturnType<typeof getHubBySlug>>): Graph {
-  const baseId = siteConfig.siteUrl ?? "urn:vape-shop-jaipur";
+  const baseId = siteConfig.siteUrl;
   const orgId = `${baseId}#organization`;
   const homeUrl = buildAbsoluteUrl("/");
+  const locationsUrl = buildAbsoluteUrl("/locations");
   const locationUrl = buildAbsoluteUrl(`/locations/${hub.slug}`);
 
   return {
@@ -88,23 +80,13 @@ function buildLocationJsonLd(hub: NonNullable<ReturnType<typeof getHubBySlug>>):
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Vape Shop Jaipur",
-            ...(homeUrl ? { item: homeUrl } : {}),
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Jaipur Delivery Hubs",
-            ...(homeUrl ? { item: `${homeUrl}#locations` } : {}),
-          },
+          { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
+          { "@type": "ListItem", position: 2, name: "Locations", item: locationsUrl },
           {
             "@type": "ListItem",
             position: 3,
             name: `${hub.name}, Jaipur`,
-            ...(locationUrl ? { item: locationUrl } : {}),
+            item: locationUrl,
           },
         ],
       },
@@ -113,8 +95,9 @@ function buildLocationJsonLd(hub: NonNullable<ReturnType<typeof getHubBySlug>>):
         "@id": `${baseId}#hub-${hub.slug}`,
         name: `Vape Shop Jaipur — ${hub.name} Express Hub`,
         description: hub.localGuide,
+        telephone: `+${siteConfig.whatsappNumber}`,
         parentOrganization: { "@id": orgId },
-        ...(locationUrl ? { url: locationUrl } : {}),
+        url: locationUrl,
         areaServed: {
           "@type": "Place",
           name: `${hub.name}, Jaipur, Rajasthan`,
@@ -132,20 +115,20 @@ function buildLocationJsonLd(hub: NonNullable<ReturnType<typeof getHubBySlug>>):
         mainEntity: [
           {
             "@type": "Question",
-            name: `Does Vape Shop Jaipur deliver to ${hub.name} (${hub.pinCodes[0]})?`,
+            name: `How fast can I get vape delivery in ${hub.name}, Jaipur?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Yes, Vape Shop Jaipur provides same-day express dispatch across ${hub.name} including ${hub.landmarks} (${hub.pinCodes.join(
+              text: `Vape Shop Jaipur operates same-day express dispatch serving ${hub.name} (${hub.landmarks}) across pin codes ${hub.pinCodes.join(
                 ", "
-              )}) for verified 18+ adult buyers.`,
+              )} after WhatsApp stock confirmation.`,
             },
           },
           {
             "@type": "Question",
-            name: `Are vapes delivered in ${hub.name} QR-verified and discreetly packed?`,
+            name: `Are products delivered to ${hub.name} 100% authentic?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Yes. Every order delivered to ${hub.name}, Jaipur ships factory-sealed with official manufacturer scratch-and-scan QR codes inside plain, tamper-evident unbranded packaging.`,
+              text: `Yes. Every device features a manufacturer scratch-and-verify security hologram QR code that can be authenticated directly on official brand portals.`,
             },
           },
         ],
@@ -161,10 +144,14 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
     notFound();
   }
 
-  const topProducts = catalogProducts.slice(0, 8);
   const nearbyHubs = hub.nearbySlugs
     .map((s) => getHubBySlug(s))
     .filter((h): h is NonNullable<typeof h> => Boolean(h));
+
+  const landmarkList = hub.landmarks
+    .split(/,|&/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   const whatsappHref = getWhatsappHref(
     `Hello Vape Shop Jaipur, I want same-day delivery in ${hub.name} (${hub.pinCodes[0]}). Please share available stock.`
@@ -173,255 +160,217 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
   return (
     <>
       <JsonLd data={buildLocationJsonLd(hub)} />
-      <main id="main-content" className="bg-[#060608] pb-16">
-        {/* Breadcrumb */}
+      <main id="main-content" className="bg-[#060608]">
+        {/* Top Breadcrumb Bar */}
         <div className="border-b border-zinc-900 bg-[#08080C] py-3.5">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-zinc-400">
               <Link href="/" className="hover:text-orange-400">
-                Vape Shop Jaipur
+                Home
               </Link>
               <span aria-hidden="true">&rsaquo;</span>
-              <Link href="/#locations" className="hover:text-orange-400">
-                Jaipur Locations
+              <Link href="/locations" className="hover:text-orange-400">
+                Locations
               </Link>
               <span aria-hidden="true">&rsaquo;</span>
-              <span className="font-semibold text-orange-400">
-                {hub.name} ({hub.pinCodes[0]})
-              </span>
+              <span className="font-semibold text-orange-400">{hub.name}</span>
             </nav>
 
-            <p className="inline-flex items-center gap-2 text-zinc-400">
-              <MapPin className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
-              <span className="font-semibold text-zinc-200">{hub.zoneDirection}</span>
-              <span aria-hidden="true">•</span>
-              <span>Pin {hub.pinCodes.join(", ")}</span>
-            </p>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-[#0D0D13] px-3 py-1 text-[11px] font-semibold text-zinc-300">
+              <MapPin className="h-3 w-3 text-orange-400" aria-hidden="true" />
+              <span>Hub: {hub.name}</span>
+            </span>
           </div>
         </div>
 
-        {/* Hero Intro */}
+        {/* Hero Summary Card (Matches Template Screenshots 8–9) */}
         <section
           aria-labelledby="location-h1"
-          className="border-b border-zinc-900 bg-[#060608] py-12 sm:py-16"
+          className="border-b border-zinc-900 bg-[#060608] py-10 sm:py-12"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/10 px-3.5 py-1.5 text-xs font-bold text-orange-400">
-              <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
-              <span>{hub.dispatchWindow}</span>
-              <span>•</span>
-              <span>Pin {hub.pinCodes.join(", ")}</span>
-            </p>
-
-            <h1
-              id="location-h1"
-              className="mt-4 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl"
-            >
-              Vape Shop in {hub.name},{" "}
-              <span className="text-orange-500">Jaipur</span>
-            </h1>
-
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-              {hub.localGuide}
-            </p>
-
-            <p className="mt-3 text-xs text-zinc-400 sm:text-sm">
-              <strong className="text-zinc-200">Areas Covered:</strong> {hub.landmarks}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="orange-glow-btn inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-extrabold text-black transition hover:bg-orange-400"
-              >
-                <MessageCircle className="h-4 w-4 fill-black" aria-hidden="true" />
-                <span>Order on WhatsApp ({hub.name})</span>
-              </a>
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#0D0D13] px-5 py-3.5 text-sm font-semibold text-zinc-200 transition hover:border-orange-500/50 hover:text-white"
-              >
-                <span>Back to All 52 Products</span>
-                <ArrowRight className="h-4 w-4 text-orange-400" aria-hidden="true" />
-              </Link>
-            </div>
-
-            {/* 3 Local Trust Cards */}
-            <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5">
-                <QrCode className="h-5 w-5 text-orange-400" aria-hidden="true" />
-                <h2 className="mt-3 text-base font-bold text-white">
-                  100% QR-Verified in {hub.name}
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                  Every device delivered to {hub.pinCodes.join(", ")} carries the official brand hologram scratch code.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5">
-                <Clock className="h-5 w-5 text-orange-400" aria-hidden="true" />
-                <h2 className="mt-3 text-base font-bold text-white">
-                  Same-Day Dispatch ({hub.zoneDirection})
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                  Local Jaipur dispatch serving {hub.landmarks} without multi-day waiting.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5">
-                <EyeOff className="h-5 w-5 text-orange-400" aria-hidden="true" />
-                <h2 className="mt-3 text-base font-bold text-white">
-                  Discreet Tamper-Proof Box
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                  Plain, unbranded outer packaging with mandatory 18+ age verification at delivery.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Bestsellers for this Jaipur Hub */}
-        <section
-          aria-labelledby="hub-bestsellers-heading"
-          className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8"
-        >
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
-                In Stock for {hub.name}, Jaipur
+            <div className="rounded-3xl border border-zinc-800/90 bg-[#0A0A0E] p-6 sm:p-10">
+              <p className="inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/10 px-3.5 py-1.5 text-xs font-bold text-orange-400">
+                <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
+                <span>Same-Day Express Delivery Active</span>
               </p>
-              <h2
-                id="hub-bestsellers-heading"
-                className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+
+              <h1
+                id="location-h1"
+                className="mt-4 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl"
               >
-                Popular Vapes &amp; Pod Kits in {hub.name}
-              </h2>
-            </div>
-            <Link href="/#products" className="text-xs font-bold text-orange-400 hover:text-orange-300">
-              View All 52 &rsaquo;
-            </Link>
-          </div>
+                Vape Shop {hub.name} —{" "}
+                <span className="text-orange-500">Same-Day Express Delivery</span>
+              </h1>
 
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {topProducts.map((product) => {
-              const savings = getSavingsAmount(product);
-              const prodWa = getWhatsappHref(
-                `Hello Vape Shop Jaipur, I want to order ${product.name} (${formatInr(
-                  product.price
-                )}) for delivery in ${hub.name} (${hub.pinCodes[0]}).`
-              );
-              return (
-                <article
-                  key={product.slug}
-                  className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-2.5 transition hover:border-orange-500/50 sm:p-3.5"
-                >
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="relative block aspect-square overflow-hidden rounded-xl bg-[#060608]"
-                  >
-                    <Image
-                      src={product.image}
-                      alt={product.imageAlt}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    {savings > 0 && (
-                      <span className="absolute top-2 left-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-extrabold text-black sm:top-3 sm:left-3 sm:px-3 sm:py-1">
-                        Save {formatInr(savings)}
-                      </span>
-                    )}
-                    <span className="absolute top-2 right-2 max-w-[44%] truncate rounded-full border border-zinc-700 bg-black/80 px-2 py-0.5 text-[9px] font-bold text-zinc-200 uppercase sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
-                      {product.brand}
-                    </span>
-                  </Link>
-                  <div className="mt-2.5 flex flex-1 flex-col justify-between sm:mt-3.5">
-                    <div>
-                      <h3 className="truncate text-xs font-bold text-white group-hover:text-orange-400 sm:text-sm">
-                        <Link href={`/products/${product.slug}`}>{product.name}</Link>
-                      </h3>
-                      <div className="mt-1 flex flex-wrap items-baseline gap-1.5 sm:mt-1.5 sm:gap-2">
-                        <span className="text-base font-extrabold text-orange-500 sm:text-lg">
-                          {formatInr(product.price)}
-                        </span>
-                        <span className="text-[11px] text-zinc-500 line-through sm:text-xs">
-                          {formatInr(product.comparePrice)}
-                        </span>
-                      </div>
-                    </div>
-                    <a
-                      href={prodWa}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-orange-500 px-3 py-2 text-[11px] font-extrabold text-black transition hover:bg-orange-400 sm:mt-3.5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
-                    >
-                      <MessageCircle className="h-3 w-3 shrink-0 fill-black sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                      <span>Chat on WhatsApp</span>
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+                {hub.localGuide}
+              </p>
 
-        {/* Local FAQs & Nearby Jaipur Hubs */}
-        <section
-          aria-labelledby="nearby-hubs-heading"
-          className="mx-auto mt-14 max-w-7xl border-t border-zinc-900 px-4 pt-12 sm:px-6 lg:px-8"
-        >
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h2 className="text-xl font-extrabold text-white sm:text-2xl">
-                {hub.name} Delivery FAQs
-              </h2>
-              <div className="mt-4 space-y-3">
-                <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5">
-                  <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-                    <CheckCircle2 className="h-4 w-4 text-orange-400" aria-hidden="true" />
-                    <span>Does Vape Shop Jaipur deliver to {hub.name} ({hub.pinCodes[0]})?</span>
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-                    Yes, we cover {hub.landmarks} ({hub.pinCodes.join(", ")}) with same-day express dispatch for verified 18+ buyers.
+              {/* 4 Mini Summary Cards */}
+              <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+                <div className="rounded-2xl border border-zinc-800/90 bg-[#060608] p-4">
+                  <p className="text-[10px] font-extrabold tracking-wider text-zinc-500 uppercase">
+                    Estimated Dispatch
+                  </p>
+                  <p className="mt-1.5 text-sm font-extrabold text-orange-400">
+                    Same-Day Jaipur
                   </p>
                 </div>
-                <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5">
-                  <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-                    <ShieldCheck className="h-4 w-4 text-orange-400" aria-hidden="true" />
-                    <span>Are devices delivered in {hub.name} QR-verified and discreet?</span>
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
-                    Every order arrives factory-sealed with official manufacturer scratch-off QR codes inside plain, tamper-evident packaging.
+                <div className="rounded-2xl border border-zinc-800/90 bg-[#060608] p-4">
+                  <p className="text-[10px] font-extrabold tracking-wider text-zinc-500 uppercase">
+                    Dispatch Hub
+                  </p>
+                  <p className="mt-1.5 truncate text-sm font-extrabold text-white">
+                    {hub.name} ({hub.zoneDirection})
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-zinc-800/90 bg-[#060608] p-4">
+                  <p className="text-[10px] font-extrabold tracking-wider text-zinc-500 uppercase">
+                    Authenticity
+                  </p>
+                  <p className="mt-1.5 text-sm font-extrabold text-orange-400">
+                    100% QR Verified
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-zinc-800/90 bg-[#060608] p-4">
+                  <p className="text-[10px] font-extrabold tracking-wider text-zinc-500 uppercase">
+                    Packaging
+                  </p>
+                  <p className="mt-1.5 text-sm font-extrabold text-white">
+                    Plain Discreet Box
                   </p>
                 </div>
               </div>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="orange-glow-btn inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-xs font-extrabold text-black transition hover:bg-orange-400 sm:text-sm"
+                >
+                  <MessageCircle className="h-4 w-4 fill-black" aria-hidden="true" />
+                  <span>Order on WhatsApp ({hub.name})</span>
+                </a>
+                <Link
+                  href="/locations"
+                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#101016] px-5 py-3 text-xs font-bold text-zinc-200 transition hover:border-orange-500/45 hover:text-white sm:text-sm"
+                >
+                  <span>All 12 Jaipur Hubs</span>
+                </Link>
+              </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <h2 id="nearby-hubs-heading" className="text-xl font-extrabold text-white sm:text-2xl">
-                Nearby Jaipur Express Hubs
-              </h2>
-              <div className="mt-4 space-y-2.5">
-                {nearbyHubs.map((near) => (
-                  <Link
-                    key={near.slug}
-                    href={`/locations/${near.slug}`}
-                    className="flex items-center justify-between rounded-xl border border-zinc-800/90 bg-[#0B0B10] px-4 py-3 text-xs transition hover:border-orange-500/50"
-                  >
-                    <span className="font-bold text-white">
-                      Vape Shop {near.name}, Jaipur ({near.pinCodes[0]})
+            {/* 2 Info Boxes Side-by-Side (Pincodes & Key Delivery Points) */}
+            <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+              <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-6">
+                <h2 className="flex items-center gap-2 text-sm font-extrabold text-white">
+                  <MapPin className="h-4 w-4 text-orange-400" aria-hidden="true" />
+                  <span>Pincodes Covered in {hub.name}</span>
+                </h2>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {hub.pinCodes.map((pin) => (
+                    <span
+                      key={pin}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#060608] px-3.5 py-2 text-xs font-bold text-zinc-200"
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                      <span>PIN: {pin}</span>
                     </span>
-                    <span className="font-semibold text-orange-400">View Hub &rsaquo;</span>
-                  </Link>
-                ))}
-                <Link
-                  href="/#locations"
-                  className="inline-flex items-center gap-1.5 pt-2 text-xs font-bold text-orange-400 hover:text-orange-300"
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-zinc-400">
+                  Have a nearby Jaipur pin code? Our dispatch network covers surrounding roads and sectors across {hub.zoneDirection}.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-6">
+                <h2 className="flex items-center gap-2 text-sm font-extrabold text-white">
+                  <Truck className="h-4 w-4 text-orange-400" aria-hidden="true" />
+                  <span>Key Delivery Points in {hub.name}</span>
+                </h2>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {landmarkList.map((point) => (
+                    <span
+                      key={point}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#060608] px-3 py-2 text-xs font-medium text-zinc-200"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                      <span>{point}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Full Searchable & Filterable Catalog for this Hub */}
+        <CatalogSection
+          eyebrow={`Full Catalog in Stock • Express ${hub.name} Dispatch`}
+          heading={`All Authentic Products Available in ${hub.name}`}
+          subtitle={`Showing all 52 devices, pods & e-liquids ready for same-day delivery to ${hub.name}, Jaipur`}
+        />
+
+        {/* Location FAQs & Nearby Hubs */}
+        <section
+          aria-labelledby="hub-faq-heading"
+          className="border-b border-zinc-900 bg-[#07070A] py-12 sm:py-14"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-6 sm:p-8 lg:col-span-8">
+                <h2
+                  id="hub-faq-heading"
+                  className="text-xl font-extrabold text-white sm:text-2xl"
                 >
-                  <span>All 12 Jaipur Hubs on Main Storefront</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
+                  Frequently Asked Questions about Vape Delivery in {hub.name}
+                </h2>
+                <div className="mt-5 space-y-5">
+                  <div>
+                    <h3 className="text-sm font-bold text-orange-400">
+                      How fast can I get vape delivery in {hub.name}?
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                      Our Jaipur dispatch network serves {hub.landmarks} ({hub.pinCodes.join(", ")}) with same-day express courier delivery after WhatsApp confirmation.
+                    </p>
+                  </div>
+                  <div className="border-t border-zinc-800/80 pt-4">
+                    <h3 className="text-sm font-bold text-orange-400">
+                      Are products delivered to {hub.name} 100% authentic?
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                      Yes! Every device features a manufacturer scratch-and-verify security hologram QR code that can be authenticated directly on official brand portals.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4">
+                <h2 className="text-lg font-extrabold text-white">
+                  Nearby Jaipur Express Hubs
+                </h2>
+                <div className="mt-4 space-y-2.5">
+                  {nearbyHubs.map((near) => (
+                    <Link
+                      key={near.slug}
+                      href={`/locations/${near.slug}`}
+                      className="flex items-center justify-between rounded-xl border border-zinc-800/90 bg-[#0B0B10] px-4 py-3 text-xs transition hover:border-orange-500/50"
+                    >
+                      <span className="font-bold text-white">
+                        Vape Shop {near.name} ({near.pinCodes[0]})
+                      </span>
+                      <span className="font-semibold text-orange-400">Explore &rsaquo;</span>
+                    </Link>
+                  ))}
+                  <Link
+                    href="/locations"
+                    className="inline-block pt-2 text-xs font-bold text-orange-400 hover:text-orange-300"
+                  >
+                    View All 12 Jaipur Hubs &rsaquo;
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

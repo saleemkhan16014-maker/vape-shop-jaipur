@@ -118,7 +118,7 @@ export function TrustAndZones() {
       <section
         id="locations"
         aria-labelledby="jaipur-locations-heading"
-        className="border-b border-zinc-900 bg-[#09090D] py-10 sm:py-12"
+        className="scroll-mt-28 border-b border-zinc-900 bg-[#09090D] py-10 sm:py-12"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -136,13 +136,12 @@ export function TrustAndZones() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => setSelectedHubSlug(null)}
+              <Link
+                href="/locations"
                 className="rounded-xl border border-zinc-800 bg-[#111118] px-4 py-2.5 text-xs font-bold text-zinc-200 transition hover:border-orange-500/40 hover:text-orange-400"
               >
                 All {jaipurHubs.length} Hubs &rsaquo;
-              </button>
+              </Link>
               <button
                 type="button"
                 onClick={() => setShowPinChecker((prev) => !prev)}

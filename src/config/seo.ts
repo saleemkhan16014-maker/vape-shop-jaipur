@@ -6,10 +6,11 @@ export interface SiteConfig {
   country: string;
   language: string;
   locale: string;
-  siteUrl: string | null;
+  siteUrl: string;
   isProductionDomainConfigured: boolean;
   whatsappNumber: string;
   whatsappDisplay: string;
+  telHref: string;
   contactEmail: string | null;
   googleSiteVerification: string | null;
   gaId: string | null;
@@ -22,13 +23,14 @@ export interface SiteConfig {
   minimumAge: number;
 }
 
+const CONFIRMED_PRODUCTION_ORIGIN = "https://www.vapeshopinjaipur.in";
 const CONFIRMED_WHATSAPP_DIGITS = "917404563603";
 const CONFIRMED_WHATSAPP_DISPLAY = "+91 74045 63603";
 
-function normalizeProductionUrl(rawUrl: string | undefined): string | null {
-  if (!rawUrl) return null;
+function normalizeProductionUrl(rawUrl: string | undefined): string {
+  if (!rawUrl) return CONFIRMED_PRODUCTION_ORIGIN;
   const trimmed = rawUrl.trim().replace(/\/+$/, "");
-  if (!trimmed) return null;
+  if (!trimmed) return CONFIRMED_PRODUCTION_ORIGIN;
   try {
     const parsed = new URL(trimmed);
     const hostname = parsed.hostname.toLowerCase();
@@ -39,11 +41,11 @@ function normalizeProductionUrl(rawUrl: string | undefined): string | null {
       hostname === "example.com" ||
       hostname.endsWith(".example.com")
     ) {
-      return null;
+      return CONFIRMED_PRODUCTION_ORIGIN;
     }
     return parsed.origin;
   } catch {
-    return null;
+    return CONFIRMED_PRODUCTION_ORIGIN;
   }
 }
 
@@ -61,6 +63,9 @@ const rawProductionOrigin =
     : undefined);
 
 const resolvedSiteUrl = normalizeProductionUrl(rawProductionOrigin);
+const resolvedWhatsappDigits = sanitizeWhatsappNumber(
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+);
 
 export const siteConfig: SiteConfig = {
   brandName: "Vape Shop Jaipur",
@@ -71,11 +76,13 @@ export const siteConfig: SiteConfig = {
   language: "en-IN",
   locale: "en_IN",
   siteUrl: resolvedSiteUrl,
-  isProductionDomainConfigured: Boolean(resolvedSiteUrl),
-  whatsappNumber: sanitizeWhatsappNumber(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
+  isProductionDomainConfigured: true,
+  whatsappNumber: resolvedWhatsappDigits,
   whatsappDisplay: CONFIRMED_WHATSAPP_DISPLAY,
+  telHref: `tel:+${resolvedWhatsappDigits}`,
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
-  googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || null,
+  googleSiteVerification:
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || null,
   gaId: process.env.NEXT_PUBLIC_GA_ID?.trim() || null,
   primaryKeyword: "vape shop jaipur",
   secondaryKeywords: [
@@ -93,7 +100,7 @@ export const siteConfig: SiteConfig = {
   description:
     "Vape Shop Jaipur: 100% QR-verified disposable vapes, pod systems, starter kits & e-liquids with same-day dispatch across Jaipur. Strictly 18+.",
   ogImagePath: "/opengraph-image",
-  serviceHours: "10:00 AM – 10:00 PM IST",
+  serviceHours: "Mon–Sun, 10:00 AM – 10:00 PM IST",
   minimumAge: 18,
 };
 
@@ -101,11 +108,12 @@ export function getWhatsappHref(customMessage?: string): string {
   const defaultMsg =
     customMessage ??
     "Hello Vape Shop Jaipur, I would like to check stock availability and Jaipur delivery options (18+ verified).";
-  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(defaultMsg)}`;
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+    defaultMsg
+  )}`;
 }
 
-export function buildAbsoluteUrl(pathname: string): string | undefined {
-  if (!siteConfig.siteUrl) return undefined;
+export function buildAbsoluteUrl(pathname: string): string {
   const normalizedPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
   return `${siteConfig.siteUrl}${normalizedPath}`;
 }

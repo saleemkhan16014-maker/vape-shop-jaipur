@@ -20,7 +20,7 @@ export function AboutAndBrandsSection() {
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="border-b border-zinc-900 bg-[#07070A] py-14 sm:py-16"
+        className="scroll-mt-28 border-b border-zinc-900 bg-[#07070A] py-14 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
@@ -107,7 +107,7 @@ export function AboutAndBrandsSection() {
       <section
         id="brands"
         aria-labelledby="brands-heading"
-        className="border-b border-zinc-900 bg-[#060608] py-12"
+        className="scroll-mt-28 border-b border-zinc-900 bg-[#060608] py-12"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

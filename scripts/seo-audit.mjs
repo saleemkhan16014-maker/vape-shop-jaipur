@@ -245,12 +245,11 @@ async function auditRoute(baseUrl, pathname, label) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "";
+  const configuredSiteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.vapeshopinjaipur.in";
 
   console.log(`\nRunning Brandmingo Automated SEO Audit against: ${args.url}`);
-  console.log(
-    `Configured NEXT_PUBLIC_SITE_URL: ${configuredSiteUrl || "(unset — local verification mode)"}\n`
-  );
+  console.log(`Configured Production Origin: ${configuredSiteUrl}\n`);
 
   if (args.requireProdDomain && (!configuredSiteUrl || hasPlaceholderDomain(configuredSiteUrl))) {
     record(
@@ -327,8 +326,16 @@ async function main() {
     }
   }
 
-  // Audit a sample Jaipur location hub page
+  // Audit dedicated Jaipur SEO pages
+  await auditRoute(args.url, "/locations", "Locations Index");
   await auditRoute(args.url, "/locations/malviya-nagar", "Location Hub");
+  await auditRoute(args.url, "/blog", "Blog Index");
+  await auditRoute(
+    args.url,
+    "/blog/best-disposable-vape-in-jaipur-2026-buyers-guide",
+    "Blog Detail"
+  );
+  await auditRoute(args.url, "/contact", "Contact Page");
 
   // Audit a product detail page matching template screenshots
   await auditRoute(
@@ -357,20 +364,26 @@ async function main() {
     record("FAIL", "sitemap.xml", "Contains placeholder/localhost URL in sitemap.xml");
   } else {
     const locMatches = [...sitemapText.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-    if (configuredSiteUrl && locMatches.length === 0) {
-      record("FAIL", "sitemap.xml", "NEXT_PUBLIC_SITE_URL is set but sitemap.xml has 0 URLs");
-    } else if (!configuredSiteUrl && locMatches.length === 0) {
-      record(
-        "WARN",
-        "sitemap.xml",
-        "200 OK (empty URL list while NEXT_PUBLIC_SITE_URL is unset to prevent placeholder URLs)"
-      );
+    if (locMatches.length === 0) {
+      record("FAIL", "sitemap.xml", "sitemap.xml has 0 URLs");
     } else {
       const hasHash = locMatches.some((u) => u.includes("#"));
       if (hasHash) {
         record("FAIL", "sitemap.xml", "Contains forbidden hash (#) URL");
       } else {
         record("PASS", "sitemap.xml", `200 OK with ${locMatches.length} valid URL(s)`);
+        let brokenSitemapRoutes = 0;
+        for (const loc of locMatches) {
+          const parsedLoc = new URL(loc);
+          const checkRes = await fetchWithTimeout(`${args.url}${parsedLoc.pathname}`);
+          if (checkRes.status !== 200) {
+            brokenSitemapRoutes += 1;
+            record("FAIL", `Sitemap Route ${parsedLoc.pathname}`, `Expected 200, got ${checkRes.status}`);
+          }
+        }
+        if (brokenSitemapRoutes === 0) {
+          record("PASS", "Sitemap URL Verification", `All ${locMatches.length} sitemap routes return HTTP 200`);
+        }
       }
     }
   }

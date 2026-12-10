@@ -2,6 +2,7 @@
 
 **Project Directory:** `frontend/`  
 **Target Brand:** Vape Shop Jaipur  
+**Confirmed Production Domain:** `https://www.vapeshopinjaipur.in`  
 **Primary Keyword Target:** `vape shop jaipur` (Jaipur, Rajasthan, India — `en-IN` / `en_IN`)  
 **Visual Theme:** Obsidian Black (`#060608`) & Vibrant Orange (`#FF6B00` / `#FF8C1A`)  
 **Standard Followed:** `GEMINI.md` (Brandmingo Next.js SEO Development Standard)
@@ -20,9 +21,12 @@
 - `src/app/layout.tsx`: Root `Metadata` (`en-IN`, `metadataBase` conditional on valid HTTPS `NEXT_PUBLIC_SITE_URL`, Open Graph, Twitter Card, `robots` directives, optional Search Console verification), `Viewport`, `Plus_Jakarta_Sans` via `next/font/google`, skip-to-content link, `<SiteHeader />`, `<SiteFooter />`, `<FloatingConciergeButton />`.
 - `src/app/page.tsx`: Primary Jaipur storefront landing page (`/`) with Server-Rendered JSON-LD (`Store`, `WebSite`, `WebPage`, `FAQPage`) and semantic sections inside `<main id="main-content">`.
 - `src/app/products/[slug]/page.tsx`: Statically generated (`generateStaticParams`) product detail pages matching the template product view screenshots, with `BreadcrumbList` + `Product` JSON-LD and unique per-product metadata.
-- `src/app/locations/[slug]/page.tsx`: 12 statically generated (`generateStaticParams`) Jaipur neighborhood hub pages (`/locations/malviya-nagar`, `/locations/vaishali-nagar`, `/locations/c-scheme`, etc.) with distinct local landmarks, pin codes, local FAQs, and `BreadcrumbList` + `Store` + `FAQPage` JSON-LD.
-- `src/app/robots.ts`: Native `MetadataRoute.Robots` permitting public crawling and declaring `${siteUrl}/sitemap.xml` when `NEXT_PUBLIC_SITE_URL` is configured.
-- `src/app/sitemap.ts`: Native `MetadataRoute.Sitemap` emitting 65 URLs (`/` + 12 `/locations/[slug]` + 52 `/products/[slug]`) when `NEXT_PUBLIC_SITE_URL` (or `VERCEL_PROJECT_PRODUCTION_URL`) is configured (returns `[]` when unset so placeholder/localhost URLs are never emitted).
+- `src/app/locations/page.tsx`: Dedicated `/locations` storefront hub directory displaying all 12 Jaipur delivery hubs (`Explore Hub >` cards + pin codes + landmarks), reusable 52-product catalog, express network pillars, and Jaipur delivery FAQs (`BreadcrumbList` + `ItemList` + `FAQPage` JSON-LD).
+- `src/app/locations/[slug]/page.tsx`: 12 statically generated (`generateStaticParams`) Jaipur neighborhood hub pages (`/locations/malviya-nagar`, `/locations/vaishali-nagar`, etc.) with 4 summary cards, pin codes, key delivery points, reusable 52-product catalog, local FAQs, and nearby hubs (`BreadcrumbList` + `Store` + `FAQPage` JSON-LD).
+- `src/app/blog/page.tsx` & `src/app/blog/[slug]/page.tsx`: Dedicated `/blog` guides directory (filterable by category + live search) and 6 statically generated `/blog/[slug]` Jaipur buying guide & device review articles (`Blog` / `Article` + `BreadcrumbList` JSON-LD).
+- `src/app/contact/page.tsx`: Dedicated `/contact` page with Call/WhatsApp (`+91 74045 63603`), Jaipur service coverage, 3-step fulfillment guide, and `ContactPage` + `BreadcrumbList` JSON-LD.
+- `src/app/robots.ts`: Native `MetadataRoute.Robots` permitting public crawling and declaring `https://www.vapeshopinjaipur.in/sitemap.xml`.
+- `src/app/sitemap.ts`: Native `MetadataRoute.Sitemap` emitting 74 live canonical URLs (`/` + `/locations` + `/blog` + `/contact` + 12 `/locations/[slug]` + 6 `/blog/[slug]` + 52 `/products/[slug]`) on `https://www.vapeshopinjaipur.in`.
 - `src/app/opengraph-image.tsx` & `src/app/icon.png`: Build-time `1200x630` Open Graph image and user-supplied `512x512` PNG favicon (`vape-shop-jaipur-favicon.png`).
 - `src/app/not-found.tsx`: Accessible `404` page with `noindex, nofollow` metadata.
 
@@ -89,8 +93,8 @@
 | --- | --- | --- | --- |
 | TypeScript check | `npm.cmd run typecheck` | **PASS** | 0 errors |
 | ESLint check | `npm.cmd run lint` | **PASS** | 0 errors, 0 warnings |
-| Production build | `npm.cmd run build` | **PASS** | 71 static/SSG routes built cleanly (`/`, 12 `/locations/[slug]`, 52 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon.png`, `/opengraph-image`, `/_not-found`). Next.js emits a build-time warning that `metadataBase` defaults to `http://localhost:3000` until `NEXT_PUBLIC_SITE_URL` is configured. |
-| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000` | **PASS (105 PASS, 5 WARN, 0 FAIL)** | All 5 warnings are expected while `NEXT_PUBLIC_SITE_URL` is unset (production domain check, 3 route canonicals, empty sitemap URL list). Verified HTTP 200 on `/`, all 12 location hub pages, all 52 product pages, `/opengraph-image`, `/icon.png`, `/robots.txt`, `/sitemap.xml`, HTTP 404 on unknown route, `lang="en-IN"`, single H1 per route, 1,447 visible SSR words on `/`, 0 duplicate IDs, alt attributes on all 58 `<img>` tags, and valid JSON-LD. |
+| Production build | `npm.cmd run build` | **PASS** | 80 static/SSG routes built cleanly (`/`, `/locations`, 12 `/locations/[slug]`, `/blog`, 6 `/blog/[slug]`, `/contact`, 52 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon.png`, `/opengraph-image`, `/_not-found`) with zero `metadataBase` warnings. |
+| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000 --require-prod-domain` | **PASS (166 PASS, 0 WARN, 0 FAIL)** | Verified `https://www.vapeshopinjaipur.in` canonicals, `/robots.txt`, `/sitemap.xml` (all 74 URLs returning HTTP 200), `/`, `/locations`, `/locations/malviya-nagar`, `/blog`, `/blog/best-disposable-vape-in-jaipur-2026-buyers-guide`, `/contact`, `/products/elfbar-bc5000-disposable-vape-grape-energy`, `lang="en-IN"`, single H1 per route, 0 duplicate IDs, alt attributes on all `<img>` tags, valid JSON-LD, and HTTP 404 on unknown routes. |
 | Headless Chrome DOM dump | `chrome.exe --headless=new --dump-dom http://127.0.0.1:3000/` | **PASS** | Confirmed font preload, hero image preload, rendered FAQ & catalog markup. |
 | Lighthouse CI (`lhci autorun`) | `npm.cmd run seo:lighthouse` | **NOT VERIFIED (Sandbox Timeout)** | `lhci` found Chrome (`Healthcheck passed!`) and started the Next.js server, but `Run #1` timed out after 180s inside the sandboxed Windows environment. Single `lighthouse` CLI run also timed out after 60s in sandbox. Run outside the sandbox in a standard terminal after setting `NEXT_PUBLIC_SITE_URL` to record real mobile and desktop scores. |
 
