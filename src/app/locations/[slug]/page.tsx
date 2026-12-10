@@ -46,9 +46,7 @@ export async function generateMetadata({
 
   const canonical = buildAbsoluteUrl(`/locations/${hub.slug}`);
   const title = `Vape Shop in ${hub.name}, Jaipur (${hub.pinCodes[0]})`;
-  const description = `Order QR-verified disposable vapes, pod systems & e-liquids in ${hub.name}, Jaipur (${hub.pinCodes.join(
-    ", "
-  )}). Same-day discreet delivery near ${hub.landmarks}. Strictly 18+.`;
+  const description = `QR-verified disposable vapes, pod systems & e-liquids in ${hub.name}, Jaipur (${hub.pinCodes[0]}). Same-day discreet delivery across ${hub.zoneDirection}. 18+.`;
 
   return {
     title,
