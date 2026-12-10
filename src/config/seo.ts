@@ -99,7 +99,7 @@ export const siteConfig: SiteConfig = {
   title: "Vape Shop Jaipur | Original Vapes & Express Delivery",
   description:
     "Vape Shop Jaipur is Jaipur, Rajasthan's trusted online vape store for QR-verified disposable vapes, pod systems, nicotine salts & mods. Same-day delivery.",
-  ogImagePath: "/opengraph-image",
+  ogImagePath: "/images/vape-shop-jaipur-favicon.png",
   serviceHours: "Mon–Sun, 10:00 AM – 10:00 PM IST",
   minimumAge: 18,
 };

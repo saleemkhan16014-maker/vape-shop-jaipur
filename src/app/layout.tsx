@@ -67,14 +67,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImagePath,
-        width: 1200,
-        height: 630,
-        alt: "Vape Shop Jaipur — Authentic Disposable Vapes, Pod Systems & E-Liquids in Jaipur",
+        width: 512,
+        height: 512,
+        alt: "Vape Shop Jaipur — Official Emblem",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: siteConfig.title,
     description: siteConfig.description,
     images: [siteConfig.ogImagePath],

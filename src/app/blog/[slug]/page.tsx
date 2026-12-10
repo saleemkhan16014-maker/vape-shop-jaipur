@@ -48,14 +48,14 @@ export async function generateMetadata({
       images: [
         {
           url: siteConfig.ogImagePath,
-          width: 1200,
-          height: 630,
+          width: 512,
+          height: 512,
           alt: post.title,
         },
       ],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: `${post.title} | Vape Shop Jaipur`,
       description: post.excerpt,
       images: [siteConfig.ogImagePath],
