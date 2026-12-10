@@ -26,9 +26,26 @@ function buildHomeJsonLd(): Graph {
         "@id": orgId,
         name: siteConfig.brandName,
         description: siteConfig.description,
+        telephone: `+${siteConfig.whatsappNumber}`,
         ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
         ...(logoUrl ? { logo: logoUrl, image: logoUrl } : {}),
         ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday",
+            ],
+            opens: "10:00",
+            closes: "22:00",
+          },
+        ],
         areaServed: [
           {
             "@type": "City",

@@ -308,7 +308,7 @@ async function main() {
       }
     }
 
-    for (const path of [...internalPaths].slice(0, 60)) {
+    for (const path of [...internalPaths].slice(0, 80)) {
       const r = await fetchWithTimeout(`${args.url}${path}`);
       if (r.status !== 200) {
         record("FAIL", `Internal Link ${path}`, `Expected 200, got ${r.status}`);
@@ -317,7 +317,7 @@ async function main() {
       }
     }
 
-    for (const asset of [...assetPaths].slice(0, 60)) {
+    for (const asset of [...assetPaths].slice(0, 80)) {
       const r = await fetchWithTimeout(`${args.url}${asset}`);
       if (r.status !== 200) {
         record("FAIL", `Public Asset ${asset}`, `Expected 200, got ${r.status}`);
@@ -326,6 +326,9 @@ async function main() {
       }
     }
   }
+
+  // Audit a sample Jaipur location hub page
+  await auditRoute(args.url, "/locations/malviya-nagar", "Location Hub");
 
   // Audit a product detail page matching template screenshots
   await auditRoute(

@@ -241,10 +241,10 @@ export function TrustAndZones() {
                 </div>
               </div>
               <Link
-                href="/#contact"
+                href={`/locations/${selectedHub.slug}`}
                 className="shrink-0 rounded-xl bg-orange-500 px-4 py-2 text-xs font-extrabold text-black transition hover:bg-orange-400"
               >
-                Check {selectedHub.name} Stock
+                Open {selectedHub.name} Hub &rsaquo;
               </Link>
             </div>
           )}

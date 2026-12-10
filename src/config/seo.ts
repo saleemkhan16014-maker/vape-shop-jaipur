@@ -54,7 +54,13 @@ function sanitizeWhatsappNumber(raw: string | undefined): string {
   return digits.length >= 10 ? digits : CONFIRMED_WHATSAPP_DIGITS;
 }
 
-const resolvedSiteUrl = normalizeProductionUrl(process.env.NEXT_PUBLIC_SITE_URL);
+const rawProductionOrigin =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined);
+
+const resolvedSiteUrl = normalizeProductionUrl(rawProductionOrigin);
 
 export const siteConfig: SiteConfig = {
   brandName: "Vape Shop Jaipur",

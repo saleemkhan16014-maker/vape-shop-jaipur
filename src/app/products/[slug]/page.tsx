@@ -362,7 +362,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </Link>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {relatedProducts.map((rel) => {
               const relSavings = getSavingsAmount(rel);
               const relWa = getWhatsappHref(
@@ -371,7 +371,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               return (
                 <article
                   key={rel.slug}
-                  className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-3.5 transition hover:border-orange-500/50"
+                  className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-2.5 transition hover:border-orange-500/50 sm:p-3.5"
                 >
                   <Link
                     href={`/products/${rel.slug}`}
@@ -381,28 +381,28 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       src={rel.image}
                       alt={rel.imageAlt}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     {relSavings > 0 && (
-                      <span className="absolute top-3 left-3 rounded-full bg-orange-500 px-3 py-1 text-[10px] font-extrabold text-black">
+                      <span className="absolute top-2 left-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-extrabold text-black sm:top-3 sm:left-3 sm:px-3 sm:py-1">
                         Save {formatInr(relSavings)}
                       </span>
                     )}
-                    <span className="absolute top-3 right-3 rounded-full border border-zinc-700 bg-black/80 px-2.5 py-1 text-[10px] font-bold text-zinc-200 uppercase">
+                    <span className="absolute top-2 right-2 max-w-[44%] truncate rounded-full border border-zinc-700 bg-black/80 px-2 py-0.5 text-[9px] font-bold text-zinc-200 uppercase sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
                       {rel.brand}
                     </span>
                   </Link>
-                  <div className="mt-3.5 flex flex-1 flex-col justify-between">
+                  <div className="mt-2.5 flex flex-1 flex-col justify-between sm:mt-3.5">
                     <div>
-                      <h3 className="truncate text-sm font-bold text-white group-hover:text-orange-400">
+                      <h3 className="truncate text-xs font-bold text-white group-hover:text-orange-400 sm:text-sm">
                         <Link href={`/products/${rel.slug}`}>{rel.name}</Link>
                       </h3>
-                      <div className="mt-1.5 flex items-baseline gap-2">
-                        <span className="text-lg font-extrabold text-orange-500">
+                      <div className="mt-1 flex flex-wrap items-baseline gap-1.5 sm:mt-1.5 sm:gap-2">
+                        <span className="text-base font-extrabold text-orange-500 sm:text-lg">
                           {formatInr(rel.price)}
                         </span>
-                        <span className="text-xs text-zinc-500 line-through">
+                        <span className="text-[11px] text-zinc-500 line-through sm:text-xs">
                           {formatInr(rel.comparePrice)}
                         </span>
                       </div>
@@ -411,9 +411,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       href={relWa}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-4 py-2.5 text-xs font-extrabold text-black transition hover:bg-orange-400"
+                      className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-orange-500 px-3 py-2 text-[11px] font-extrabold text-black transition hover:bg-orange-400 sm:mt-3.5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs"
                     >
-                      <MessageCircle className="h-3.5 w-3.5 fill-black" aria-hidden="true" />
+                      <MessageCircle className="h-3 w-3 shrink-0 fill-black sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                       <span>Chat on WhatsApp</span>
                     </a>
                   </div>

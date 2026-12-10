@@ -4,6 +4,9 @@ export interface JaipurHub {
   pinCodes: string[];
   dispatchWindow: string;
   landmarks: string;
+  zoneDirection: string;
+  localGuide: string;
+  nearbySlugs: string[];
 }
 
 export const jaipurHubs: JaipurHub[] = [
@@ -11,87 +14,139 @@ export const jaipurHubs: JaipurHub[] = [
     name: "Malviya Nagar",
     slug: "malviya-nagar",
     pinCodes: ["302017"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "World Trade Park, Gaurav Tower & Sector 1–14",
+    dispatchWindow: "Same-Day Express (South Jaipur)",
+    landmarks: "World Trade Park, Gaurav Tower, JLN Marg & Sector 1–14",
+    zoneDirection: "South Jaipur",
+    localGuide:
+      "Our Malviya Nagar express dispatch serves Sector 1–14, Gaurav Tower, World Trade Park, and JLN Marg with QR-verified disposable vapes, Uwell Caliburn pod kits, and UK nicotine salts packed in plain tamper-evident boxes.",
+    nearbySlugs: ["jagatpura", "tonk-road", "pratap-nagar"],
   },
   {
     name: "Vaishali Nagar",
     slug: "vaishali-nagar",
     pinCodes: ["302021"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Amrapali Circle, Gandhi Path & Queens Road",
+    dispatchWindow: "Same-Day Express (West Jaipur)",
+    landmarks: "Amrapali Circle, Gandhi Path, Queens Road & Chitrakoot",
+    zoneDirection: "West Jaipur",
+    localGuide:
+      "Serving Vaishali Nagar, Amrapali Circle, Chitrakoot, and Queens Road with factory-sealed Elfbar, Lost Mary, Vaporesso XROS, and Geekvape kits dispatched same-day for 18+ verified adult buyers.",
+    nearbySlugs: ["civil-lines", "bani-park", "mansarovar"],
   },
   {
     name: "C-Scheme",
     slug: "c-scheme",
     pinCodes: ["302001"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Ahinsa Circle, Ashok Marg & Panch Batti",
+    dispatchWindow: "Same-Day Express (Central Jaipur)",
+    landmarks: "Ahinsa Circle, Ashok Marg, Panch Batti & Statue Circle",
+    zoneDirection: "Central Jaipur",
+    localGuide:
+      "Central Jaipur's C-Scheme hub covers Ashok Marg, Ahinsa Circle, Bhagwan Das Road, and Statue Circle with rapid courier dispatch, scannable manufacturer QR verification, and full coil/pod compatibility help.",
+    nearbySlugs: ["mi-road", "civil-lines", "raja-park"],
   },
   {
     name: "Raja Park",
     slug: "raja-park",
     pinCodes: ["302004"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Fashion Street, Gurudwara Circle & Adarsh Nagar",
+    dispatchWindow: "Same-Day Express (East-Central Jaipur)",
+    landmarks: "Fashion Street, Gurudwara Circle, Adarsh Nagar & Jawahar Nagar",
+    zoneDirection: "East-Central Jaipur",
+    localGuide:
+      "Raja Park, Adarsh Nagar, Tilak Nagar, and Jawahar Nagar receive same-day discreet delivery on high-puff disposables (up to 50K–80K puffs), refillable pod kits, and genuine replacement cartridges.",
+    nearbySlugs: ["c-scheme", "mi-road", "malviya-nagar"],
   },
   {
     name: "Mansarovar",
     slug: "mansarovar",
     pinCodes: ["302020"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "New Sanganer Road, Madhyam Marg & Shipra Path",
+    dispatchWindow: "Same-Day Express (South-West Jaipur)",
+    landmarks: "New Sanganer Road, Madhyam Marg, Shipra Path & Patrakar Colony",
+    zoneDirection: "South-West Jaipur",
+    localGuide:
+      "Covering Mansarovar Sectors 1–10, Madhyam Marg, Shipra Path, and Patrakar Colony with verified authentic vapes, starter kits, and 30ml nicotine salts delivered discreetly to your doorstep.",
+    nearbySlugs: ["tonk-road", "vaishali-nagar", "malviya-nagar"],
   },
   {
     name: "Bani Park",
     slug: "bani-park",
     pinCodes: ["302016"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Collectorate Circle, Sindhi Camp & Station Road",
+    dispatchWindow: "Same-Day Express (North-Central Jaipur)",
+    landmarks: "Collectorate Circle, Sindhi Camp, Station Road & Shastri Nagar",
+    zoneDirection: "North-Central Jaipur",
+    localGuide:
+      "Bani Park, Shastri Nagar, and Sindhi Camp corridor customers get quick stock confirmation on WhatsApp and same-day plain-box dispatch on Elf Bar, Uwell, VOOPOO, and Nasty hardware.",
+    nearbySlugs: ["civil-lines", "c-scheme", "vidyadhar-nagar"],
   },
   {
     name: "MI Road",
     slug: "mi-road",
     pinCodes: ["302001", "302003"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Panch Batti, Ajmeri Gate & Paanch Batti",
+    dispatchWindow: "Same-Day Express (Pink City Central)",
+    landmarks: "Panch Batti, Ajmeri Gate, Tripolia Bazar & Johari Bazar",
+    zoneDirection: "Pink City Central",
+    localGuide:
+      "Mirza Ismail (MI) Road, Panch Batti, and surrounding Pink City central corridors enjoy priority same-day dispatch for authentic disposable vapes, pod systems, and original replacement pods.",
+    nearbySlugs: ["c-scheme", "raja-park", "bani-park"],
   },
   {
     name: "Civil Lines",
     slug: "civil-lines",
     pinCodes: ["302006"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Civil Lines Metro, Sodala & Jacob Road",
+    dispatchWindow: "Same-Day Express (Central-West Jaipur)",
+    landmarks: "Civil Lines Metro, Sodala, Hawa Sadak & Jacob Road",
+    zoneDirection: "Central-West Jaipur",
+    localGuide:
+      "Civil Lines, Jacob Road, Sodala, and Hawa Sadak receive direct same-day courier fulfillment with tamper-proof plain packaging and mandatory 18+ age verification upon delivery.",
+    nearbySlugs: ["c-scheme", "vaishali-nagar", "bani-park"],
   },
   {
     name: "Tonk Road",
     slug: "tonk-road",
     pinCodes: ["302015", "302018"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Lal Kothi, Gopalpura Bypass & Durgapura",
+    dispatchWindow: "Same-Day Express (South Corridor)",
+    landmarks: "Lal Kothi, Bapu Nagar, Gopalpura Bypass & Durgapura",
+    zoneDirection: "South Jaipur Corridor",
+    localGuide:
+      "Tonk Road dispatch covers Lal Kothi, Bapu Nagar, Barkat Nagar, Gopalpura Bypass, and Durgapura with verified QR-authentic devices and same-day doorstep delivery.",
+    nearbySlugs: ["malviya-nagar", "mansarovar", "c-scheme"],
   },
   {
     name: "Jagatpura",
     slug: "jagatpura",
     pinCodes: ["302017", "302025"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Mahal Road, Akshay Patra & Sitapura Link",
+    dispatchWindow: "Same-Day Express (South-East Jaipur)",
+    landmarks: "Mahal Road, Akshay Patra, NRI Circle & Sitapura Link",
+    zoneDirection: "South-East Jaipur",
+    localGuide:
+      "Jagatpura, Mahal Road, NRI Circle, and Sitapura corridor buyers avoid multi-day e-commerce waits with same-day local dispatch from Vape Shop Jaipur.",
+    nearbySlugs: ["malviya-nagar", "pratap-nagar", "tonk-road"],
   },
   {
     name: "Pratap Nagar",
     slug: "pratap-nagar",
     pinCodes: ["302033"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Haldighati Marg, Sector 6–28 & Sanganer Airport Rd",
+    dispatchWindow: "Same-Day Express (Sanganer-Airport Corridor)",
+    landmarks: "Haldighati Marg, Sector 6–28, Kumbha Marg & Airport Road",
+    zoneDirection: "South Jaipur (Pratap Nagar)",
+    localGuide:
+      "Pratap Nagar Sectors 6–28, Kumbha Marg, Haldighati Marg, and Sanganer Airport Road enjoy dependable same-day dispatch on genuine pod systems, disposables, and coils.",
+    nearbySlugs: ["jagatpura", "malviya-nagar", "tonk-road"],
   },
   {
     name: "Vidyadhar Nagar",
     slug: "vidyadhar-nagar",
     pinCodes: ["302039"],
-    dispatchWindow: "Same-Day Express",
-    landmarks: "Central Spine, Sikar Road & Ambabari",
+    dispatchWindow: "Same-Day Express (North Jaipur)",
+    landmarks: "Central Spine, Sikar Road, Ambabari & Sector 1–9",
+    zoneDirection: "North Jaipur",
+    localGuide:
+      "Vidyadhar Nagar Central Spine, Sector 1–9, Ambabari, and Sikar Road receive direct Jaipur express delivery with scratch-and-scan QR verification on every sealed unit.",
+    nearbySlugs: ["bani-park", "civil-lines", "vaishali-nagar"],
   },
 ];
+
+export function getHubBySlug(slug: string): JaipurHub | undefined {
+  return jaipurHubs.find((hub) => hub.slug === slug);
+}
 
 export const jaipurPinCodeMap: Record<string, string> = {
   "302001": "C-Scheme, MI Road & Pink City Central",
@@ -133,9 +188,9 @@ export const jaipurFaqs: FaqItem[] = [
       "We dispatch across major Jaipur zones including Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, Bani Park, MI Road, Civil Lines, Tonk Road, Jagatpura, Pratap Nagar, and Vidyadhar Nagar. Pin code availability can be checked directly using the Pin Code checker above.",
   },
   {
-    question: "How can I check live stock and place an inquiry in Jaipur?",
+    question: "How can I check live stock and place an order in Jaipur?",
     answer:
-      "Browse the verified catalog by category, brand, or puff count, then use the inquiry form or direct concierge contact button to confirm live Jaipur stock availability, compatible pods or coils, and dispatch timing.",
+      "Browse the verified catalog by category, brand, or puff count, then click Chat on WhatsApp (+91 74045 63603) to confirm live Jaipur stock availability, compatible pods or coils, and same-day dispatch timing.",
   },
   {
     question: "Are orders packed in discreet packaging?",

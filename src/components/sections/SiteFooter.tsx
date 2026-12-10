@@ -35,9 +35,9 @@ const trendingSearches = [
   { label: "Lost Mary 35000 Puffs Jaipur", href: "/products/lost-mary-mt35000-turbo-disposable-vape-pineapple-lime" },
   { label: "Vaporesso XROS 3 Mini Jaipur", href: "/products/vaporesso-xros-3-mini-pod-system-kit-1000mah" },
   { label: "Geekvape Aegis B60 Jaipur", href: "/products/geekvape-b60-aegis-boost-2-60w-pod-mod-kit" },
-  { label: "Vape Store Malviya Nagar", href: "/#locations" },
-  { label: "Vape Delivery Vaishali Nagar", href: "/#locations" },
-  { label: "Vape Shop C-Scheme Jaipur", href: "/#locations" },
+  { label: "Vape Store Malviya Nagar", href: "/locations/malviya-nagar" },
+  { label: "Vape Delivery Vaishali Nagar", href: "/locations/vaishali-nagar" },
+  { label: "Vape Shop C-Scheme Jaipur", href: "/locations/c-scheme" },
   { label: "Nicotine Salts Jaipur Store", href: "/products/pod-salt-hit-the-spot-classic-tobacco-nic-salt-30ml" },
   { label: "100% Genuine Scannable Vapes", href: "/#about" },
 ];
@@ -126,16 +126,16 @@ export function SiteFooter() {
               <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden="true" />
               Jaipur Express Hubs
             </h2>
-            <ul className="mt-4 space-y-2.5 text-xs">
-              {jaipurHubs.slice(0, 9).map((hub) => (
+            <ul className="mt-4 space-y-2 text-xs">
+              {jaipurHubs.map((hub) => (
                 <li key={hub.slug}>
                   <Link
-                    href="/#locations"
+                    href={`/locations/${hub.slug}`}
                     className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-orange-400"
                   >
                     <MapPin className="h-3.5 w-3.5 shrink-0 text-orange-400" aria-hidden="true" />
                     <span>
-                      Vape Delivery {hub.name} ({hub.pinCodes[0]})
+                      Vape Shop {hub.name} ({hub.pinCodes[0]})
                     </span>
                   </Link>
                 </li>
