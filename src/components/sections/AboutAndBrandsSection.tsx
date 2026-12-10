@@ -130,7 +130,7 @@ export function AboutAndBrandsSection() {
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-9">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
             {brandList.map((brand) => (
               <Link
                 key={brand.name}

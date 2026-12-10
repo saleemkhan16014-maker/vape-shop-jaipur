@@ -23,8 +23,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#060608]/95 backdrop-blur-md">
       {/* Top Announcement Bar */}
-      <div className="border-b border-zinc-900 bg-[#040406] px-4 py-2 text-center text-xs text-zinc-300">
-        <p className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2">
+      <div className="border-b border-zinc-900 bg-[#040406] px-3 py-2 text-center text-[11px] text-zinc-300 sm:px-4 sm:text-xs">
+        <p className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
           <Zap className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
           <span>
@@ -35,15 +35,15 @@ export function SiteHeader() {
       </div>
 
       {/* Main Navigation Row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        <BrandLogo priority />
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+        <BrandLogo priority variant="header" />
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-zinc-300 transition hover:text-orange-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+              className="text-sm font-medium whitespace-nowrap text-zinc-300 transition hover:text-orange-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
             >
               {item.label}
             </Link>
@@ -53,7 +53,7 @@ export function SiteHeader() {
         <div className="hidden items-center gap-3 md:flex">
           <Link
             href="/#locations"
-            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-orange-500/40 hover:text-white"
+            className="hidden items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-2 text-xs font-medium whitespace-nowrap text-zinc-300 transition hover:border-orange-500/40 hover:text-white xl:inline-flex"
           >
             <MapPin className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
             <span>

@@ -97,18 +97,18 @@ export function TrustAndZones() {
           </div>
 
           {/* 3 Stat Cards (Zero fabricated stats) */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:w-[430px] lg:shrink-0">
-            <div className="rounded-2xl border border-zinc-800/90 bg-[#0C0C11] p-4 text-center sm:p-5">
-              <p className="text-xl font-extrabold text-orange-500 sm:text-2xl">100%</p>
-              <p className="mt-1 text-xs font-medium text-zinc-400">QR Verified</p>
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4 lg:w-[430px] lg:shrink-0">
+            <div className="rounded-2xl border border-zinc-800/90 bg-[#0C0C11] p-3 text-center sm:p-5">
+              <p className="text-lg font-extrabold text-orange-500 sm:text-2xl">100%</p>
+              <p className="mt-1 text-[11px] font-medium text-zinc-400 sm:text-xs">QR Verified</p>
             </div>
-            <div className="rounded-2xl border border-zinc-800/90 bg-[#0C0C11] p-4 text-center sm:p-5">
-              <p className="text-xl font-extrabold text-white sm:text-2xl">Same-Day</p>
-              <p className="mt-1 text-xs font-medium text-zinc-400">Jaipur Dispatch</p>
+            <div className="rounded-2xl border border-zinc-800/90 bg-[#0C0C11] p-3 text-center sm:p-5">
+              <p className="text-base font-extrabold text-white sm:text-2xl">Same-Day</p>
+              <p className="mt-1 text-[11px] font-medium text-zinc-400 sm:text-xs">Jaipur Dispatch</p>
             </div>
-            <div className="rounded-2xl border border-zinc-800/90 bg-[#0C0C11] p-4 text-center sm:p-5">
-              <p className="text-xl font-extrabold text-white sm:text-2xl">12 Hubs</p>
-              <p className="mt-1 text-xs font-medium text-zinc-400">Jaipur Zones</p>
+            <div className="rounded-2xl border border-zinc-800/90 bg-[#0C0C11] p-3 text-center sm:p-5">
+              <p className="text-lg font-extrabold text-white sm:text-2xl">12 Hubs</p>
+              <p className="mt-1 text-[11px] font-medium text-zinc-400 sm:text-xs">Jaipur Zones</p>
             </div>
           </div>
         </div>

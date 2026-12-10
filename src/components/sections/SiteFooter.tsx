@@ -44,13 +44,13 @@ const trendingSearches = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-zinc-800/80 bg-[#050507] pt-14 pb-10 text-zinc-400">
+    <footer className="border-t border-zinc-800/80 bg-[#050507] pt-14 pb-24 text-zinc-400 sm:pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top 4-column grid */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Summary */}
           <div className="lg:col-span-4">
-            <BrandLogo />
+            <BrandLogo variant="footer" />
             <p className="mt-4 text-sm leading-relaxed text-zinc-400">
               <strong className="text-zinc-200">Vape Shop Jaipur</strong> is Rajasthan&apos;s dedicated destination for QR-verified, original imported disposable vapes, refillable pod kits, coils, and premium nicotine salts.
             </p>
