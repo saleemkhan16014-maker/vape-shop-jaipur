@@ -877,7 +877,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2300,
     comparePrice: 3200,
     capacityLabel: "25,000 Puffs",
-    imageFile: "elfbar-raya-d3-25000-jaipur.webp",
+    imageFile: "elfbar-raya-d3-25000-disposable-jaipur.webp",
     shortDescription:
       "Tri-mode Elfbar Raya D3 25000 featuring digital readout, adjustable airflow, and 850mAh battery.",
     specs: [
@@ -895,7 +895,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 1800,
     comparePrice: 2800,
     capacityLabel: "20,000 Puffs",
-    imageFile: "elfbar-raya-d2-20000-jaipur.webp",
+    imageFile: "elfbar-raya-d2-20000-disposable-jaipur.webp",
     shortDescription:
       "Slim ergonomic Elfbar Raya D2 delivering up to 20,000 puffs with dual mesh coil performance.",
     specs: [

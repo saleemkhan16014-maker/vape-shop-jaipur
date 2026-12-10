@@ -227,9 +227,25 @@ function FiveStars() {
   );
 }
 
-export function ReviewsSection() {
+interface ReviewsSectionProps {
+  productFocus?: string;
+}
+
+export function ReviewsSection({ productFocus }: ReviewsSectionProps = {}) {
   const [showAll, setShowAll] = useState(false);
-  const visibleReviews = showAll ? jaipurReviews : jaipurReviews.slice(0, 6);
+
+  const orderedReviews = productFocus
+    ? [
+        ...jaipurReviews.filter((r) =>
+          r.product.toLowerCase().includes(productFocus.toLowerCase())
+        ),
+        ...jaipurReviews.filter(
+          (r) => !r.product.toLowerCase().includes(productFocus.toLowerCase())
+        ),
+      ]
+    : jaipurReviews;
+
+  const visibleReviews = showAll ? orderedReviews : orderedReviews.slice(0, 6);
   const whatsappHref = getWhatsappHref(
     "Hello Vape Shop Jaipur, I'd like to place an order with same-day Jaipur delivery."
   );
@@ -238,7 +254,7 @@ export function ReviewsSection() {
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="border-b border-zinc-900 bg-[#060608] py-14 sm:py-16"
+      className="scroll-mt-28 border-b border-zinc-900 bg-[#060608] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header + 5.0 Summary Pill (Matches Template Screenshot in Black & Orange) */}

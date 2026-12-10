@@ -81,8 +81,8 @@
 - **Primary Keyword:** `vape shop jaipur`
   - Placed naturally in Homepage `<title>`, `<meta name="description">`, primary `<h1>`, Hero copy, About Us copy, Footer links, and JSON-LD `Store` entity.
 - **Secondary Intent Keywords:** `buy vape in jaipur`, `disposable vape jaipur`, `pod system jaipur`, `e-liquid jaipur`, `vape delivery jaipur`, `vape shop malviya nagar jaipur`, `vape shop vaishali nagar jaipur`, `vape shop c scheme jaipur`.
-- **Homepage `<title>` (52 chars):** `Vape Shop Jaipur | Authentic Vapes, Pods & E-Liquids`
-- **Homepage `<meta name="description">` (142 chars):** `Vape Shop Jaipur: 100% QR-verified disposable vapes, pod systems, starter kits & e-liquids with same-day dispatch across Jaipur. Strictly 18+.`
+- **Homepage `<title>` (52 chars):** `Vape Shop Jaipur | Original Vapes & Express Delivery`
+- **Homepage `<meta name="description">` (154 chars):** `Vape Shop Jaipur is Jaipur, Rajasthan's trusted online vape store for QR-verified disposable vapes, pod systems, nicotine salts & mods. Same-day delivery.`
 - **No `meta keywords` tag** (deprecated and avoided per standard).
 
 ---

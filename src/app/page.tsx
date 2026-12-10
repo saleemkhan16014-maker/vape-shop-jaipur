@@ -74,10 +74,15 @@ function buildHomeJsonLd(): Graph {
         "@id": pageId,
         name: siteConfig.title,
         description: siteConfig.description,
-        ...(siteConfig.siteUrl ? { url: `${siteConfig.siteUrl}/` } : {}),
+        url: `${siteConfig.siteUrl}/`,
         inLanguage: siteConfig.language,
         isPartOf: { "@id": siteId },
         about: { "@id": orgId },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: buildAbsoluteUrl(siteConfig.ogImagePath),
+          contentUrl: buildAbsoluteUrl(siteConfig.ogImagePath),
+        },
       },
       {
         "@type": "FAQPage",

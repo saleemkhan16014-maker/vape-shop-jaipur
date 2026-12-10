@@ -289,9 +289,23 @@ async function main() {
     });
 
     const assetPaths = new Set();
-    $home('img[src^="/"]').each((_, el) => {
+    $home("img").each((_, el) => {
       const src = $home(el).attr("src");
-      if (src && !src.startsWith("/_next/image")) assetPaths.add(src);
+      if (!src) return;
+      if (src.startsWith("/_next/image")) {
+        assetPaths.add(src);
+        try {
+          const parsed = new URL(src, "http://127.0.0.1");
+          const rawAsset = parsed.searchParams.get("url");
+          if (rawAsset && rawAsset.startsWith("/")) {
+            assetPaths.add(rawAsset);
+          }
+        } catch {
+          // ignore
+        }
+      } else if (src.startsWith("/")) {
+        assetPaths.add(src);
+      }
     });
     const ogImg = $home('meta[property="og:image"]').attr("content");
     if (ogImg) {
@@ -316,7 +330,7 @@ async function main() {
       }
     }
 
-    for (const asset of [...assetPaths].slice(0, 80)) {
+    for (const asset of [...assetPaths].slice(0, 150)) {
       const r = await fetchWithTimeout(`${args.url}${asset}`);
       if (r.status !== 200) {
         record("FAIL", `Public Asset ${asset}`, `Expected 200, got ${r.status}`);

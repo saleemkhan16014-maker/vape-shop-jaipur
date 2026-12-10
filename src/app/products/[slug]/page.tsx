@@ -21,6 +21,7 @@ import {
 } from "@/config/catalog";
 import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -422,6 +423,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             })}
           </div>
         </section>
+
+        {/* Jaipur Customer Reviews Section */}
+        <div className="mt-14 border-t border-zinc-900">
+          <ReviewsSection productFocus={product.brand} />
+        </div>
       </main>
     </>
   );

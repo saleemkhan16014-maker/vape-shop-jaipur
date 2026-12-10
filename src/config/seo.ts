@@ -96,9 +96,9 @@ export const siteConfig: SiteConfig = {
     "vape shop vaishali nagar jaipur",
     "vape shop c scheme jaipur",
   ],
-  title: "Vape Shop Jaipur | Authentic Vapes, Pods & E-Liquids",
+  title: "Vape Shop Jaipur | Original Vapes & Express Delivery",
   description:
-    "Vape Shop Jaipur: 100% QR-verified disposable vapes, pod systems, starter kits & e-liquids with same-day dispatch across Jaipur. Strictly 18+.",
+    "Vape Shop Jaipur is Jaipur, Rajasthan's trusted online vape store for QR-verified disposable vapes, pod systems, nicotine salts & mods. Same-day delivery.",
   ogImagePath: "/opengraph-image",
   serviceHours: "Mon–Sun, 10:00 AM – 10:00 PM IST",
   minimumAge: 18,
