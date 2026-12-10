@@ -321,7 +321,7 @@ async function main() {
       }
     }
 
-    for (const path of [...internalPaths].slice(0, 80)) {
+    for (const path of [...internalPaths].slice(0, 120)) {
       const r = await fetchWithTimeout(`${args.url}${path}`);
       if (r.status !== 200) {
         record("FAIL", `Internal Link ${path}`, `Expected 200, got ${r.status}`);

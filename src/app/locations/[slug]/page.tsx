@@ -9,6 +9,7 @@ import {
   Truck,
 } from "lucide-react";
 import { getHubBySlug, jaipurHubs } from "@/config/jaipur";
+import { catalogProducts } from "@/config/catalog";
 import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CatalogSection } from "@/components/sections/CatalogSection";
@@ -310,7 +311,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
         <CatalogSection
           eyebrow={`Full Catalog in Stock • Express ${hub.name} Dispatch`}
           heading={`All Authentic Products Available in ${hub.name}`}
-          subtitle={`Showing all 52 devices, pods & e-liquids ready for same-day delivery to ${hub.name}, Jaipur`}
+          subtitle={`Showing all ${catalogProducts.length} devices, pods & e-liquids ready for same-day delivery to ${hub.name}, Jaipur`}
         />
 
         {/* Location FAQs & Nearby Hubs */}

@@ -252,9 +252,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   <span className="text-3xl font-extrabold text-orange-500 sm:text-4xl">
                     {formatInr(product.price)}
                   </span>
-                  <span className="text-base font-medium text-zinc-500 line-through">
-                    {formatInr(product.comparePrice)}
-                  </span>
+                  {product.comparePrice && product.comparePrice > product.price && (
+                    <span className="text-base font-medium text-zinc-500 line-through">
+                      {formatInr(product.comparePrice)}
+                    </span>
+                  )}
                   {savings > 0 && (
                     <span className="rounded-lg border border-orange-500/35 bg-orange-500/15 px-3 py-1 text-xs font-extrabold text-orange-400">
                       Save {formatInr(savings)} ({discountPercent}% OFF)
@@ -385,10 +387,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    {relSavings > 0 && (
+                    {relSavings > 0 ? (
                       <span className="absolute top-2 left-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-extrabold text-black sm:top-3 sm:left-3 sm:px-3 sm:py-1">
                         Save {formatInr(relSavings)}
                       </span>
+                    ) : (
+                      rel.badge && (
+                        <span className="absolute top-2 left-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-extrabold text-black sm:top-3 sm:left-3 sm:px-3 sm:py-1">
+                          {rel.badge}
+                        </span>
+                      )
                     )}
                     <span className="absolute top-2 right-2 max-w-[44%] truncate rounded-full border border-zinc-700 bg-black/80 px-2 py-0.5 text-[9px] font-bold text-zinc-200 uppercase sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
                       {rel.brand}
@@ -403,9 +411,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                         <span className="text-base font-extrabold text-orange-500 sm:text-lg">
                           {formatInr(rel.price)}
                         </span>
-                        <span className="text-[11px] text-zinc-500 line-through sm:text-xs">
-                          {formatInr(rel.comparePrice)}
-                        </span>
+                        {rel.comparePrice && rel.comparePrice > rel.price && (
+                          <span className="text-[11px] text-zinc-500 line-through sm:text-xs">
+                            {formatInr(rel.comparePrice)}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <a

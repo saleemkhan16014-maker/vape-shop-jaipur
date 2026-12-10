@@ -17,7 +17,7 @@ export interface ProductItem {
   brand: string;
   category: ProductCategory;
   price: number;
-  comparePrice: number;
+  comparePrice?: number;
   capacityLabel: string;
   badge?: string;
   image: string;
@@ -29,13 +29,13 @@ export interface ProductItem {
 }
 
 interface RawCatalogSeed {
-  rank: number;
+  rank?: number;
   slug: string;
   name: string;
   brand: string;
   category: ProductCategory;
   price: number;
-  comparePrice: number;
+  comparePrice?: number;
   capacityLabel: string;
   badge?: string;
   imageFile: string;
@@ -57,16 +57,163 @@ export function formatInr(amount: number): string {
 }
 
 export function getSavingsAmount(product: Pick<ProductItem, "price" | "comparePrice">): number {
-  return Math.max(0, product.comparePrice - product.price);
+  if (!product.comparePrice || product.comparePrice <= product.price) return 0;
+  return product.comparePrice - product.price;
 }
 
 export function getDiscountPercent(product: Pick<ProductItem, "price" | "comparePrice">): number {
-  if (product.comparePrice <= 0) return 0;
+  if (!product.comparePrice || product.comparePrice <= product.price) return 0;
   return Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100);
 }
 
 const rawCatalogSeeds: RawCatalogSeed[] = [
-  // Top 1 to 25 (kept strictly at top in exact order)
+  // New Top 8 Products (1 to 8)
+  {
+    slug: "iget-move-b50000-blueberry-raspberry-ice",
+    name: "IGET Move B50000 Blueberry Raspberry Ice",
+    brand: "IGET",
+    category: "Disposable Vapes",
+    price: 2700,
+    capacityLabel: "50,000 Puffs",
+    badge: "NEW ARRIVAL",
+    imageFile: "iget-move-b50000-blueberry-raspberry-ice-jaipur.png",
+    shortDescription:
+      "50,000-puff IGET Move B50000 in Blueberry Raspberry Ice with smart display and dual mesh coils.",
+    specs: [
+      { label: "Puff Count", value: "Up to 50,000 Puffs" },
+      { label: "Flavor", value: "Blueberry Raspberry Ice" },
+      { label: "Coil System", value: "Dual Mesh Coil" },
+      { label: "Charging Port", value: "USB Type-C" },
+    ],
+  },
+  {
+    slug: "elfbar-ice-king-40k-puffs-blue-razz-miami-mint",
+    name: "ELFBAR Ice King 40K Puffs (Blue Razz / Miami Mint)",
+    brand: "ELFBAR",
+    category: "Disposable Vapes",
+    price: 2500,
+    capacityLabel: "40,000 Puffs",
+    badge: "NEW ARRIVAL",
+    imageFile: "elfbar-ice-king-40k-puffs-blue-razz-miami-mint-jaipur.png",
+    shortDescription:
+      "Adjustable cooling-level Elfbar Ice King 40K Puffs available in Blue Razz Ice and Miami Mint.",
+    specs: [
+      { label: "Puff Count", value: "Up to 40,000 Puffs" },
+      { label: "Flavors", value: "Blue Razz / Miami Mint" },
+      { label: "Cooling Control", value: "5-Level Ice Adjustment" },
+      { label: "Charging Port", value: "USB Type-C" },
+    ],
+  },
+  {
+    slug: "iget-move-b50000-cherry-berry-ice",
+    name: "IGET Move B50000 Cherry Berry Ice",
+    brand: "IGET",
+    category: "Disposable Vapes",
+    price: 2700,
+    capacityLabel: "50,000 Puffs",
+    badge: "NEW ARRIVAL",
+    imageFile: "iget-move-b50000-cherry-berry-ice-jaipur.png",
+    shortDescription:
+      "Sweet cherry and mixed berry cooling blend rated up to 50,000 smooth puffs with Type-C recharge.",
+    specs: [
+      { label: "Puff Count", value: "Up to 50,000 Puffs" },
+      { label: "Flavor", value: "Cherry Berry Ice" },
+      { label: "Coil System", value: "Dual Mesh" },
+      { label: "Charging Port", value: "USB Type-C" },
+    ],
+  },
+  {
+    slug: "iget-b5000-blueberry-ice-40k-digital-display",
+    name: "IGET B5000 Blueberry Ice (40K Digital Display)",
+    brand: "IGET",
+    category: "Disposable Vapes",
+    price: 2500,
+    capacityLabel: "40,000 Puffs",
+    badge: "NEW ARRIVAL",
+    imageFile: "iget-b5000-blueberry-ice-40k-digital-display-jaipur.png",
+    shortDescription:
+      "40K digital display IGET B5000 Blueberry Ice featuring crisp juice/battery readout and Type-C charge.",
+    specs: [
+      { label: "Puff Count", value: "Up to 40,000 Puffs" },
+      { label: "Flavor", value: "Blueberry Ice" },
+      { label: "Display", value: "40K Digital Screen" },
+      { label: "Charging Port", value: "USB Type-C" },
+    ],
+  },
+  {
+    slug: "iget-move-b50000-2-in-1-strawberry-kiwi-watermelon",
+    name: "IGET Move B50000 2-in-1 (Strawberry Kiwi & Watermelon)",
+    brand: "IGET",
+    category: "Disposable Vapes",
+    price: 2700,
+    capacityLabel: "50,000 Puffs • 2-in-1",
+    badge: "2-IN-1 NEW",
+    imageFile: "iget-move-b50000-2-in-1-strawberry-kiwi-watermelon-jaipur.png",
+    shortDescription:
+      "Dual-flavor IGET Move B50000 switching seamlessly between Strawberry Kiwi and Watermelon.",
+    specs: [
+      { label: "Puff Count", value: "Up to 50,000 Puffs" },
+      { label: "Flavors", value: "Strawberry Kiwi & Watermelon" },
+      { label: "Mode", value: "2-in-1 Dual Flavor" },
+      { label: "Charging Port", value: "USB Type-C" },
+    ],
+  },
+  {
+    slug: "elfbar-raya-d1-blue-razz-ice",
+    name: "ELFBAR Raya D1 Blue Razz Ice",
+    brand: "ELFBAR",
+    category: "Disposable Vapes",
+    price: 2000,
+    capacityLabel: "13,000 Puffs",
+    badge: "NEW ARRIVAL",
+    imageFile: "elfbar-raya-d1-blue-razz-ice-jaipur.png",
+    shortDescription:
+      "Vibrant Blue Razz Ice Elfbar Raya D1 featuring side digital status screen and Sunit mesh heating.",
+    specs: [
+      { label: "Puff Count", value: "Up to 13,000 Puffs" },
+      { label: "Flavor", value: "Blue Razz Ice" },
+      { label: "Display", value: "Side Digital Indicator" },
+      { label: "Charging Port", value: "USB Type-C" },
+    ],
+  },
+  {
+    slug: "iget-move-b50000-2-in-1-original-blue-monster",
+    name: "IGET Move B50000 2-in-1 (Original & Blue Monster)",
+    brand: "IGET",
+    category: "Disposable Vapes",
+    price: 2700,
+    capacityLabel: "50,000 Puffs • 2-in-1",
+    badge: "2-IN-1 NEW",
+    imageFile: "iget-move-b50000-2-in-1-original-blue-monster-jaipur.png",
+    shortDescription:
+      "Dual-tank IGET Move B50000 pairing classic Original and refreshing Blue Monster energy profiles.",
+    specs: [
+      { label: "Puff Count", value: "Up to 50,000 Puffs" },
+      { label: "Flavors", value: "Original & Blue Monster" },
+      { label: "Mode", value: "2-in-1 Dual Flavor" },
+      { label: "Charging Port", value: "USB Type-C" },
+    ],
+  },
+  {
+    slug: "iget-b5000-strawberry-raspberry",
+    name: "IGET B5000 Strawberry Raspberry",
+    brand: "IGET",
+    category: "Disposable Vapes",
+    price: 2500,
+    capacityLabel: "40,000 Puffs",
+    badge: "NEW ARRIVAL",
+    imageFile: "iget-b5000-strawberry-raspberry-jaipur.png",
+    shortDescription:
+      "Balanced sweet strawberry and tart raspberry blend with digital screen and USB-C fast charging.",
+    specs: [
+      { label: "Puff Count", value: "Up to 40,000 Puffs" },
+      { label: "Flavor", value: "Strawberry Raspberry" },
+      { label: "Coil System", value: "Mesh Coil" },
+      { label: "Charging Port", value: "USB Type-C" },
+    ],
+  },
+
+  // Previous Top 1 to 25 (kept strictly in exact order)
   {
     rank: 1,
     slug: "elfbar-bc5000-disposable-vape-grape-energy",
@@ -1033,8 +1180,8 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
   },
 ];
 
-export const catalogProducts: ProductItem[] = rawCatalogSeeds.map((seed) => ({
-  rank: seed.rank,
+export const catalogProducts: ProductItem[] = rawCatalogSeeds.map((seed, index) => ({
+  rank: index + 1,
   slug: seed.slug,
   name: seed.name,
   brand: seed.brand,

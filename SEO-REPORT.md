@@ -14,7 +14,7 @@
 ### Configuration & Data
 - `src/config/seo.ts`: Centralized site configuration (`siteConfig`), confirmed WhatsApp number (`917404563603` / `+91 74045 63603`), safe URL normalization (`normalizeProductionUrl`), WhatsApp link helper (`getWhatsappHref`), primary/secondary Jaipur keyword map, and metadata defaults. Never emits `example.com` or `localhost` as production canonicals.
 - `src/config/jaipur.ts`: 12 Jaipur delivery hubs (Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, Bani Park, MI Road, Civil Lines, Tonk Road, Jagatpura, Pratap Nagar, Vidyadhar Nagar), 20 real Jaipur `302xxx` pin code mappings, and visible Jaipur FAQs.
-- `src/config/catalog.ts`: All 52 client-confirmed products (items 1–25 ordered at top, followed by 26–52) across 5 categories (`Disposable Vapes`, `Pod Systems`, `Starter Kits`, `Premium E-Liquids`, `Coils & Pods`) with confirmed INR prices, compare-at MRP prices, specs, and SEO image paths.
+- `src/config/catalog.ts`: All 60 client-confirmed products (8 new IGET/ELFBAR arrivals 1–8 at the top, followed by 9–60 in exact priority order) across 5 categories (`Disposable Vapes`, `Pod Systems`, `Starter Kits`, `Premium E-Liquids`, `Coils & Pods`) with confirmed INR prices, optional compare-at MRP prices, specs, and SEO image paths.
 - `.env.example`: Documents `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER` (`917404563603`), `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, and `NEXT_PUBLIC_GA_ID`.
 
 ### App Router Routes & Metadata
@@ -26,7 +26,7 @@
 - `src/app/blog/page.tsx` & `src/app/blog/[slug]/page.tsx`: Dedicated `/blog` guides directory (filterable by category + live search) and 6 statically generated `/blog/[slug]` Jaipur buying guide & device review articles (`Blog` / `Article` + `BreadcrumbList` JSON-LD).
 - `src/app/contact/page.tsx`: Dedicated `/contact` page with Call/WhatsApp (`+91 74045 63603`), Jaipur service coverage, 3-step fulfillment guide, and `ContactPage` + `BreadcrumbList` JSON-LD.
 - `src/app/robots.ts`: Native `MetadataRoute.Robots` permitting public crawling and declaring `https://www.vapeshopinjaipur.in/sitemap.xml`.
-- `src/app/sitemap.ts`: Native `MetadataRoute.Sitemap` emitting 74 live canonical URLs (`/` + `/locations` + `/blog` + `/contact` + 12 `/locations/[slug]` + 6 `/blog/[slug]` + 52 `/products/[slug]`) on `https://www.vapeshopinjaipur.in`.
+- `src/app/sitemap.ts`: Native `MetadataRoute.Sitemap` emitting 82 live canonical URLs (`/` + `/locations` + `/blog` + `/contact` + 12 `/locations/[slug]` + 6 `/blog/[slug]` + 60 `/products/[slug]`) on `https://www.vapeshopinjaipur.in`.
 - `src/app/opengraph-image.tsx` & `src/app/icon.png`: Build-time `1200x630` Open Graph image and user-supplied `512x512` PNG favicon (`vape-shop-jaipur-favicon.png`).
 - `src/app/not-found.tsx`: Accessible `404` page with `noindex, nofollow` metadata.
 
@@ -93,8 +93,8 @@
 | --- | --- | --- | --- |
 | TypeScript check | `npm.cmd run typecheck` | **PASS** | 0 errors |
 | ESLint check | `npm.cmd run lint` | **PASS** | 0 errors, 0 warnings |
-| Production build | `npm.cmd run build` | **PASS** | 80 static/SSG routes built cleanly (`/`, `/locations`, 12 `/locations/[slug]`, `/blog`, 6 `/blog/[slug]`, `/contact`, 52 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon.png`, `/opengraph-image`, `/_not-found`) with zero `metadataBase` warnings. |
-| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000 --require-prod-domain` | **PASS (166 PASS, 0 WARN, 0 FAIL)** | Verified `https://www.vapeshopinjaipur.in` canonicals, `/robots.txt`, `/sitemap.xml` (all 74 URLs returning HTTP 200), `/`, `/locations`, `/locations/malviya-nagar`, `/blog`, `/blog/best-disposable-vape-in-jaipur-2026-buyers-guide`, `/contact`, `/products/elfbar-bc5000-disposable-vape-grape-energy`, `lang="en-IN"`, single H1 per route, 0 duplicate IDs, alt attributes on all `<img>` tags, valid JSON-LD, and HTTP 404 on unknown routes. |
+| Production build | `npm.cmd run build` | **PASS** | 88 static/SSG routes built cleanly (`/`, `/locations`, 12 `/locations/[slug]`, `/blog`, 6 `/blog/[slug]`, `/contact`, 60 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon.png`, `/opengraph-image`, `/_not-found`) with zero `metadataBase` warnings. |
+| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000 --require-prod-domain` | **PASS (304 PASS, 0 WARN, 0 FAIL)** | Verified `https://www.vapeshopinjaipur.in` canonicals, `/robots.txt`, `/sitemap.xml` (all 82 URLs returning HTTP 200), all 60 product `/_next/image` & raw image URLs, `/`, `/locations`, `/locations/malviya-nagar`, `/blog`, `/blog/best-disposable-vape-in-jaipur-2026-buyers-guide`, `/contact`, `/products/elfbar-bc5000-disposable-vape-grape-energy`, `lang="en-IN"`, single H1 per route, 0 duplicate IDs, alt attributes on all 70 `<img>` tags on `/`, valid JSON-LD, and HTTP 404 on unknown routes. |
 | Headless Chrome DOM dump | `chrome.exe --headless=new --dump-dom http://127.0.0.1:3000/` | **PASS** | Confirmed font preload, hero image preload, rendered FAQ & catalog markup. |
 | Lighthouse CI (`lhci autorun`) | `npm.cmd run seo:lighthouse` | **NOT VERIFIED (Sandbox Timeout)** | `lhci` found Chrome (`Healthcheck passed!`) and started the Next.js server, but `Run #1` timed out after 180s inside the sandboxed Windows environment. Single `lighthouse` CLI run also timed out after 60s in sandbox. Run outside the sandbox in a standard terminal after setting `NEXT_PUBLIC_SITE_URL` to record real mobile and desktop scores. |
 

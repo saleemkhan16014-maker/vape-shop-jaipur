@@ -176,10 +176,16 @@ export function CatalogSection({
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    {savings > 0 && (
+                    {savings > 0 ? (
                       <span className="absolute top-2 left-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-extrabold text-black shadow sm:top-3 sm:left-3 sm:px-3 sm:py-1 sm:text-[11px]">
                         Save {formatInr(savings)}
                       </span>
+                    ) : (
+                      product.badge && (
+                        <span className="absolute top-2 left-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-extrabold text-black shadow sm:top-3 sm:left-3 sm:px-3 sm:py-1 sm:text-[11px]">
+                          {product.badge}
+                        </span>
+                      )
                     )}
                     <span className="absolute top-2 right-2 max-w-[44%] truncate rounded-full border border-zinc-700/80 bg-black/80 px-2 py-0.5 text-[9px] font-bold tracking-wider text-zinc-100 uppercase backdrop-blur-sm sm:top-3 sm:right-3 sm:px-3 sm:py-1 sm:text-[10px]">
                       {product.brand}
@@ -200,9 +206,11 @@ export function CatalogSection({
                         <span className="text-base font-extrabold text-orange-500 sm:text-xl">
                           {formatInr(product.price)}
                         </span>
-                        <span className="text-[11px] font-medium text-zinc-500 line-through sm:text-xs">
-                          {formatInr(product.comparePrice)}
-                        </span>
+                        {product.comparePrice && product.comparePrice > product.price && (
+                          <span className="text-[11px] font-medium text-zinc-500 line-through sm:text-xs">
+                            {formatInr(product.comparePrice)}
+                          </span>
+                        )}
                       </div>
                     </div>
 
