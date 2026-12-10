@@ -42,6 +42,33 @@ const trendingSearches = [
   { label: "100% Genuine Scannable Vapes", href: "/#about" },
 ];
 
+const jaipurCorridorLinks = [
+  { label: "C-Scheme (302001)", href: "/locations/c-scheme" },
+  { label: "Malviya Nagar (302017)", href: "/locations/malviya-nagar" },
+  { label: "Vaishali Nagar (302021)", href: "/locations/vaishali-nagar" },
+  { label: "Raja Park (302004)", href: "/locations/raja-park" },
+  { label: "Mansarovar (302020)", href: "/locations/mansarovar" },
+  { label: "MI Road (302001)", href: "/locations/mi-road" },
+  { label: "Tonk Road (302015)", href: "/locations/tonk-road" },
+  { label: "Jagatpura (302025)", href: "/locations/jagatpura" },
+  { label: "Bani Park (302016)", href: "/locations/bani-park" },
+  { label: "Civil Lines (302006)", href: "/locations/civil-lines" },
+  { label: "Vidyadhar Nagar (302039)", href: "/locations/vidyadhar-nagar" },
+  { label: "Pratap Nagar (302033)", href: "/locations/pratap-nagar" },
+  { label: "Adarsh Nagar", href: "/locations/raja-park" },
+  { label: "Gopalpura Bypass", href: "/locations/tonk-road" },
+  { label: "JLN Marg & WTP", href: "/locations/malviya-nagar" },
+  { label: "Bapu Nagar & Lal Kothi", href: "/locations/tonk-road" },
+  { label: "Shastri Nagar", href: "/locations/bani-park" },
+  { label: "Sodala & Hawa Sadak", href: "/locations/civil-lines" },
+  { label: "Nirman Nagar & Shyam Nagar", href: "/locations/mansarovar" },
+  { label: "Sitapura & Mahal Road", href: "/locations/jagatpura" },
+  { label: "Johari Bazar & Pink City", href: "/locations/mi-road" },
+  { label: "Sanganer & Airport Rd", href: "/locations/pratap-nagar" },
+  { label: "Sikar Road & Ambabari", href: "/locations/vidyadhar-nagar" },
+  { label: "Sindhi Camp & Station Rd", href: "/locations/bani-park" },
+];
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-zinc-800/80 bg-[#050507] pt-14 pb-24 text-zinc-400 sm:pb-12">
@@ -158,6 +185,26 @@ export function SiteFooter() {
                 className="rounded-lg border border-zinc-800 bg-[#0B0B10] px-3 py-1.5 text-xs text-zinc-300 transition hover:border-orange-500/45 hover:text-orange-400"
               >
                 {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Jaipur Same-Day Dispatch Corridors */}
+        <div className="mt-8 border-t border-zinc-800/80 pt-7">
+          <p className="text-xs font-extrabold tracking-widest text-zinc-200 uppercase">
+            Jaipur Same-Day Dispatch Corridors{" "}
+            <span className="font-normal text-zinc-500">• Verified 302xxx Zones</span>
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {jaipurCorridorLinks.map((area) => (
+              <Link
+                key={area.label}
+                href={area.href}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800/90 bg-[#0A0A0F] px-3 py-1.5 text-xs text-zinc-300 transition hover:border-orange-500/50 hover:text-orange-400"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-orange-500/80" aria-hidden="true" />
+                <span>{area.label}</span>
               </Link>
             ))}
           </div>
