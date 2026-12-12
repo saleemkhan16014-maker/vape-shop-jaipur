@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Graph } from "schema-dts";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
+import { jaipurHubs } from "@/config/jaipur";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const canonical = buildAbsoluteUrl("/contact");
@@ -23,14 +24,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImagePath,
-        width: 512,
-        height: 512,
+        width: 1200,
+        height: 630,
         alt: "Contact Vape Shop Jaipur — WhatsApp & Express Delivery Support",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${pageTitle} | Vape Shop Jaipur`,
     description: pageDescription,
     images: [siteConfig.ogImagePath],
@@ -152,7 +153,7 @@ export default function ContactPage() {
                   className="inline-flex items-center gap-2 text-xs font-bold text-orange-400 hover:text-orange-300"
                 >
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Explore All 12 Jaipur Hubs &rsaquo;</span>
+                  <span>Explore All {jaipurHubs.length} Jaipur Hubs &rsaquo;</span>
                 </Link>
               </div>
             </article>

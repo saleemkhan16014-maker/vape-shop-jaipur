@@ -48,14 +48,14 @@ export async function generateMetadata({
       images: [
         {
           url: siteConfig.ogImagePath,
-          width: 512,
-          height: 512,
+          width: 1200,
+          height: 630,
           alt: post.title,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: `${post.title} | Vape Shop Jaipur`,
       description: post.excerpt,
       images: [siteConfig.ogImagePath],
@@ -87,6 +87,7 @@ function buildBlogPostJsonLd(
         headline: post.title,
         description: post.excerpt,
         datePublished: post.publishedIso,
+        dateModified: post.publishedIso,
         articleSection: post.category,
         inLanguage: siteConfig.language,
         url: articleUrl,
@@ -233,7 +234,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               Need Same-Day Vape Delivery in Jaipur?
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-zinc-300 sm:text-sm">
-              Check live QR-verified stock for{" "}
+              Check live QR-verified stock at{" "}
+              <Link href="/" className="font-semibold text-orange-400 hover:underline">
+                Vape Shop Jaipur
+              </Link>{" "}
+              for{" "}
               {jaipurHubs
                 .slice(0, 5)
                 .map((h) => h.name)
@@ -254,8 +259,23 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 href="/locations"
                 className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-[#060608] px-5 py-2.5 text-xs font-bold text-zinc-200 hover:border-orange-500/50"
               >
-                <span>View All 12 Jaipur Hubs</span>
+                <span>View All {jaipurHubs.length} Jaipur Hubs</span>
               </Link>
+              <Link
+                href="/verify"
+                className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-[#060608] px-5 py-2.5 text-xs font-bold text-zinc-200 hover:border-orange-500/50"
+              >
+                <span>QR Authenticity Check</span>
+              </Link>
+              {post.relatedCategorySlugs?.map((catSlug) => (
+                <Link
+                  key={catSlug}
+                  href={`/categories/${catSlug}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-[#060608] px-4 py-2.5 text-xs font-bold text-orange-400 hover:border-orange-500/50"
+                >
+                  <span>Shop Category &rsaquo;</span>
+                </Link>
+              ))}
             </div>
           </div>
 

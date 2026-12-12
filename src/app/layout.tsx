@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig, buildAbsoluteUrl } from "@/config/seo";
@@ -67,14 +68,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImagePath,
-        width: 512,
-        height: 512,
-        alt: "Vape Shop Jaipur — Official Emblem",
+        width: 1200,
+        height: 630,
+        alt: "Vape Shop Jaipur — 100% Original Vapes & Same-Day Jaipur Delivery",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
     images: [siteConfig.ogImagePath],
@@ -106,6 +107,19 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <FloatingConciergeButton />
+        {siteConfig.gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
+                siteConfig.gaId
+              )}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${siteConfig.gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

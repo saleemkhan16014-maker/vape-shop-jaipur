@@ -53,14 +53,14 @@ export async function generateMetadata({
       images: [
         {
           url: siteConfig.ogImagePath,
-          width: 512,
-          height: 512,
+          width: 1200,
+          height: 630,
           alt: `Vape Shop Jaipur — ${hub.name} Express Delivery Hub`,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: `${title} | Vape Shop Jaipur`,
       description,
       images: [siteConfig.ogImagePath],
@@ -258,7 +258,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                   href="/locations"
                   className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#101016] px-5 py-3 text-xs font-bold text-zinc-200 transition hover:border-orange-500/45 hover:text-white sm:text-sm"
                 >
-                  <span>All 12 Jaipur Hubs</span>
+                  <span>All {jaipurHubs.length} Jaipur Hubs</span>
                 </Link>
               </div>
             </div>
@@ -369,8 +369,28 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                     href="/locations"
                     className="inline-block pt-2 text-xs font-bold text-orange-400 hover:text-orange-300"
                   >
-                    View All 12 Jaipur Hubs &rsaquo;
+                    View All {jaipurHubs.length} Jaipur Hubs &rsaquo;
                   </Link>
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-zinc-800/80 pt-4">
+                    <Link
+                      href="/categories/disposable-vapes-jaipur"
+                      className="rounded-lg border border-zinc-800 bg-[#060608] px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:border-orange-500/45 hover:text-orange-400"
+                    >
+                      Disposables
+                    </Link>
+                    <Link
+                      href="/categories/pod-systems-jaipur"
+                      className="rounded-lg border border-zinc-800 bg-[#060608] px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:border-orange-500/45 hover:text-orange-400"
+                    >
+                      Pod Kits
+                    </Link>
+                    <Link
+                      href="/verify"
+                      className="rounded-lg border border-zinc-800 bg-[#060608] px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:border-orange-500/45 hover:text-orange-400"
+                    >
+                      QR Verify
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

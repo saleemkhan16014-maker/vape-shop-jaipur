@@ -19,6 +19,8 @@ import {
   getRelatedProducts,
   getSavingsAmount,
 } from "@/config/catalog";
+import { getBrandSlug, getCategorySlug } from "@/config/taxonomy";
+import { jaipurHubs } from "@/config/jaipur";
 import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
@@ -62,7 +64,7 @@ export async function generateMetadata({
         }
       : {}),
     openGraph: {
-      title,
+      title: `${title} | Vape Shop Jaipur`,
       description,
       type: "website",
       locale: siteConfig.locale,
@@ -74,6 +76,12 @@ export async function generateMetadata({
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Vape Shop Jaipur`,
+      description,
+      images: [product.image],
+    },
   };
 }
 
@@ -82,6 +90,7 @@ function buildProductJsonLd(
 ): Graph {
   const productUrl = buildAbsoluteUrl(`/products/${product.slug}`);
   const homeUrl = buildAbsoluteUrl("/");
+  const categoryUrl = buildAbsoluteUrl(`/categories/${getCategorySlug(product.category)}`);
 
   return {
     "@context": "https://schema.org",
@@ -99,7 +108,7 @@ function buildProductJsonLd(
             "@type": "ListItem",
             position: 2,
             name: product.category,
-            ...(homeUrl ? { item: `${homeUrl}#products` } : {}),
+            ...(categoryUrl ? { item: categoryUrl } : {}),
           },
           {
             "@type": "ListItem",
@@ -112,6 +121,7 @@ function buildProductJsonLd(
       {
         "@type": "Product",
         name: product.name,
+        sku: product.slug,
         description: product.overview,
         category: product.category,
         brand: {
@@ -127,6 +137,8 @@ function buildProductJsonLd(
           priceCurrency: "INR",
           price: product.price,
           availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          seller: { "@id": `${siteConfig.siteUrl}#organization` },
           ...(productUrl ? { url: productUrl } : {}),
         },
       },
@@ -144,6 +156,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const savings = getSavingsAmount(product);
   const discountPercent = getDiscountPercent(product);
   const relatedProducts = getRelatedProducts(product.slug, 4);
+  const brandSlug = getBrandSlug(product.brand);
+  const categorySlug = getCategorySlug(product.category);
   const whatsappHref = getWhatsappHref(
     `Hello Vape Shop Jaipur, I want to order ${product.name} (${formatInr(
       product.price
@@ -162,7 +176,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 Home
               </Link>
               <span aria-hidden="true">&rsaquo;</span>
-              <Link href="/#products" className="hover:text-orange-400">
+              <Link href={`/categories/${categorySlug}`} className="hover:text-orange-400">
                 {product.category}
               </Link>
               <span aria-hidden="true">&rsaquo;</span>
@@ -236,7 +250,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             {/* Right Column: Title, Price Box, CTA, Specs, Overview */}
             <div className="lg:col-span-7">
               <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
-                {product.brand} • {product.category} • {product.capacityLabel}
+                <Link href={`/brands/${brandSlug}`} className="hover:underline">
+                  {product.brand}
+                </Link>{" "}
+                •{" "}
+                <Link href={`/categories/${categorySlug}`} className="hover:underline">
+                  {product.category}
+                </Link>{" "}
+                • {product.capacityLabel}
               </p>
 
               <h1
@@ -292,7 +313,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               {/* Jaipur Express Delivery Box */}
               <div className="mt-4 rounded-xl border border-zinc-800/90 bg-[#0B0B10] p-4 text-xs leading-relaxed text-zinc-400">
                 <p>
-                  <strong className="text-orange-400">Jaipur Express Dispatch:</strong> Same-day courier options across Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, MI Road &amp; all Jaipur 302xxx zones (18+ ID check at delivery).
+                  <strong className="text-orange-400">Jaipur Express Dispatch:</strong> Same-day courier options across{" "}
+                  {jaipurHubs.slice(0, 6).map((hub, i) => (
+                    <span key={hub.slug}>
+                      {i > 0 && ", "}
+                      <Link href={`/locations/${hub.slug}`} className="text-zinc-200 hover:text-orange-400 hover:underline">
+                        {hub.name}
+                      </Link>
+                    </span>
+                  ))}{" "}
+                  &amp; all Jaipur 302xxx zones (18+ ID check at delivery).{" "}
+                  <Link href="/verify" className="font-semibold text-orange-400 hover:underline">
+                    QR Verification Guide &rsaquo;
+                  </Link>
                 </p>
               </div>
 
@@ -358,10 +391,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </h2>
             </div>
             <Link
-              href="/#products"
+              href={`/categories/${categorySlug}`}
               className="text-xs font-bold text-orange-400 hover:text-orange-300"
             >
-              View All &rsaquo;
+              View All {product.category} &rsaquo;
             </Link>
           </div>
 

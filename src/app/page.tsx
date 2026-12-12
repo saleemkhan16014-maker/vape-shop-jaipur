@@ -8,7 +8,9 @@ import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { JaipurStandardsSection } from "@/components/sections/JaipurStandardsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
+import { catalogProducts } from "@/config/catalog";
 import { jaipurFaqs, jaipurHubs } from "@/config/jaipur";
+import { categoryHubs } from "@/config/taxonomy";
 import { buildAbsoluteUrl, siteConfig } from "@/config/seo";
 
 function buildHomeJsonLd(): Graph {
@@ -17,6 +19,7 @@ function buildHomeJsonLd(): Graph {
   const siteId = `${baseId}#website`;
   const pageId = `${baseId}#webpage`;
   const logoUrl = buildAbsoluteUrl("/images/vape-shop-jaipur-logo.png");
+  const ogUrl = buildAbsoluteUrl(siteConfig.ogImagePath);
 
   return {
     "@context": "https://schema.org",
@@ -25,8 +28,13 @@ function buildHomeJsonLd(): Graph {
         "@type": "Store",
         "@id": orgId,
         name: siteConfig.brandName,
+        alternateName: ["Vape Shop in Jaipur", "Vape Store Jaipur"],
         description: siteConfig.description,
         telephone: `+${siteConfig.whatsappNumber}`,
+        priceRange: "₹350 - ₹4,600",
+        currenciesAccepted: "INR",
+        paymentAccepted: "Cash, UPI",
+        knowsAbout: siteConfig.secondaryKeywords,
         ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
         ...(logoUrl ? { logo: logoUrl, image: logoUrl } : {}),
         ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
@@ -60,6 +68,15 @@ function buildHomeJsonLd(): Graph {
             name: `${hub.name}, Jaipur`,
           })),
         ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Vape Shop Jaipur Catalog",
+          itemListElement: categoryHubs.map((cat) => ({
+            "@type": "OfferCatalog",
+            name: cat.category,
+            url: buildAbsoluteUrl(`/categories/${cat.slug}`),
+          })),
+        },
       },
       {
         "@type": "WebSite",
@@ -80,9 +97,20 @@ function buildHomeJsonLd(): Graph {
         about: { "@id": orgId },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: buildAbsoluteUrl(siteConfig.ogImagePath),
-          contentUrl: buildAbsoluteUrl(siteConfig.ogImagePath),
+          url: ogUrl,
+          contentUrl: ogUrl,
         },
+      },
+      {
+        "@type": "ItemList",
+        name: "Bestselling Vapes & Pod Systems at Vape Shop Jaipur",
+        numberOfItems: 12,
+        itemListElement: catalogProducts.slice(0, 12).map((product, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: product.name,
+          url: buildAbsoluteUrl(`/products/${product.slug}`),
+        })),
       },
       {
         "@type": "FAQPage",

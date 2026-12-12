@@ -6,15 +6,12 @@ import { ArrowRight, CheckCircle2, MapPin, Search, ShieldCheck, Truck } from "lu
 import { jaipurHubs, jaipurPinCodeMap } from "@/config/jaipur";
 
 export function TrustAndZones() {
-  const [selectedHubSlug, setSelectedHubSlug] = useState<string | null>(null);
   const [showPinChecker, setShowPinChecker] = useState(false);
   const [pinInput, setPinInput] = useState("");
   const [pinStatus, setPinStatus] = useState<{
     type: "idle" | "success" | "invalid";
     message: string;
   }>({ type: "idle", message: "" });
-
-  const selectedHub = jaipurHubs.find((h) => h.slug === selectedHubSlug) ?? null;
 
   const handlePinCheck = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -75,7 +72,7 @@ export function TrustAndZones() {
             </h1>
 
             <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              100% authentic imported disposable vapes, refillable pod systems, starter kits, and premium nicotine salts with discreet same-day doorstep dispatch across Jaipur.
+              Looking for a trusted <strong className="text-zinc-200">vape shop in Jaipur</strong>? Shop 100% authentic imported disposable vapes, refillable pod systems, starter kits, and premium nicotine salts with discreet same-day doorstep dispatch across all 302xxx Jaipur zones.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -87,11 +84,18 @@ export function TrustAndZones() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/#locations"
+                href="/categories"
                 className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#0E0E14] px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-orange-500/50 hover:text-white"
               >
                 <Truck className="h-4 w-4 text-orange-400" aria-hidden="true" />
-                <span>Delivery Zones</span>
+                <span>Browse Categories</span>
+              </Link>
+              <Link
+                href="/verify"
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#0E0E14] px-4 py-3 text-sm font-semibold text-zinc-300 transition hover:border-orange-500/50 hover:text-white"
+              >
+                <ShieldCheck className="h-4 w-4 text-orange-400" aria-hidden="true" />
+                <span>Verify QR</span>
               </Link>
             </div>
           </div>
@@ -107,7 +111,7 @@ export function TrustAndZones() {
               <p className="mt-1 text-[11px] font-medium text-zinc-400 sm:text-xs">Jaipur Dispatch</p>
             </div>
             <div className="rounded-2xl border border-zinc-800/90 bg-[#0C0C11] p-3 text-center sm:p-5">
-              <p className="text-lg font-extrabold text-white sm:text-2xl">12 Hubs</p>
+              <p className="text-lg font-extrabold text-white sm:text-2xl">{jaipurHubs.length} Hubs</p>
               <p className="mt-1 text-[11px] font-medium text-zinc-400 sm:text-xs">Jaipur Zones</p>
             </div>
           </div>
@@ -202,51 +206,20 @@ export function TrustAndZones() {
             </div>
           )}
 
-          {/* Neighborhood Pills Grid */}
+          {/* Neighborhood Direct Hub Links Grid */}
           <div className="mt-6 flex flex-wrap gap-2.5">
-            {jaipurHubs.map((hub) => {
-              const isSelected = selectedHubSlug === hub.slug;
-              return (
-                <button
-                  key={hub.slug}
-                  type="button"
-                  onClick={() => setSelectedHubSlug(isSelected ? null : hub.slug)}
-                  aria-pressed={isSelected}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
-                    isSelected
-                      ? "border-orange-500 bg-orange-500/15 text-orange-300"
-                      : "border-zinc-800 bg-[#0D0D13] text-zinc-300 hover:border-orange-500/40 hover:text-white"
-                  }`}
-                >
-                  <MapPin className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
-                  <span>{hub.name}</span>
-                  <span className="text-zinc-500">({hub.pinCodes[0]})</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {selectedHub && (
-            <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-orange-500/30 bg-[#0E0E14] p-4 sm:flex-row sm:items-center">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-orange-400" aria-hidden="true" />
-                <div>
-                  <p className="text-sm font-bold text-white">
-                    {selectedHub.name} Express Hub • Pin {selectedHub.pinCodes.join(", ")}
-                  </p>
-                  <p className="mt-0.5 text-xs text-zinc-400">
-                    Serving {selectedHub.landmarks} with {selectedHub.dispatchWindow.toLowerCase()} &amp; discreet packaging.
-                  </p>
-                </div>
-              </div>
+            {jaipurHubs.map((hub) => (
               <Link
-                href={`/locations/${selectedHub.slug}`}
-                className="shrink-0 rounded-xl bg-orange-500 px-4 py-2 text-xs font-extrabold text-black transition hover:bg-orange-400"
+                key={hub.slug}
+                href={`/locations/${hub.slug}`}
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#0D0D13] px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-orange-500/45 hover:text-orange-300"
               >
-                Open {selectedHub.name} Hub &rsaquo;
+                <MapPin className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                <span>{hub.name}</span>
+                <span className="text-zinc-500">({hub.pinCodes[0]})</span>
               </Link>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </section>
     </>

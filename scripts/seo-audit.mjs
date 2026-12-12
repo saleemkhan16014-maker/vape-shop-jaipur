@@ -321,7 +321,7 @@ async function main() {
       }
     }
 
-    for (const path of [...internalPaths].slice(0, 120)) {
+    for (const path of [...internalPaths].slice(0, 200)) {
       const r = await fetchWithTimeout(`${args.url}${path}`);
       if (r.status !== 200) {
         record("FAIL", `Internal Link ${path}`, `Expected 200, got ${r.status}`);
@@ -341,8 +341,14 @@ async function main() {
   }
 
   // Audit dedicated Jaipur SEO pages
+  await auditRoute(args.url, "/categories", "Categories Index");
+  await auditRoute(args.url, "/categories/disposable-vapes-jaipur", "Category Detail");
+  await auditRoute(args.url, "/brands", "Brands Index");
+  await auditRoute(args.url, "/brands/elfbar-jaipur", "Brand Detail");
   await auditRoute(args.url, "/locations", "Locations Index");
   await auditRoute(args.url, "/locations/malviya-nagar", "Location Hub");
+  await auditRoute(args.url, "/locations/adarsh-nagar", "Location Hub (New)");
+  await auditRoute(args.url, "/verify", "QR Verification Hub");
   await auditRoute(args.url, "/blog", "Blog Index");
   await auditRoute(
     args.url,

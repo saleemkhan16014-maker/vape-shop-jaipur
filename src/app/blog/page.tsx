@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImagePath,
-        width: 512,
-        height: 512,
+        width: 1200,
+        height: 630,
         alt: "Vape Shop Jaipur Blog — Buying Guides & Reviews",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${pageTitle} | Vape Shop Jaipur`,
     description: pageDescription,
     images: [siteConfig.ogImagePath],

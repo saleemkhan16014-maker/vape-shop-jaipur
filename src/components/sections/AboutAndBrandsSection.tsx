@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CheckCircle2, ShieldCheck, Zap } from "lucide-react";
+import { categoryHubs, getAllBrandHubs, getBrandSlug } from "@/config/taxonomy";
 
 const brandList = [
   { name: "ELFBAR", note: "BC5000 & High-Puff Disposables" },
@@ -14,9 +15,11 @@ const brandList = [
 ];
 
 export function AboutAndBrandsSection() {
+  const allBrands = getAllBrandHubs();
+
   return (
     <>
-      {/* About Section (Matches Screenshot 4) */}
+      {/* About Section */}
       <section
         id="about"
         aria-labelledby="about-heading"
@@ -39,25 +42,75 @@ export function AboutAndBrandsSection() {
 
               <div className="mt-5 space-y-4 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
                 <p>
-                  Welcome to <strong className="text-white">Vape Shop Jaipur</strong>, a dedicated destination for adult customers seeking a curated range of authentic vape devices, disposable vapes, refillable pod systems, and premium e-liquids in Jaipur. We focus on verified factory-sealed stock, transparent product specifications, scannable QR authentication, and responsive local support.
+                  Welcome to <strong className="text-white">Vape Shop Jaipur</strong>, Jaipur&apos;s dedicated destination for adult customers searching for a reliable <strong className="text-zinc-200">vape store in Jaipur</strong>. We carry a curated range of factory-sealed{" "}
+                  <Link href="/categories/disposable-vapes-jaipur" className="font-semibold text-orange-400 hover:underline">
+                    disposable vapes
+                  </Link>
+                  ,{" "}
+                  <Link href="/categories/pod-systems-jaipur" className="font-semibold text-orange-400 hover:underline">
+                    refillable pod systems
+                  </Link>
+                  ,{" "}
+                  <Link href="/categories/starter-kits-jaipur" className="font-semibold text-orange-400 hover:underline">
+                    starter kits
+                  </Link>
+                  , and{" "}
+                  <Link href="/categories/nicotine-salts-e-liquids-jaipur" className="font-semibold text-orange-400 hover:underline">
+                    premium 30ml nicotine salts
+                  </Link>{" "}
+                  with transparent specifications and scannable{" "}
+                  <Link href="/verify" className="font-semibold text-orange-400 hover:underline">
+                    QR authentication
+                  </Link>
+                  .
                 </p>
                 <p>
                   Our Jaipur catalog carries sought-after international hardware and flavors from{" "}
                   <strong className="text-zinc-200">
                     Elf Bar, Lost Mary, Uwell Caliburn, Vaporesso, Geekvape, Nasty Bolt, VOOPOO, iGET, and Pod Salt
                   </strong>
-                  . Whether you are looking for disposable vapes in Jaipur, leak-resistant refillable vape pods, UK nicotine salts, or OEM mesh replacement coils, every unit is checked for seal integrity prior to dispatch.
+                  . Whether you need leak-resistant refillable pods, high-puff disposables, or{" "}
+                  <Link href="/categories/coils-and-pods-jaipur" className="font-semibold text-orange-400 hover:underline">
+                    OEM mesh replacement coils
+                  </Link>
+                  , every unit is checked for seal integrity prior to dispatch.
                 </p>
                 <p>
-                  We serve adult vapers across Jaipur—including{" "}
-                  <strong className="text-zinc-200">
-                    Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, Bani Park, MI Road, Jagatpura, and Tonk Road
-                  </strong>
-                  —with same-day local dispatch options and discreet, plain-box packaging.
+                  We serve verified 18+ adult vapers across Jaipur—including{" "}
+                  <Link href="/locations/malviya-nagar" className="text-zinc-200 hover:text-orange-400">
+                    Malviya Nagar
+                  </Link>
+                  ,{" "}
+                  <Link href="/locations/vaishali-nagar" className="text-zinc-200 hover:text-orange-400">
+                    Vaishali Nagar
+                  </Link>
+                  ,{" "}
+                  <Link href="/locations/c-scheme" className="text-zinc-200 hover:text-orange-400">
+                    C-Scheme
+                  </Link>
+                  ,{" "}
+                  <Link href="/locations/raja-park" className="text-zinc-200 hover:text-orange-400">
+                    Raja Park
+                  </Link>
+                  ,{" "}
+                  <Link href="/locations/mansarovar" className="text-zinc-200 hover:text-orange-400">
+                    Mansarovar
+                  </Link>
+                  , Bani Park, MI Road, Jagatpura, and Tonk Road—with same-day local dispatch options and discreet, plain-box packaging.
                 </p>
-                <p>
-                  Explore our verified Jaipur collection to compare coil resistances, battery capacities, puff ratings, and flavor profiles in one straightforward storefront.
-                </p>
+              </div>
+
+              {/* Shop by Category Hub Pills */}
+              <div className="mt-6 flex flex-wrap gap-2">
+                {categoryHubs.map((cat) => (
+                  <Link
+                    key={cat.slug}
+                    href={`/categories/${cat.slug}`}
+                    className="rounded-xl border border-zinc-800 bg-[#0D0D13] px-3.5 py-2 text-xs font-bold text-zinc-200 transition hover:border-orange-500/45 hover:text-orange-400"
+                  >
+                    {cat.category} &rsaquo;
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -123,10 +176,10 @@ export function AboutAndBrandsSection() {
               </h2>
             </div>
             <Link
-              href="/#products"
+              href="/brands"
               className="text-xs font-bold text-orange-400 hover:text-orange-300"
             >
-              Browse All Products &rsaquo;
+              Browse All {allBrands.length} Brands &rsaquo;
             </Link>
           </div>
 
@@ -134,7 +187,7 @@ export function AboutAndBrandsSection() {
             {brandList.map((brand) => (
               <Link
                 key={brand.name}
-                href="/#products"
+                href={`/brands/${getBrandSlug(brand.name)}`}
                 className="group flex flex-col justify-between rounded-xl border border-zinc-800/90 bg-[#0B0B10] p-3.5 text-center transition hover:border-orange-500/50 hover:bg-[#111118]"
               >
                 <span className="text-xs font-black tracking-wider text-white group-hover:text-orange-400">

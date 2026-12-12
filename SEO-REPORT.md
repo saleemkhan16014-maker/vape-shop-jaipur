@@ -13,7 +13,9 @@
 
 ### Configuration & Data
 - `src/config/seo.ts`: Centralized site configuration (`siteConfig`), confirmed WhatsApp number (`917404563603` / `+91 74045 63603`), safe URL normalization (`normalizeProductionUrl`), WhatsApp link helper (`getWhatsappHref`), primary/secondary Jaipur keyword map, and metadata defaults. Never emits `example.com` or `localhost` as production canonicals.
-- `src/config/jaipur.ts`: 12 Jaipur delivery hubs (Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, Bani Park, MI Road, Civil Lines, Tonk Road, Jagatpura, Pratap Nagar, Vidyadhar Nagar), 20 real Jaipur `302xxx` pin code mappings, and visible Jaipur FAQs.
+- `src/config/jaipur.ts`: 22 Jaipur delivery hubs (Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, Bani Park, MI Road, Civil Lines, Tonk Road, Jagatpura, Pratap Nagar, Vidyadhar Nagar, Adarsh Nagar, Bapu Nagar, Shastri Nagar, Sodala, Nirman Nagar, Durgapura, Sitapura, Sanganer, Jhotwara, Johari Bazar), 20 real Jaipur `302xxx` pin code mappings, and 8 visible Jaipur FAQs.
+- `src/config/taxonomy.ts`: 5 dedicated category SEO hubs (`/categories/[slug]`) and 19 dedicated brand SEO hubs (`/brands/[slug]`) with buying checklists, QR verification tips, and localized FAQs.
+- `src/config/blog.ts`: 14 Jaipur-focused buying guides, device comparisons, delivery guides, and QR authenticity articles.
 - `src/config/catalog.ts`: All 60 client-confirmed products (8 new IGET/ELFBAR arrivals 1–8 at the top, followed by 9–60 in exact priority order) across 5 categories (`Disposable Vapes`, `Pod Systems`, `Starter Kits`, `Premium E-Liquids`, `Coils & Pods`) with confirmed INR prices, optional compare-at MRP prices, specs, and SEO image paths.
 - `.env.example`: Documents `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER` (`917404563603`), `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, and `NEXT_PUBLIC_GA_ID`.
 
@@ -21,13 +23,16 @@
 - `src/app/layout.tsx`: Root `Metadata` (`en-IN`, `metadataBase` conditional on valid HTTPS `NEXT_PUBLIC_SITE_URL`, Open Graph, Twitter Card, `robots` directives, optional Search Console verification), `Viewport`, `Plus_Jakarta_Sans` via `next/font/google`, skip-to-content link, `<SiteHeader />`, `<SiteFooter />`, `<FloatingConciergeButton />`.
 - `src/app/page.tsx`: Primary Jaipur storefront landing page (`/`) with Server-Rendered JSON-LD (`Store`, `WebSite`, `WebPage`, `FAQPage`) and semantic sections inside `<main id="main-content">`.
 - `src/app/products/[slug]/page.tsx`: Statically generated (`generateStaticParams`) product detail pages matching the template product view screenshots, with `BreadcrumbList` + `Product` JSON-LD and unique per-product metadata.
-- `src/app/locations/page.tsx`: Dedicated `/locations` storefront hub directory displaying all 12 Jaipur delivery hubs (`Explore Hub >` cards + pin codes + landmarks), reusable 52-product catalog, express network pillars, and Jaipur delivery FAQs (`BreadcrumbList` + `ItemList` + `FAQPage` JSON-LD).
-- `src/app/locations/[slug]/page.tsx`: 12 statically generated (`generateStaticParams`) Jaipur neighborhood hub pages (`/locations/malviya-nagar`, `/locations/vaishali-nagar`, etc.) with 4 summary cards, pin codes, key delivery points, reusable 52-product catalog, local FAQs, and nearby hubs (`BreadcrumbList` + `Store` + `FAQPage` JSON-LD).
-- `src/app/blog/page.tsx` & `src/app/blog/[slug]/page.tsx`: Dedicated `/blog` guides directory (filterable by category + live search) and 6 statically generated `/blog/[slug]` Jaipur buying guide & device review articles (`Blog` / `Article` + `BreadcrumbList` JSON-LD).
+- `src/app/categories/page.tsx` & `src/app/categories/[slug]/page.tsx`: 5 statically generated category landing pages (`disposable-vapes-jaipur`, `pod-systems-jaipur`, `starter-kits-jaipur`, `nicotine-salts-e-liquids-jaipur`, `coils-and-pods-jaipur`) with `CollectionPage` + `ItemList` + `FAQPage` + `BreadcrumbList` JSON-LD.
+- `src/app/brands/page.tsx` & `src/app/brands/[slug]/page.tsx`: 19 statically generated brand landing pages (`/brands/elfbar-jaipur`, `/brands/uwell-jaipur`, etc.) with `CollectionPage` + `ItemList` + `FAQPage` + `BreadcrumbList` JSON-LD.
+- `src/app/verify/page.tsx`: Dedicated `/verify` QR authenticity & anti-counterfeit hub (`HowTo` + `FAQPage` + `BreadcrumbList` JSON-LD).
+- `src/app/locations/page.tsx`: Dedicated `/locations` storefront hub directory displaying all 22 Jaipur delivery hubs (`Explore Hub >` cards + pin codes + landmarks), reusable 60-product catalog, express network pillars, and Jaipur delivery FAQs (`BreadcrumbList` + `ItemList` + `FAQPage` JSON-LD).
+- `src/app/locations/[slug]/page.tsx`: 22 statically generated (`generateStaticParams`) Jaipur neighborhood hub pages (`/locations/malviya-nagar`, `/locations/vaishali-nagar`, etc.) with 4 summary cards, pin codes, key delivery points, reusable 60-product catalog, local FAQs, and nearby hubs (`BreadcrumbList` + `Store` + `FAQPage` JSON-LD).
+- `src/app/blog/page.tsx` & `src/app/blog/[slug]/page.tsx`: Dedicated `/blog` guides directory (filterable by category + live search) and 14 statically generated `/blog/[slug]` Jaipur buying guide & device review articles (`Blog` / `Article` + `BreadcrumbList` JSON-LD).
 - `src/app/contact/page.tsx`: Dedicated `/contact` page with Call/WhatsApp (`+91 74045 63603`), Jaipur service coverage, 3-step fulfillment guide, and `ContactPage` + `BreadcrumbList` JSON-LD.
 - `src/app/robots.ts`: Native `MetadataRoute.Robots` permitting public crawling and declaring `https://www.vapeshopinjaipur.in/sitemap.xml`.
-- `src/app/sitemap.ts`: Native `MetadataRoute.Sitemap` emitting 82 live canonical URLs (`/` + `/locations` + `/blog` + `/contact` + 12 `/locations/[slug]` + 6 `/blog/[slug]` + 60 `/products/[slug]`) on `https://www.vapeshopinjaipur.in`.
-- `src/app/opengraph-image.tsx` & `src/app/icon.png`: Build-time `1200x630` Open Graph image and user-supplied `512x512` PNG favicon (`vape-shop-jaipur-favicon.png`).
+- `src/app/sitemap.ts`: Native `MetadataRoute.Sitemap` emitting 127 live canonical URLs (`/` + `/categories` + 5 `/categories/[slug]` + `/brands` + 19 `/brands/[slug]` + `/locations` + 22 `/locations/[slug]` + `/verify` + `/blog` + 14 `/blog/[slug]` + `/contact` + 60 `/products/[slug]`) on `https://www.vapeshopinjaipur.in`.
+- `src/app/opengraph-image.tsx` & `src/app/icon.png`: Static `1200x630` Open Graph PNG generator and user-supplied `512x512` PNG favicon (`vape-shop-jaipur-favicon.png`).
 - `src/app/not-found.tsx`: Accessible `404` page with `noindex, nofollow` metadata.
 
 ### Semantic UI Components
@@ -81,8 +86,8 @@
 - **Primary Keyword:** `vape shop jaipur`
   - Placed naturally in Homepage `<title>`, `<meta name="description">`, primary `<h1>`, Hero copy, About Us copy, Footer links, and JSON-LD `Store` entity.
 - **Secondary Intent Keywords:** `buy vape in jaipur`, `disposable vape jaipur`, `pod system jaipur`, `e-liquid jaipur`, `vape delivery jaipur`, `vape shop malviya nagar jaipur`, `vape shop vaishali nagar jaipur`, `vape shop c scheme jaipur`.
-- **Homepage `<title>` (52 chars):** `Vape Shop Jaipur | Original Vapes & Express Delivery`
-- **Homepage `<meta name="description">` (154 chars):** `Vape Shop Jaipur is Jaipur, Rajasthan's trusted online vape store for QR-verified disposable vapes, pod systems, nicotine salts & mods. Same-day delivery.`
+- **Homepage `<title>` (57 chars):** `Vape Shop Jaipur | Buy Original Vapes & Same-Day Delivery`
+- **Homepage `<meta name="description">` (155 chars):** `Vape Shop Jaipur is Jaipur's trusted store for 100% QR-verified Elf Bar, Lost Mary, Uwell Caliburn, Vaporesso & nicotine salts. Same-day discreet delivery.`
 - **No `meta keywords` tag** (deprecated and avoided per standard).
 
 ---
@@ -93,8 +98,8 @@
 | --- | --- | --- | --- |
 | TypeScript check | `npm.cmd run typecheck` | **PASS** | 0 errors |
 | ESLint check | `npm.cmd run lint` | **PASS** | 0 errors, 0 warnings |
-| Production build | `npm.cmd run build` | **PASS** | 88 static/SSG routes built cleanly (`/`, `/locations`, 12 `/locations/[slug]`, `/blog`, 6 `/blog/[slug]`, `/contact`, 60 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon.png`, `/opengraph-image`, `/_not-found`) with zero `metadataBase` warnings. |
-| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000 --require-prod-domain` | **PASS (304 PASS, 0 WARN, 0 FAIL)** | Verified `https://www.vapeshopinjaipur.in` canonicals, `/robots.txt`, `/sitemap.xml` (all 82 URLs returning HTTP 200), all 60 product `/_next/image` & raw image URLs, `/`, `/locations`, `/locations/malviya-nagar`, `/blog`, `/blog/best-disposable-vape-in-jaipur-2026-buyers-guide`, `/contact`, `/products/elfbar-bc5000-disposable-vape-grape-energy`, `lang="en-IN"`, single H1 per route, 0 duplicate IDs, alt attributes on all 70 `<img>` tags on `/`, valid JSON-LD, and HTTP 404 on unknown routes. |
+| Production build | `npm.cmd run build` | **PASS** | 133 static/SSG routes built cleanly (`/`, `/categories`, 5 `/categories/[slug]`, `/brands`, 19 `/brands/[slug]`, `/locations`, 22 `/locations/[slug]`, `/verify`, `/blog`, 14 `/blog/[slug]`, `/contact`, 60 `/products/[slug]`, `/robots.txt`, `/sitemap.xml`, `/icon.png`, `/opengraph-image`, `/_not-found`). |
+| Automated SEO audit | `node scripts/seo-audit.mjs --url http://127.0.0.1:3000 --require-prod-domain` | **PASS (409 PASS, 0 WARN, 0 FAIL)** | Verified `https://www.vapeshopinjaipur.in` canonicals, `/robots.txt`, `/sitemap.xml` (all 127 URLs returning HTTP 200), `/`, `/categories`, `/categories/disposable-vapes-jaipur`, `/brands`, `/brands/elfbar-jaipur`, `/locations`, `/locations/malviya-nagar`, `/locations/adarsh-nagar`, `/verify`, `/blog`, `/blog/best-disposable-vape-in-jaipur-2026-buyers-guide`, `/contact`, `/products/elfbar-bc5000-disposable-vape-grape-energy`, `lang="en-IN"`, single H1 per route, 0 duplicate IDs, alt attributes on all `<img>` tags, valid JSON-LD, and HTTP 404 on unknown routes. |
 | Headless Chrome DOM dump | `chrome.exe --headless=new --dump-dom http://127.0.0.1:3000/` | **PASS** | Confirmed font preload, hero image preload, rendered FAQ & catalog markup. |
 | Lighthouse CI (`lhci autorun`) | `npm.cmd run seo:lighthouse` | **NOT VERIFIED (Sandbox Timeout)** | `lhci` found Chrome (`Healthcheck passed!`) and started the Next.js server, but `Run #1` timed out after 180s inside the sandboxed Windows environment. Single `lighthouse` CLI run also timed out after 60s in sandbox. Run outside the sandbox in a standard terminal after setting `NEXT_PUBLIC_SITE_URL` to record real mobile and desktop scores. |
 

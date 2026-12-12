@@ -5,13 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MapPin, Menu, MessageCircle, X, Zap } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { jaipurHubs } from "@/config/jaipur";
 import { getWhatsappHref } from "@/config/seo";
 
 const navLinks = [
   { label: "Home", href: "/", matchPrefix: "/" },
-  { label: "Products", href: "/#products", matchPrefix: "/products" },
-  { label: "Brands", href: "/#brands", matchPrefix: "/#brands" },
+  { label: "Categories", href: "/categories", matchPrefix: "/categories" },
+  { label: "Brands", href: "/brands", matchPrefix: "/brands" },
   { label: "Locations", href: "/locations", matchPrefix: "/locations" },
+  { label: "Verify QR", href: "/verify", matchPrefix: "/verify" },
   { label: "Blog", href: "/blog", matchPrefix: "/blog" },
   { label: "Contact", href: "/contact", matchPrefix: "/contact" },
 ];
@@ -23,9 +25,6 @@ export function SiteHeader() {
 
   const isActive = (item: (typeof navLinks)[number]) => {
     if (item.href === "/") return pathname === "/";
-    if (item.href.startsWith("/#")) {
-      return item.matchPrefix === "/products" && pathname.startsWith("/products");
-    }
     return pathname === item.matchPrefix || pathname.startsWith(`${item.matchPrefix}/`);
   };
 
@@ -47,7 +46,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
         <BrandLogo priority variant="header" />
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex xl:gap-6">
           {navLinks.map((item) => {
             const active = isActive(item);
             return (
@@ -132,7 +131,7 @@ export function SiteHeader() {
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-zinc-200"
             >
               <MapPin className="h-4 w-4 text-orange-400" aria-hidden="true" />
-              <span>All 12 Jaipur Delivery Hubs</span>
+              <span>All {jaipurHubs.length} Jaipur Delivery Hubs</span>
             </Link>
             <a
               href={whatsappHref}

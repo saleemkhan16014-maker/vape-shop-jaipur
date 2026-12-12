@@ -18,7 +18,7 @@ import { CatalogSection } from "@/components/sections/CatalogSection";
 const canonical = buildAbsoluteUrl("/locations");
 const pageTitle = "Store Locations & Express Hubs in Jaipur";
 const pageDescription =
-  "Explore 12 Vape Shop Jaipur express delivery hubs across Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar & Jaipur 302xxx pin codes. Strictly 18+.";
+  "Explore 22 Vape Shop Jaipur express delivery hubs across Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar & Jaipur 302xxx pin codes. Strictly 18+.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImagePath,
-        width: 512,
-        height: 512,
-        alt: "Vape Shop Jaipur — 12 Express Delivery Hubs Across Jaipur",
+        width: 1200,
+        height: 630,
+        alt: "Vape Shop Jaipur — Express Delivery Hubs Across Jaipur",
       },
     ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${pageTitle} | Vape Shop Jaipur`,
     description: pageDescription,
     images: [siteConfig.ogImagePath],
