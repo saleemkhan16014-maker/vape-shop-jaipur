@@ -226,6 +226,27 @@ async function auditRoute(baseUrl, pathname, label) {
             "Contains fabricated rating/review schema"
           );
         }
+        const graphNodes = Array.isArray(parsed["@graph"])
+          ? parsed["@graph"]
+          : [parsed];
+        for (const node of graphNodes) {
+          if (node && node["@type"] === "Product") {
+            if (!node.sku || String(node.sku).length > 50) {
+              record(
+                "FAIL",
+                `${label} Product SKU`,
+                `Invalid sku length (${node.sku ? String(node.sku).length : 0} chars, max 50)`
+              );
+            }
+            if (!node.offers?.shippingDetails || !node.offers?.hasMerchantReturnPolicy) {
+              record(
+                "FAIL",
+                `${label} Merchant Offers`,
+                "Missing shippingDetails or hasMerchantReturnPolicy in Product offers"
+              );
+            }
+          }
+        }
       } catch (err) {
         malformed = true;
         record("FAIL", `${label} JSON-LD #${idx + 1}`, `Malformed JSON: ${err.message}`);
@@ -364,6 +385,21 @@ async function main() {
     "Product Detail"
   );
 
+  // Verify favicon & multi-size icon assets return 200 OK
+  for (const iconPath of [
+    "/favicon.ico",
+    "/icon-48x48.png",
+    "/icon-192x192.png",
+    "/icon.png",
+  ]) {
+    const iconRes = await fetchWithTimeout(`${args.url}${iconPath}`);
+    if (iconRes.status === 200) {
+      record("PASS", `Favicon Asset ${iconPath}`, "200 OK");
+    } else {
+      record("FAIL", `Favicon Asset ${iconPath}`, `Expected 200, got ${iconRes.status}`);
+    }
+  }
+
   // Check robots.txt
   const robotsRes = await fetchWithTimeout(`${args.url}/robots.txt`);
   const robotsText = await robotsRes.text();
@@ -393,16 +429,40 @@ async function main() {
       } else {
         record("PASS", "sitemap.xml", `200 OK with ${locMatches.length} valid URL(s)`);
         let brokenSitemapRoutes = 0;
+        const allSiteInternalLinks = new Set();
         for (const loc of locMatches) {
           const parsedLoc = new URL(loc);
           const checkRes = await fetchWithTimeout(`${args.url}${parsedLoc.pathname}`);
           if (checkRes.status !== 200) {
             brokenSitemapRoutes += 1;
             record("FAIL", `Sitemap Route ${parsedLoc.pathname}`, `Expected 200, got ${checkRes.status}`);
+          } else {
+            const pageHtml = await checkRes.text();
+            const $page = cheerio.load(pageHtml);
+            $page('a[href^="/"]').each((_, el) => {
+              const href = $page(el).attr("href") || "";
+              const p = href.split("#")[0].split("?")[0] || "/";
+              if (p && !p.startsWith("//")) allSiteInternalLinks.add(p);
+            });
           }
         }
         if (brokenSitemapRoutes === 0) {
           record("PASS", "Sitemap URL Verification", `All ${locMatches.length} sitemap routes return HTTP 200`);
+        }
+        let brokenLinksCount = 0;
+        for (const linkPath of allSiteInternalLinks) {
+          const linkRes = await fetchWithTimeout(`${args.url}${linkPath}`);
+          if (linkRes.status !== 200) {
+            brokenLinksCount += 1;
+            record("FAIL", `Sitewide Link ${linkPath}`, `Expected 200, got ${linkRes.status}`);
+          }
+        }
+        if (brokenLinksCount === 0) {
+          record(
+            "PASS",
+            "Sitewide Internal Link Check",
+            `All ${allSiteInternalLinks.size} unique internal links across all ${locMatches.length} pages return HTTP 200`
+          );
         }
       }
     }

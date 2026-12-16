@@ -10,9 +10,10 @@ import {
 } from "lucide-react";
 import { getHubBySlug, jaipurHubs } from "@/config/jaipur";
 import { catalogProducts } from "@/config/catalog";
+import { categoryHubs } from "@/config/taxonomy";
 import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CatalogSection } from "@/components/sections/CatalogSection";
+import { ProductGridCard } from "@/components/ui/ProductGridCard";
 
 interface LocationPageProps {
   params: Promise<{ slug: string }>;
@@ -144,6 +145,17 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
   if (!hub) {
     notFound();
   }
+
+  const hubIndex = Math.max(
+    0,
+    jaipurHubs.findIndex((h) => h.slug === hub.slug)
+  );
+  const startOffset = (hubIndex * 4) % catalogProducts.length;
+  const rotatedCatalog = [
+    ...catalogProducts.slice(startOffset),
+    ...catalogProducts.slice(0, startOffset),
+  ];
+  const featuredHubProducts = rotatedCatalog.slice(0, 8);
 
   const nearbyHubs = hub.nearbySlugs
     .map((s) => getHubBySlug(s))
@@ -307,12 +319,60 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
           </div>
         </section>
 
-        {/* Full Searchable & Filterable Catalog for this Hub */}
-        <CatalogSection
-          eyebrow={`Full Catalog in Stock • Express ${hub.name} Dispatch`}
-          heading={`All Authentic Products Available in ${hub.name}`}
-          subtitle={`Showing all ${catalogProducts.length} devices, pods & e-liquids ready for same-day delivery to ${hub.name}, Jaipur`}
-        />
+        {/* Curated Hub-Specific Top Stock (Prevents 22x Full-Catalog Duplication) */}
+        <section
+          aria-labelledby="hub-featured-heading"
+          className="border-b border-zinc-900 bg-[#060608] py-12 sm:py-14"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
+                  Ready for {hub.name} ({hub.pinCodes[0]}) Dispatch
+                </p>
+                <h2
+                  id="hub-featured-heading"
+                  className="mt-1.5 text-2xl font-extrabold text-white sm:text-3xl"
+                >
+                  Popular Vapes &amp; Pods Ordered in {hub.name}
+                </h2>
+                <p className="mt-1.5 text-sm text-zinc-400">
+                  Featured QR-verified stock with same-day delivery across {hub.landmarks}.
+                </p>
+              </div>
+              <Link
+                href="/"
+                className="text-xs font-bold text-orange-400 hover:text-orange-300"
+              >
+                Browse Full {catalogProducts.length}-Item Storefront &rsaquo;
+              </Link>
+            </div>
+
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {featuredHubProducts.map((product) => (
+                <ProductGridCard key={product.slug} product={product} />
+              ))}
+            </div>
+
+            {/* Category Directory Links for this Hub */}
+            <div className="mt-8 rounded-2xl border border-zinc-800/90 bg-[#0B0B10] p-5">
+              <p className="text-xs font-extrabold tracking-wider text-zinc-300 uppercase">
+                Shop All Categories Available for {hub.name} Delivery
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {categoryHubs.map((cat) => (
+                  <Link
+                    key={cat.slug}
+                    href={`/categories/${cat.slug}`}
+                    className="rounded-xl border border-zinc-800 bg-[#060608] px-3.5 py-2 text-xs font-bold text-zinc-200 transition hover:border-orange-500/45 hover:text-orange-400"
+                  >
+                    {cat.category} in {hub.name} &rsaquo;
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Location FAQs & Nearby Hubs */}
         <section

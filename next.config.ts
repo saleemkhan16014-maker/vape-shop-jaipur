@@ -14,6 +14,31 @@ const nextConfig: NextConfig = {
         destination: "https://www.vapeshopinjaipur.in/:path*",
         permanent: true,
       },
+      {
+        source: "/index.html",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/shop",
+        destination: "/categories",
+        permanent: true,
+      },
+      {
+        source: "/products",
+        destination: "/categories",
+        permanent: true,
+      },
+      {
+        source: "/about",
+        destination: "/#about",
+        permanent: true,
+      },
+      {
+        source: "/faq",
+        destination: "/#faq",
+        permanent: true,
+      },
     ];
   },
   async headers() {

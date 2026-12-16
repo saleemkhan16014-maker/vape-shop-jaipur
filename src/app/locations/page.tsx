@@ -10,10 +10,10 @@ import {
   QrCode,
   Zap,
 } from "lucide-react";
-import { jaipurHubs } from "@/config/jaipur";
+import { jaipurHubs, jaipurPinCodeMap } from "@/config/jaipur";
+import { categoryHubs } from "@/config/taxonomy";
 import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { CatalogSection } from "@/components/sections/CatalogSection";
 
 const canonical = buildAbsoluteUrl("/locations");
 const pageTitle = "Store Locations & Express Hubs in Jaipur";
@@ -253,11 +253,57 @@ export default function LocationsIndexPage() {
           </div>
         </section>
 
-        {/* Full Catalog Section */}
-        <CatalogSection
-          eyebrow="Full Catalog in Stock • Express Jaipur Dispatch"
-          heading="All Authentic Products Available in Jaipur"
-        />
+        {/* Jaipur 302xxx Pin Code Coverage Table & Category Links */}
+        <section
+          aria-labelledby="pincode-directory-heading"
+          className="border-b border-zinc-900 bg-[#060608] py-12 sm:py-14"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-extrabold tracking-[0.2em] text-orange-400 uppercase">
+                  Verified 302xxx Serviceability
+                </p>
+                <h2
+                  id="pincode-directory-heading"
+                  className="mt-1.5 text-2xl font-extrabold text-white sm:text-3xl"
+                >
+                  Jaipur Pin Codes Covered for Same-Day Dispatch
+                </h2>
+              </div>
+              <Link
+                href="/"
+                className="text-xs font-bold text-orange-400 hover:text-orange-300"
+              >
+                Browse Full Product Storefront &rsaquo;
+              </Link>
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {Object.entries(jaipurPinCodeMap).map(([pin, area]) => (
+                <div
+                  key={pin}
+                  className="rounded-xl border border-zinc-800/90 bg-[#0B0B10] px-4 py-3"
+                >
+                  <p className="text-xs font-extrabold text-orange-400">PIN {pin}</p>
+                  <p className="mt-1 text-xs text-zinc-300">{area}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              {categoryHubs.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/categories/${cat.slug}`}
+                  className="rounded-xl border border-zinc-800 bg-[#0D0D13] px-4 py-2 text-xs font-bold text-zinc-200 transition hover:border-orange-500/45 hover:text-orange-400"
+                >
+                  {cat.category} &rsaquo;
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Why Jaipur Chooses Our Express Delivery Network */}
         <section

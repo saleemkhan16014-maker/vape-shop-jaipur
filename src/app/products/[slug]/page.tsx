@@ -121,7 +121,7 @@ function buildProductJsonLd(
       {
         "@type": "Product",
         name: product.name,
-        sku: product.slug,
+        sku: `VSJ-${String(product.rank).padStart(3, "0")}`,
         description: product.overview,
         category: product.category,
         brand: {
@@ -139,6 +139,39 @@ function buildProductJsonLd(
           availability: "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
           seller: { "@id": `${siteConfig.siteUrl}#organization` },
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingRate: {
+              "@type": "MonetaryAmount",
+              value: 0,
+              currency: "INR",
+            },
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "IN",
+              addressRegion: "RJ",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: {
+                "@type": "QuantitativeValue",
+                minValue: 0,
+                maxValue: 0,
+                unitCode: "DAY",
+              },
+              transitTime: {
+                "@type": "QuantitativeValue",
+                minValue: 0,
+                maxValue: 1,
+                unitCode: "DAY",
+              },
+            },
+          },
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "IN",
+            returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+          },
           ...(productUrl ? { url: productUrl } : {}),
         },
       },

@@ -34,9 +34,14 @@ export const metadata: Metadata = {
   category: "E-Commerce",
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/icon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-192x192.png", type: "image/png", sizes: "192x192" },
       { url: "/images/vape-shop-jaipur-favicon.png", type: "image/png", sizes: "512x512" },
     ],
+    shortcut: ["/favicon.ico"],
     apple: [
+      { url: "/icon-192x192.png", type: "image/png", sizes: "192x192" },
       { url: "/images/vape-shop-jaipur-favicon.png", type: "image/png", sizes: "512x512" },
     ],
   },
