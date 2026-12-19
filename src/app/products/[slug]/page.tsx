@@ -132,10 +132,16 @@ function buildProductJsonLd(
         ...(siteConfig.siteUrl
           ? { image: `${siteConfig.siteUrl}${product.image}` }
           : {}),
+        additionalProperty: product.specs.map((spec) => ({
+          "@type": "PropertyValue" as const,
+          name: spec.label,
+          value: spec.value,
+        })),
         offers: {
           "@type": "Offer",
           priceCurrency: "INR",
           price: product.price,
+          priceValidUntil: "2027-12-31",
           availability: "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
           seller: { "@id": `${siteConfig.siteUrl}#organization` },

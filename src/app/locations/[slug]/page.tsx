@@ -100,17 +100,17 @@ function buildLocationJsonLd(hub: NonNullable<ReturnType<typeof getHubBySlug>>):
         telephone: `+${siteConfig.whatsappNumber}`,
         parentOrganization: { "@id": orgId },
         url: locationUrl,
-        areaServed: {
-          "@type": "Place",
-          name: `${hub.name}, Jaipur, Rajasthan`,
+        areaServed: hub.pinCodes.map((pin) => ({
+          "@type": "Place" as const,
+          name: `${hub.name}, Jaipur, Rajasthan (${pin})`,
           address: {
-            "@type": "PostalAddress",
+            "@type": "PostalAddress" as const,
             addressLocality: "Jaipur",
             addressRegion: "RJ",
-            postalCode: hub.pinCodes[0],
+            postalCode: pin,
             addressCountry: "IN",
           },
-        },
+        })),
       },
       {
         "@type": "FAQPage",

@@ -220,6 +220,24 @@ export function TrustAndZones() {
               </Link>
             ))}
           </div>
+
+          {/* All Jaipur 302xxx Area Pin Codes (SSR Indexable) */}
+          <div className="mt-6 rounded-2xl border border-zinc-800/80 bg-[#0C0C11] p-4 sm:p-5">
+            <p className="text-xs font-bold tracking-wider text-zinc-300 uppercase">
+              Jaipur Pin Codes Covered ({Object.keys(jaipurPinCodeMap).length} Area Codes — 302001 to 302039)
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {Object.entries(jaipurPinCodeMap).map(([pin, area]) => (
+                <span
+                  key={pin}
+                  title={area}
+                  className="rounded-lg border border-zinc-800/90 bg-[#060608] px-2.5 py-1 text-[11px] font-medium text-zinc-400"
+                >
+                  <strong className="text-orange-400">{pin}</strong> · {area.split(",")[0]}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>

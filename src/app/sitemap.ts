@@ -69,6 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/products/${product.slug}`,
       changeFrequency: "weekly" as const,
       priority: 0.82,
+      images: [`${base}${product.image}`],
     })),
   ];
 }

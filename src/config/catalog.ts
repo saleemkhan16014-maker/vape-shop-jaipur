@@ -76,7 +76,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2700,
     capacityLabel: "50,000 Puffs",
     badge: "NEW ARRIVAL",
-    imageFile: "iget-move-b50000-blueberry-raspberry-ice-jaipur.png",
+    imageFile: "iget-move-b50000-blueberry-raspberry-ice-jaipur.webp",
     shortDescription:
       "50,000-puff IGET Move B50000 in Blueberry Raspberry Ice with smart display and dual mesh coils.",
     specs: [
@@ -94,7 +94,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2500,
     capacityLabel: "40,000 Puffs",
     badge: "NEW ARRIVAL",
-    imageFile: "elfbar-ice-king-40k-puffs-blue-razz-miami-mint-jaipur.png",
+    imageFile: "elfbar-ice-king-40k-puffs-blue-razz-miami-mint-jaipur.webp",
     shortDescription:
       "Adjustable cooling-level Elfbar Ice King 40K Puffs available in Blue Razz Ice and Miami Mint.",
     specs: [
@@ -112,7 +112,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2700,
     capacityLabel: "50,000 Puffs",
     badge: "NEW ARRIVAL",
-    imageFile: "iget-move-b50000-cherry-berry-ice-jaipur.png",
+    imageFile: "iget-move-b50000-cherry-berry-ice-jaipur.webp",
     shortDescription:
       "Sweet cherry and mixed berry cooling blend rated up to 50,000 smooth puffs with Type-C recharge.",
     specs: [
@@ -130,7 +130,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2500,
     capacityLabel: "40,000 Puffs",
     badge: "NEW ARRIVAL",
-    imageFile: "iget-b5000-blueberry-ice-40k-digital-display-jaipur.png",
+    imageFile: "iget-b5000-blueberry-ice-40k-digital-display-jaipur.webp",
     shortDescription:
       "40K digital display IGET B5000 Blueberry Ice featuring crisp juice/battery readout and Type-C charge.",
     specs: [
@@ -148,7 +148,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2700,
     capacityLabel: "50,000 Puffs • 2-in-1",
     badge: "2-IN-1 NEW",
-    imageFile: "iget-move-b50000-2-in-1-strawberry-kiwi-watermelon-jaipur.png",
+    imageFile: "iget-move-b50000-2-in-1-strawberry-kiwi-watermelon-jaipur.webp",
     shortDescription:
       "Dual-flavor IGET Move B50000 switching seamlessly between Strawberry Kiwi and Watermelon.",
     specs: [
@@ -166,7 +166,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2000,
     capacityLabel: "13,000 Puffs",
     badge: "NEW ARRIVAL",
-    imageFile: "elfbar-raya-d1-blue-razz-ice-jaipur.png",
+    imageFile: "elfbar-raya-d1-blue-razz-ice-jaipur.webp",
     shortDescription:
       "Vibrant Blue Razz Ice Elfbar Raya D1 featuring side digital status screen and Sunit mesh heating.",
     specs: [
@@ -184,7 +184,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2700,
     capacityLabel: "50,000 Puffs • 2-in-1",
     badge: "2-IN-1 NEW",
-    imageFile: "iget-move-b50000-2-in-1-original-blue-monster-jaipur.png",
+    imageFile: "iget-move-b50000-2-in-1-original-blue-monster-jaipur.webp",
     shortDescription:
       "Dual-tank IGET Move B50000 pairing classic Original and refreshing Blue Monster energy profiles.",
     specs: [
@@ -202,7 +202,7 @@ const rawCatalogSeeds: RawCatalogSeed[] = [
     price: 2500,
     capacityLabel: "40,000 Puffs",
     badge: "NEW ARRIVAL",
-    imageFile: "iget-b5000-strawberry-raspberry-jaipur.png",
+    imageFile: "iget-b5000-strawberry-raspberry-jaipur.webp",
     shortDescription:
       "Balanced sweet strawberry and tart raspberry blend with digital screen and USB-C fast charging.",
     specs: [

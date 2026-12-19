@@ -18,7 +18,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 const canonical = buildAbsoluteUrl("/locations");
 const pageTitle = "Store Locations & Express Hubs in Jaipur";
 const pageDescription =
-  "Explore 22 Vape Shop Jaipur express delivery hubs across Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar & Jaipur 302xxx pin codes. Strictly 18+.";
+  `Explore ${jaipurHubs.length} Vape Shop Jaipur express delivery hubs across Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, Gopalpura & Jaipur 302xxx pin codes. Strictly 18+.`;
 
 export const metadata: Metadata = {
   title: pageTitle,

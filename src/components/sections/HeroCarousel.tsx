@@ -19,12 +19,12 @@ interface HeroBannerSlide {
 const bannerSlides: HeroBannerSlide[] = [
   {
     id: 1,
-    desktopSrc: "/images/vape-shop-jaipur-hero-banner-1.png",
+    desktopSrc: "/images/vape-shop-jaipur-hero-banner-1.webp",
     desktopWidth: 2120,
     desktopHeight: 742,
     desktopAlt:
       "Vape Shop Jaipur — 100% Original Products, Fast Delivery in Jaipur, and Dedicated Support",
-    mobileSrc: "/images/vape-shop-jaipur-mobile-banner-1.png",
+    mobileSrc: "/images/vape-shop-jaipur-mobile-banner-1.webp",
     mobileWidth: 1111,
     mobileHeight: 1416,
     mobileAlt:
@@ -32,12 +32,12 @@ const bannerSlides: HeroBannerSlide[] = [
   },
   {
     id: 2,
-    desktopSrc: "/images/vape-shop-jaipur-disposable-vape-jaipur-banner-2.png",
+    desktopSrc: "/images/vape-shop-jaipur-disposable-vape-jaipur-banner-2.webp",
     desktopWidth: 2120,
     desktopHeight: 742,
     desktopAlt:
       "Vape Shop Jaipur — Elfbar and iGET High-Performance Disposable Vapes in Jaipur",
-    mobileSrc: "/images/vape-shop-jaipur-disposable-vape-jaipur-mobile-banner-2.png",
+    mobileSrc: "/images/vape-shop-jaipur-disposable-vape-jaipur-mobile-banner-2.webp",
     mobileWidth: 1111,
     mobileHeight: 1415,
     mobileAlt:
@@ -174,7 +174,7 @@ export function HeroCarousel() {
               >
                 <Image
                   src={slide.desktopSrc}
-                  alt={isClone ? "" : slide.desktopAlt}
+                  alt={slide.desktopAlt}
                   width={slide.desktopWidth}
                   height={slide.desktopHeight}
                   priority={idx === 1}
@@ -204,7 +204,7 @@ export function HeroCarousel() {
               >
                 <Image
                   src={slide.mobileSrc}
-                  alt={isClone ? "" : slide.mobileAlt}
+                  alt={slide.mobileAlt}
                   width={slide.mobileWidth}
                   height={slide.mobileHeight}
                   priority={idx === 1}
