@@ -10,7 +10,7 @@ import { BlogPreviewSection } from "@/components/sections/BlogPreviewSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { catalogProducts } from "@/config/catalog";
-import { jaipurFaqs, jaipurHubs } from "@/config/jaipur";
+import { jaipurFaqs, jaipurHubs, jaipurPinCodeMap } from "@/config/jaipur";
 import { categoryHubs } from "@/config/taxonomy";
 import { buildAbsoluteUrl, siteConfig } from "@/config/seo";
 
@@ -92,6 +92,20 @@ function buildHomeJsonLd(): Graph {
               postalCode: hub.pinCodes[0],
               addressCountry: "IN",
             },
+<<<<<<< HEAD
+=======
+          })),
+          ...Object.entries(jaipurPinCodeMap).map(([pin, area]) => ({
+            "@type": "Place" as const,
+            name: `${area}, Jaipur (${pin})`,
+            address: {
+              "@type": "PostalAddress" as const,
+              postalCode: pin,
+              addressLocality: "Jaipur",
+              addressRegion: "RJ",
+              addressCountry: "IN",
+            },
+>>>>>>> bb3e04338107e176a33d685ad7225b20f473e6b3
           })),
         ],
         hasOfferCatalog: {
