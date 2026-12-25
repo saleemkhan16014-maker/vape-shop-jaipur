@@ -92,6 +92,12 @@ export const metadata: Metadata = {
         },
       }
     : {}),
+  other: {
+    "geo.region": "IN-RJ",
+    "geo.placename": "Jaipur, Rajasthan",
+    "geo.position": "26.9124;75.7873",
+    ICBM: "26.9124, 75.7873",
+  },
 };
 
 export default function RootLayout({

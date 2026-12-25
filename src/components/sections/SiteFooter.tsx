@@ -112,6 +112,24 @@ export function SiteFooter() {
                   <span>QR Authenticity Check</span>
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-orange-400"
+                >
+                  <span className="text-orange-500/70" aria-hidden="true">›</span>
+                  <span>Jaipur Buying Guides</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-zinc-400 transition hover:text-orange-400"
+                >
+                  <span className="text-orange-500/70" aria-hidden="true">›</span>
+                  <span>Contact Jaipur Desk</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

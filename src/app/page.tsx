@@ -6,6 +6,7 @@ import { CatalogSection } from "@/components/sections/CatalogSection";
 import { AboutAndBrandsSection } from "@/components/sections/AboutAndBrandsSection";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { JaipurStandardsSection } from "@/components/sections/JaipurStandardsSection";
+import { BlogPreviewSection } from "@/components/sections/BlogPreviewSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { catalogProducts } from "@/config/catalog";
@@ -54,6 +55,24 @@ function buildHomeJsonLd(): Graph {
             closes: "22:00",
           },
         ],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Jaipur",
+          addressRegion: "RJ",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 26.9124,
+          longitude: 75.7873,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: `+${siteConfig.whatsappNumber}`,
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
         areaServed: [
           {
             "@type": "City",
@@ -66,6 +85,13 @@ function buildHomeJsonLd(): Graph {
           ...jaipurHubs.map((hub) => ({
             "@type": "Place" as const,
             name: `${hub.name}, Jaipur`,
+            address: {
+              "@type": "PostalAddress" as const,
+              addressLocality: "Jaipur",
+              addressRegion: "RJ",
+              postalCode: hub.pinCodes[0],
+              addressCountry: "IN",
+            },
           })),
         ],
         hasOfferCatalog: {
@@ -138,6 +164,7 @@ export default function HomePage() {
         <AboutAndBrandsSection />
         <ReviewsSection />
         <JaipurStandardsSection />
+        <BlogPreviewSection />
         <FaqSection />
         <ContactCtaSection />
       </main>

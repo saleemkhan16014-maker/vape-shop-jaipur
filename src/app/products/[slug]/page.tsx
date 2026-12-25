@@ -48,7 +48,8 @@ export async function generateMetadata({
   }
 
   const canonical = buildAbsoluteUrl(`/products/${product.slug}`);
-  const title = `${product.name} in Jaipur`;
+  const title =
+    product.name.length > 44 ? product.name : `${product.name} in Jaipur`;
   const description = `${product.name} (${product.capacityLabel}) at ${formatInr(
     product.price
   )}. QR-verified authentic stock with same-day Jaipur dispatch. Strictly 18+.`;
@@ -85,12 +86,33 @@ export async function generateMetadata({
   };
 }
 
+function getProductFaqs(product: NonNullable<ReturnType<typeof getProductBySlug>>) {
+  return [
+    {
+      question: `Is ${product.name} available for same-day delivery in Jaipur?`,
+      answer: `Yes. ${product.name} (${formatInr(
+        product.price
+      )}) is stocked for same-day discreet delivery across Jaipur 302xxx pin codes including Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, and Mansarovar for 18+ verified buyers.`,
+    },
+    {
+      question: `How do I verify that my ${product.brand} ${product.name} is 100% original?`,
+      answer: `Every ${product.brand} unit ships factory-sealed with an unscratched hologram security sticker. Scan the QR code on the official ${product.brand} verification portal before breaking the inner seal.`,
+    },
+    {
+      question: `What packaging is used when delivering ${product.name} in Jaipur?`,
+      answer: `All orders from Vape Shop Jaipur arrive in unbranded, tamper-evident plain outer boxes with zero external product markings or store branding.`,
+    },
+  ];
+}
+
 function buildProductJsonLd(
   product: NonNullable<ReturnType<typeof getProductBySlug>>
 ): Graph {
   const productUrl = buildAbsoluteUrl(`/products/${product.slug}`);
   const homeUrl = buildAbsoluteUrl("/");
   const categoryUrl = buildAbsoluteUrl(`/categories/${getCategorySlug(product.category)}`);
+  const sku = `VSJ-${String(product.rank).padStart(3, "0")}`;
+  const productFaqs = getProductFaqs(product);
 
   return {
     "@context": "https://schema.org",
@@ -121,7 +143,8 @@ function buildProductJsonLd(
       {
         "@type": "Product",
         name: product.name,
-        sku: `VSJ-${String(product.rank).padStart(3, "0")}`,
+        sku,
+        mpn: sku,
         description: product.overview,
         category: product.category,
         brand: {
@@ -130,12 +153,18 @@ function buildProductJsonLd(
         },
         ...(productUrl ? { url: productUrl } : {}),
         ...(siteConfig.siteUrl
-          ? { image: `${siteConfig.siteUrl}${product.image}` }
+          ? { image: [`${siteConfig.siteUrl}${product.image}`] }
           : {}),
+        additionalProperty: product.specs.map((spec) => ({
+          "@type": "PropertyValue" as const,
+          name: spec.label,
+          value: spec.value,
+        })),
         offers: {
           "@type": "Offer",
           priceCurrency: "INR",
           price: product.price,
+          priceValidUntil: "2027-12-31",
           availability: "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
           seller: { "@id": `${siteConfig.siteUrl}#organization` },
@@ -174,6 +203,17 @@ function buildProductJsonLd(
           },
           ...(productUrl ? { url: productUrl } : {}),
         },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: productFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };
@@ -497,6 +537,35 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        {/* Product-Specific Jaipur FAQs */}
+        <section
+          aria-labelledby="product-faq-heading"
+          className="mx-auto mt-14 max-w-4xl px-4 sm:px-6 lg:px-8"
+        >
+          <h2
+            id="product-faq-heading"
+            className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+          >
+            {product.name} — Jaipur Buyer FAQs
+          </h2>
+          <div className="mt-5 space-y-3">
+            {getProductFaqs(product).map((faq, idx) => (
+              <details
+                key={faq.question}
+                open={idx === 0}
+                className="group rounded-2xl border border-zinc-800/90 bg-[#0B0B10] transition open:border-orange-500/45"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white marker:hidden sm:text-base">
+                  <span>{faq.question}</span>
+                </summary>
+                <div className="border-t border-zinc-800/70 px-5 pt-3 pb-4 text-sm leading-relaxed text-zinc-400">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
           </div>
         </section>
 

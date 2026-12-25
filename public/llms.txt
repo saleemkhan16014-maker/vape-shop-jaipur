@@ -1,0 +1,48 @@
+# Vape Shop Jaipur
+> Jaipur's trusted destination for 100% QR-verified original disposable vapes, refillable pod systems, starter kits, coils, and 30ml nicotine salts with same-day discreet delivery across all 34 Jaipur hubs and 302001–302039 pin codes. Strictly 18+ only.
+
+- Website: https://www.vapeshopinjaipur.in
+- City & Region: Jaipur, Rajasthan, India (en-IN)
+- WhatsApp Concierge: +91 74045 63603 (https://wa.me/917404563603)
+- Service Hours: Mon–Sun, 10:00 AM – 10:00 PM IST
+
+## Core Storefront & Discovery Pages
+- [Home — Vape Shop Jaipur](https://www.vapeshopinjaipur.in/)
+- [All Categories](https://www.vapeshopinjaipur.in/categories)
+- [Disposable Vapes in Jaipur](https://www.vapeshopinjaipur.in/categories/disposable-vapes-jaipur)
+- [Pod Systems in Jaipur](https://www.vapeshopinjaipur.in/categories/pod-systems-jaipur)
+- [Starter Kits & Pod Mods in Jaipur](https://www.vapeshopinjaipur.in/categories/starter-kits-jaipur)
+- [Nicotine Salts & E-Liquids in Jaipur](https://www.vapeshopinjaipur.in/categories/nicotine-salts-e-liquids-jaipur)
+- [Coils & Replacement Pods in Jaipur](https://www.vapeshopinjaipur.in/categories/coils-and-pods-jaipur)
+- [All 19 Verified Brands](https://www.vapeshopinjaipur.in/brands)
+- [QR Authenticity Verification Guide](https://www.vapeshopinjaipur.in/verify)
+- [Jaipur Buying Guides & Blog](https://www.vapeshopinjaipur.in/blog)
+- [Contact & WhatsApp Support](https://www.vapeshopinjaipur.in/contact)
+
+## Jaipur Express Delivery Locations (34 Hubs, Pin Codes 302001–302039)
+- [All Jaipur Locations Directory](https://www.vapeshopinjaipur.in/locations)
+- [Malviya Nagar (302017)](https://www.vapeshopinjaipur.in/locations/malviya-nagar)
+- [Vaishali Nagar (302021)](https://www.vapeshopinjaipur.in/locations/vaishali-nagar)
+- [C-Scheme (302001)](https://www.vapeshopinjaipur.in/locations/c-scheme)
+- [Raja Park (302004)](https://www.vapeshopinjaipur.in/locations/raja-park)
+- [Mansarovar (302020)](https://www.vapeshopinjaipur.in/locations/mansarovar)
+- [Gopalpura Bypass (302018)](https://www.vapeshopinjaipur.in/locations/gopalpura-bypass)
+- [Tonk Road (302015 / 302018)](https://www.vapeshopinjaipur.in/locations/tonk-road)
+- [Jagatpura (302017 / 302025)](https://www.vapeshopinjaipur.in/locations/jagatpura)
+- [Pratap Nagar (302033)](https://www.vapeshopinjaipur.in/locations/pratap-nagar)
+- [Vidyadhar Nagar (302039)](https://www.vapeshopinjaipur.in/locations/vidyadhar-nagar)
+- [Bani Park (302016)](https://www.vapeshopinjaipur.in/locations/bani-park)
+- [Civil Lines (302006)](https://www.vapeshopinjaipur.in/locations/civil-lines)
+- [Sodala (302006 / 302019)](https://www.vapeshopinjaipur.in/locations/sodala)
+- [Nirman Nagar (302019)](https://www.vapeshopinjaipur.in/locations/nirman-nagar)
+- [Durgapura (302018)](https://www.vapeshopinjaipur.in/locations/durgapura)
+- [Sanganer & Airport (302029)](https://www.vapeshopinjaipur.in/locations/sanganer)
+- [Sitapura (302022)](https://www.vapeshopinjaipur.in/locations/sitapura)
+- [Jhotwara (302012 / 302007)](https://www.vapeshopinjaipur.in/locations/jhotwara)
+- [Murlipura & VKI (302013 / 302032)](https://www.vapeshopinjaipur.in/locations/murlipura-vki)
+- [Amer Road & Jal Mahal (302002 / 302011 / 302028)](https://www.vapeshopinjaipur.in/locations/amer-road)
+- [Sirsi Road & Panchyawala (302034)](https://www.vapeshopinjaipur.in/locations/sirsi-road)
+- [Ajmer Road & Bhankrota (302026)](https://www.vapeshopinjaipur.in/locations/ajmer-road)
+
+## Sitemap
+- [XML Sitemap](https://www.vapeshopinjaipur.in/sitemap.xml)
