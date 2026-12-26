@@ -103,7 +103,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Jaipur Neighborhoods Covered for Same-Day Dispatch",
         paragraphs: [
-          "Our Jaipur dispatch network covers 22 active hubs including Malviya Nagar (302017), Vaishali Nagar (302021), C-Scheme (302001), Raja Park (302004), Mansarovar (302020), Bani Park (302016), MI Road (302001/302003), Civil Lines (302006), Tonk Road (302015/302018), Jagatpura (302017/302025), Pratap Nagar (302033), Vidyadhar Nagar (302039), Adarsh Nagar, Bapu Nagar, Sodala, and Nirman Nagar.",
+          "Our Jaipur dispatch network covers 16 primary hubs including Malviya Nagar (302017), Vaishali Nagar (302021), C-Scheme (302001), Raja Park (302004), Mansarovar (302020), Bani Park (302016), MI Road (302001/302003), Civil Lines (302006), Tonk Road (302015/302018), Jagatpura (302017/302025), Pratap Nagar (302033), Vidyadhar Nagar (302039), Durgapura, Nirman Nagar, Jhotwara, and Johari Bazar.",
         ],
       },
       {

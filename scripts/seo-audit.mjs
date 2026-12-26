@@ -368,7 +368,7 @@ async function main() {
   await auditRoute(args.url, "/brands/elfbar-jaipur", "Brand Detail");
   await auditRoute(args.url, "/locations", "Locations Index");
   await auditRoute(args.url, "/locations/malviya-nagar", "Location Hub");
-  await auditRoute(args.url, "/locations/adarsh-nagar", "Location Hub (New)");
+  await auditRoute(args.url, "/locations/durgapura", "Location Hub (Durgapura)");
   await auditRoute(args.url, "/verify", "QR Verification Hub");
   await auditRoute(args.url, "/blog", "Blog Index");
   await auditRoute(

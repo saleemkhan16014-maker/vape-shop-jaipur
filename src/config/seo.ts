@@ -103,9 +103,9 @@ export const siteConfig: SiteConfig = {
     "vape shop raja park jaipur",
     "vape shop mansarovar jaipur",
   ],
-  title: "Vape Shop Jaipur | Buy Original Vapes & Same-Day Delivery",
+  title: "Vape Shop Jaipur | Original Vapes & Fast Delivery",
   description:
-    "Vape Shop Jaipur is Jaipur's trusted store for 100% QR-verified Elf Bar, Lost Mary, Uwell Caliburn, Vaporesso & nicotine salts. Same-day discreet delivery.",
+    "Order 100% QR-verified Elf Bar, Lost Mary, Uwell Caliburn & nicotine salts from Vape Shop Jaipur. Same-day discreet delivery across Jaipur. 18+.",
   ogImagePath: "/opengraph-image",
   serviceHours: "Mon–Sun, 10:00 AM – 10:00 PM IST",
   minimumAge: 18,

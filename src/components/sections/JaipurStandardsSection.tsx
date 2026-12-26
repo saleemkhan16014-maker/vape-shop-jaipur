@@ -33,10 +33,10 @@ export function JaipurStandardsSection() {
             id="why-jaipur-heading"
             className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
           >
-            Why We Are Jaipur&apos;s Preferred Choice
+            Why <span className="text-orange-500">Vape Shop Jaipur</span> Is Jaipur&apos;s Preferred Choice
           </h2>
           <p className="mx-auto mt-2.5 max-w-2xl text-sm text-zinc-400">
-            Every single piece is backed by our zero-counterfeit guarantee and genuine manufacturer QR verification.
+            Every order from our online vape store in Jaipur is backed by a zero-counterfeit guarantee, same-day local dispatch, and genuine manufacturer QR verification.
           </p>
         </div>
 

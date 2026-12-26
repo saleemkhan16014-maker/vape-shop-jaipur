@@ -38,8 +38,10 @@ export async function generateMetadata({
   }
 
   const canonical = buildAbsoluteUrl(`/locations/${hub.slug}`);
-  const title = `Vape Shop ${hub.name}, Jaipur (${hub.pinCodes[0]})`;
-  const description = `QR-verified disposable vapes, pod systems & e-liquids in ${hub.name}, Jaipur (${hub.pinCodes[0]}). Same-day discreet delivery across ${hub.zoneDirection}. 18+.`;
+  const title = `Vape Delivery in ${hub.name}, Jaipur (${hub.pinCodes[0]})`;
+  const description = `Same-day discreet vape delivery in ${hub.name}, Jaipur (${hub.pinCodes.join(
+    ", "
+  )}) by Vape Shop Jaipur. QR-verified disposables, pods & nicotine salts. 18+.`;
 
   return {
     title,
@@ -56,7 +58,7 @@ export async function generateMetadata({
           url: siteConfig.ogImagePath,
           width: 1200,
           height: 630,
-          alt: `Vape Shop Jaipur — ${hub.name} Express Delivery Hub`,
+          alt: `Same-Day Vape Delivery in ${hub.name}, Jaipur — Vape Shop Jaipur`,
         },
       ],
     },
@@ -93,12 +95,12 @@ function buildLocationJsonLd(hub: NonNullable<ReturnType<typeof getHubBySlug>>):
         ],
       },
       {
-        "@type": "Store",
+        "@type": "Service",
         "@id": `${baseId}#hub-${hub.slug}`,
-        name: `Vape Shop Jaipur — ${hub.name} Express Hub`,
+        name: `Same-Day Vape Delivery in ${hub.name}, Jaipur`,
+        serviceType: "Same-Day Express Vape Delivery",
         description: hub.localGuide,
-        telephone: `+${siteConfig.whatsappNumber}`,
-        parentOrganization: { "@id": orgId },
+        provider: { "@id": orgId },
         url: locationUrl,
         areaServed: hub.pinCodes.map((pin) => ({
           "@type": "Place" as const,
@@ -212,12 +214,17 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                 id="location-h1"
                 className="mt-4 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl"
               >
-                Vape Shop {hub.name} —{" "}
-                <span className="text-orange-500">Same-Day Express Delivery</span>
+                Same-Day Vape Delivery in{" "}
+                <span className="text-orange-500">{hub.name}, Jaipur</span>
               </h1>
 
               <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-                {hub.localGuide}
+                {hub.localGuide}{" "}
+                Every order dispatched to {hub.name} ({hub.pinCodes.join(", ")}) comes directly from{" "}
+                <Link href="/" className="font-semibold text-orange-400 hover:underline">
+                  Vape Shop Jaipur
+                </Link>{" "}
+                with sealed manufacturer QR verification, plain unbranded packaging, and verified 18+ adult handover.
               </p>
 
               {/* 4 Mini Summary Cards */}
@@ -366,7 +373,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                     href={`/categories/${cat.slug}`}
                     className="rounded-xl border border-zinc-800 bg-[#060608] px-3.5 py-2 text-xs font-bold text-zinc-200 transition hover:border-orange-500/45 hover:text-orange-400"
                   >
-                    {cat.category} in {hub.name} &rsaquo;
+                    {cat.category} &rsaquo;
                   </Link>
                 ))}
               </div>
@@ -420,7 +427,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
                       className="flex items-center justify-between rounded-xl border border-zinc-800/90 bg-[#0B0B10] px-4 py-3 text-xs transition hover:border-orange-500/50"
                     >
                       <span className="font-bold text-white">
-                        Vape Shop {near.name} ({near.pinCodes[0]})
+                        {near.name} ({near.pinCodes[0]})
                       </span>
                       <span className="font-semibold text-orange-400">Explore &rsaquo;</span>
                     </Link>

@@ -16,9 +16,8 @@ import { buildAbsoluteUrl, getWhatsappHref, siteConfig } from "@/config/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const canonical = buildAbsoluteUrl("/locations");
-const pageTitle = "Store Locations & Express Hubs in Jaipur";
-const pageDescription =
-  `Explore ${jaipurHubs.length} Vape Shop Jaipur express delivery hubs across Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar, Gopalpura & Jaipur 302xxx pin codes. Strictly 18+.`;
+const pageTitle = "Jaipur Delivery Zones & 302xxx Pin Codes";
+const pageDescription = `Explore ${jaipurHubs.length} Jaipur express delivery zones served by Vape Shop Jaipur across Malviya Nagar, Vaishali Nagar, C-Scheme, Raja Park, Mansarovar & 302xxx pin codes. 18+.`;
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -162,14 +161,17 @@ export default function LocationsIndexPage() {
               id="locations-page-h1"
               className="mt-4 text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl"
             >
-              Vape Shop Jaipur —{" "}
+              Jaipur Express Vape{" "}
               <span className="text-orange-500">
-                Store Locations &amp; Express Hubs
+                Delivery Zones &amp; Pin Codes
               </span>
             </h1>
 
             <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              We operate dedicated local dispatch coverage across Jaipur to deliver authentic QR-verified devices same-day. Select your Jaipur neighborhood below to inspect pin code coverage, local landmarks, and ready stock.
+              <Link href="/" className="font-semibold text-orange-400 hover:underline">
+                Vape Shop Jaipur
+              </Link>{" "}
+              operates dedicated same-day local dispatch across {jaipurHubs.length} primary Jaipur zones covering pin codes 302001–302039. Select your neighborhood below to view landmarks, pin codes, and ready stock.
             </p>
 
             {/* 12 Neighborhood Cards Grid */}
